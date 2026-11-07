@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
-import { FaChartBar, FaBoxOpen, FaSignOutAlt, FaRocket, FaProjectDiagram, FaEnvelope, FaCalendarAlt, FaUserShield, FaBars, FaTimes, FaYoutube } from "react-icons/fa";
+import { FaChartBar, FaBoxOpen, FaSignOutAlt, FaRocket, FaProjectDiagram, FaEnvelope, FaCalendarAlt, FaUserShield, FaBars, FaTimes, FaYoutube, FaFolderOpen } from "react-icons/fa";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
@@ -34,6 +34,7 @@ export default function AdminLayout() {
     { label: "Categories", path: "/admin/categories", icon: <FaBoxOpen /> },
     { label: "Videos", path: "/admin/videos", icon: <FaYoutube /> },
     { label: "Projects", path: "/admin/projects", icon: <FaProjectDiagram /> },
+    { label: "Project Files", path: "/admin/project-files", icon: <FaFolderOpen /> },
     { label: "Orders", path: "/admin/orders", icon: <FaBoxOpen /> },
     { label: "Manage Users", path: "/admin/users", icon: <FaUserShield /> },
     { label: "Manage Staff", path: "/admin/staff", icon: <FaUserShield /> },

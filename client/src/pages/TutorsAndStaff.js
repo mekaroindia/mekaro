@@ -176,34 +176,6 @@ export default function TutorsAndStaff() {
                   </div>
                 )}
                 
-                {/* Card Header (Avatar & Scanner Rings) */}
-                <div className="avatar-section-rectangular">
-                  <div className="avatar-scanner-container-rectangular">
-                    <div className="image-frame-rectangular">
-                      <div className="frame-corner frame-corner-tl"></div>
-                      <div className="frame-corner frame-corner-tr"></div>
-                      <div className="frame-corner frame-corner-bl"></div>
-                      <div className="frame-corner frame-corner-br"></div>
-                      {member.image ? (
-                        <img 
-                          src={getImageUrl(member.image)} 
-                          alt={member.name} 
-                          className="core-profile-img-rectangular"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            if (e.currentTarget.nextSibling) {
-                              e.currentTarget.nextSibling.style.display = 'flex';
-                            }
-                          }}
-                        />
-                      ) : null}
-                      <div className="avatar-fallback-rectangular" style={{ display: member.image ? 'none' : 'flex' }}>
-                        <FaChalkboardTeacher />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
                 {/* Member Details */}
                 <div className="member-info">
                   <h3 className="member-name-premium">{member.name}</h3>
@@ -1211,7 +1183,11 @@ export default function TutorsAndStaff() {
           box-shadow: 0 0 20px rgba(6, 182, 212, 0.05) !important;
           transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
           border-radius: 16px;
-          padding: 24px 20px;
+          padding: 30px 22px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: 320px;
         }
         .core-card:hover {
           transform: translateY(-4px) scale(1.005) !important;
@@ -1308,19 +1284,17 @@ export default function TutorsAndStaff() {
           position: relative;
         }
         .member-bio-premium {
-          font-size: 0.82rem;
+          font-size: 0.88rem;
           color: #94a3b8;
-          line-height: 1.45;
-          margin: 0;
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
+          line-height: 1.6;
+          margin: 12px 0 18px 0;
+          display: block;
+          overflow: visible;
           z-index: 2;
           position: relative;
         }
         .core-card:hover .member-bio-premium {
-          -webkit-line-clamp: unset;
+          color: #cbd5e1;
         }
 
         .core-tag-premium {

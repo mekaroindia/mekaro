@@ -90,6 +90,7 @@ export default function Footer({ hideOnMobile }) {
           </div>
           <div className={`footer-link-list ${expanded['support'] ? 'expanded' : ''}`}>
             <a href="/about" className="footer-link">About Us</a>
+            <a href="/project-files" className="footer-link">Project Blueprints &amp; Files</a>
             <a href="/team" className="footer-link">Tutors & Staff</a>
             <a href="/contact" className="footer-link">Contact Support</a>
             <a href="/terms" className="footer-link">Terms of Service</a>

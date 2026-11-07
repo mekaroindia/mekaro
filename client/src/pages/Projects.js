@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Container from "../components/Container";
 import { CartContext } from "../context/CartContext";
-import { FaRobot, FaMicrochip, FaCogs, FaProjectDiagram, FaCheckCircle, FaShoppingCart } from "react-icons/fa";
+import { FaRobot, FaMicrochip, FaCogs, FaProjectDiagram, FaCheckCircle, FaShoppingCart, FaFolderOpen, FaFilePdf, FaFileCode, FaDownload } from "react-icons/fa";
 import API from "../api/axios";
 import { toast } from "react-toastify";
 import { calculateFakeOriginalPrice } from "../utils/priceHelper";
@@ -208,6 +208,75 @@ export default function Projects() {
                             )}
                         </div>
                     )}
+                </div>
+
+                {/* PROJECT FILES & RESOURCES VAULT SPOTLIGHT */}
+                <div style={{
+                    margin: "50px 0",
+                    background: "linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.7) 100%)",
+                    border: "1px solid rgba(6, 182, 212, 0.3)",
+                    borderRadius: "18px",
+                    padding: "36px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "24px",
+                    flexWrap: "wrap",
+                    boxShadow: "0 10px 30px rgba(0,0,0,0.4)"
+                }}>
+                    <div style={{ flex: 1, minWidth: "280px" }}>
+                        <div style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            padding: "4px 12px",
+                            borderRadius: "999px",
+                            background: "rgba(6, 182, 212, 0.15)",
+                            color: "#22d3ee",
+                            fontSize: "0.8rem",
+                            fontWeight: 700,
+                            textTransform: "uppercase",
+                            marginBottom: "12px"
+                        }}>
+                            <FaFolderOpen /> Open Resource Vault
+                        </div>
+                        <h2 style={{ fontSize: "1.8rem", fontWeight: 800, color: "#fff", marginBottom: "10px" }}>
+                            Project Blueprints, Firmware &amp; Files
+                        </h2>
+                        <p style={{ color: "#94a3b8", fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+                            Looking for schematics, wiring pinouts, Arduino/MicroPython code, Excel BOMs, or 3D CAD files for our projects?
+                            Visit our Project Resource Vault to inspect files, watch video demos, and download everything for free.
+                        </p>
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-start" }}>
+                        <div style={{ display: "flex", gap: "8px" }}>
+                            <span style={{ background: "rgba(239, 68, 68, 0.15)", color: "#ef4444", padding: "6px 12px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "6px" }}>
+                                <FaFilePdf /> PDF Schematics
+                            </span>
+                            <span style={{ background: "rgba(139, 92, 246, 0.15)", color: "#a855f7", padding: "6px 12px", borderRadius: "8px", fontSize: "0.8rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "6px" }}>
+                                <FaFileCode /> Firmware Code
+                            </span>
+                        </div>
+                        <button
+                            onClick={() => navigate("/project-files")}
+                            style={{
+                                background: "var(--primary)",
+                                color: "#000",
+                                border: "none",
+                                padding: "12px 24px",
+                                borderRadius: "10px",
+                                fontWeight: 700,
+                                fontSize: "0.95rem",
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "8px",
+                                transition: "all 0.2s"
+                            }}
+                        >
+                            <FaDownload /> Explore Project Files Vault ➜
+                        </button>
+                    </div>
                 </div>
 
                 {/* REQUEST FORM */}

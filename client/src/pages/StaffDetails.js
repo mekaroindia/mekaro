@@ -178,31 +178,38 @@ export default function StaffDetails() {
                   </span>
                 </div>
 
-                {/* Image Frame */}
-                <div className="details-avatar-section">
-                  <div className="details-image-frame">
-                    <div className="frame-corner frame-corner-tl"></div>
-                    <div className="frame-corner frame-corner-tr"></div>
-                    <div className="frame-corner frame-corner-bl"></div>
-                    <div className="frame-corner frame-corner-br"></div>
-                    {imageUrl ? (
-                      <img 
-                        src={imageUrl} 
-                        alt={member.name} 
-                        className="profile-image" 
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                          if (e.currentTarget.nextSibling) {
-                            e.currentTarget.nextSibling.style.display = 'flex';
-                          }
-                        }}
-                      />
-                    ) : null}
-                    <div className="profile-fallback" style={{ display: imageUrl ? 'none' : 'flex' }}>
-                      {member.type === "tutor" || member.isCore ? <FaChalkboardTeacher /> : <FaUserTie />}
+                {/* Photo for regular staff/tutors; only Core Leadership photos are removed */}
+                {!member.isCore ? (
+                  <div className="details-avatar-section">
+                    <div className="details-image-frame">
+                      <div className="frame-corner frame-corner-tl"></div>
+                      <div className="frame-corner frame-corner-tr"></div>
+                      <div className="frame-corner frame-corner-bl"></div>
+                      <div className="frame-corner frame-corner-br"></div>
+                      {imageUrl ? (
+                        <img 
+                          src={imageUrl} 
+                          alt={member.name} 
+                          className="profile-image" 
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                            if (e.currentTarget.nextSibling) {
+                              e.currentTarget.nextSibling.style.display = 'flex';
+                            }
+                          }}
+                        />
+                      ) : null}
+                      <div className="profile-fallback" style={{ display: imageUrl ? 'none' : 'flex' }}>
+                        {member.type === "tutor" ? <FaChalkboardTeacher /> : <FaUserTie />}
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div style={{ padding: "20px 0", textAlign: "center" }}>
+                    <h2 style={{ fontSize: "1.4rem", fontWeight: 800, margin: "0 0 6px 0", color: "#fff" }}>{member.name}</h2>
+                    <p style={{ fontSize: "0.85rem", fontWeight: 700, color: themeColor, textTransform: "uppercase", letterSpacing: "1px", margin: 0 }}>{member.role}</p>
+                  </div>
+                )}
 
                 {/* Contact Links */}
                 <div className="contact-links-row">

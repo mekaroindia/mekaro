@@ -91,6 +91,7 @@ export default function Navbar() {
               <Link to="/about" style={linkStyle}>About</Link>
               <Link to="/team" style={linkStyle}>Tutors & Staff</Link>
               <Link to="/projects" style={linkStyle}>Projects</Link>
+              <Link to="/project-files" style={linkStyle}>Project Files</Link>
               <Link to="/workshops" style={linkStyle}>Workshops</Link>
             </div>
 
@@ -165,6 +166,7 @@ export default function Navbar() {
           <Link to="/about" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>About</Link>
           <Link to="/team" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Tutors & Staff</Link>
           <Link to="/projects" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Projects</Link>
+          <Link to="/project-files" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Project Files</Link>
           <Link to="/workshops" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Workshops</Link>
 
           {!token && (

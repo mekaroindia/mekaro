@@ -46,6 +46,8 @@ import AssistantChat from "./pages/AssistantChat"; // Added
 import TutorsAndStaff from "./pages/TutorsAndStaff";
 import StaffDetails from "./pages/StaffDetails";
 import AdminStaff from "./pages/admin/AdminStaff";
+import AdminProjectFiles from "./pages/admin/AdminProjectFiles";
+import ProjectFiles from "./pages/ProjectFiles";
 
 
 function App() {
@@ -88,6 +90,7 @@ function App() {
                 <Route path="categories" element={<AdminCategories />} />
                 <Route path="videos" element={<AdminVideos />} />
                 <Route path="projects" element={<AdminProjects />} />
+                <Route path="project-files" element={<AdminProjectFiles />} />
                 <Route path="enquiries" element={<AdminWorkshopEnquiries />} />
                 <Route path="workshops" element={<AdminWorkshops />} />
                 <Route path="priority-orders" element={<AdminPriorityOrders />} />
@@ -96,6 +99,7 @@ function App() {
               </Route>
               <Route path="/" element={<Home />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/project-files" element={<ProjectFiles />} />
               <Route path="/workshops" element={<Workshops />} />
               <Route path="/about" element={<About />} />
               <Route path="/team" element={<TutorsAndStaff />} />
