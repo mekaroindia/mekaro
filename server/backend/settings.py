@@ -297,17 +297,18 @@ SIMPLE_JWT = {
     'BLACKLIST_AFTER_ROTATION': False,
 }
 
-# Razorpay Settings
+# Razorpay Settings (optional; defaults to disabled unless explicitly enabled)
+RAZORPAY_ENABLED = os.getenv('RAZORPAY_ENABLED', 'False').strip().lower() in ('1', 'true', 'yes', 'on')
 RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '').strip()
 RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', '').strip()
 
-if IS_PRODUCTION and (
+if RAZORPAY_ENABLED and (
     not RAZORPAY_KEY_ID
     or not RAZORPAY_KEY_SECRET
     or RAZORPAY_KEY_ID.startswith('your_razorpay_')
     or RAZORPAY_KEY_SECRET.startswith('your_razorpay_')
 ):
     raise ImproperlyConfigured(
-        "Production RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET must be configured in environment variables."
+        "RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET must be configured when RAZORPAY_ENABLED=True."
     )
 

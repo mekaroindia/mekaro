@@ -13,10 +13,12 @@ from django.core.files.storage import FileSystemStorage
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.utils.timezone import timedelta, now
+from rest_framework.test import APIClient
 
 from backend import settings as backend_settings
 from backend.storage import ensure_https_url, get_raw_media_storage, verify_cloudinary_asset
 import migrate_media_to_cloudinary as media_migration
+from orders.models import Order
 from products.models import Category, Product, ProductImage
 from projects.models import MekaroProject, ProjectFile
 from users.models import EmailOTP, StaffMember
@@ -84,16 +86,41 @@ class DatabaseAndCloudinaryConfigTests(SimpleTestCase):
                 "RAZORPAY_KEY_SECRET": "dummy_secret",
             })
 
-    def test_production_missing_razorpay_raises(self):
+    def test_razorpay_enabled_missing_credentials_raises(self):
+        base_env = {
+            "RENDER": "1",
+            "SECRET_KEY": "prod-test-secret-key-value",
+            "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
+            "CLOUDINARY_CLOUD_NAME": "demo",
+            "CLOUDINARY_API_KEY": "123",
+            "CLOUDINARY_API_SECRET": "secret",
+            "RAZORPAY_ENABLED": "True",
+        }
         with self.assertRaises(ImproperlyConfigured):
-            self._reload_settings_with_env({
-                "RENDER": "1",
-                "SECRET_KEY": "prod-test-secret-key-value",
-                "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
-                "CLOUDINARY_CLOUD_NAME": "demo",
-                "CLOUDINARY_API_KEY": "123",
-                "CLOUDINARY_API_SECRET": "secret",
-            })
+            self._reload_settings_with_env(base_env)
+        with self.assertRaises(ImproperlyConfigured):
+            self._reload_settings_with_env({**base_env, "RAZORPAY_KEY_ID": "rzp_dummy_id"})
+        with self.assertRaises(ImproperlyConfigured):
+            self._reload_settings_with_env({**base_env, "RAZORPAY_KEY_SECRET": "dummy_secret"})
+
+    def test_production_razorpay_disabled_starts_without_credentials(self):
+        base_env = {
+            "RENDER": "1",
+            "SECRET_KEY": "prod-test-secret-key-value",
+            "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
+            "CLOUDINARY_CLOUD_NAME": "demo",
+            "CLOUDINARY_API_KEY": "123",
+            "CLOUDINARY_API_SECRET": "secret",
+        }
+        mod_default = self._reload_settings_with_env(base_env)
+        self.assertFalse(mod_default.RAZORPAY_ENABLED)
+        self.assertEqual(mod_default.RAZORPAY_KEY_ID, "")
+        self.assertEqual(mod_default.RAZORPAY_KEY_SECRET, "")
+
+        mod_explicit = self._reload_settings_with_env({**base_env, "RAZORPAY_ENABLED": "False"})
+        self.assertFalse(mod_explicit.RAZORPAY_ENABLED)
+        self.assertEqual(mod_explicit.RAZORPAY_KEY_ID, "")
+        self.assertEqual(mod_explicit.RAZORPAY_KEY_SECRET, "")
 
     def test_production_supabase_pooler_and_cloudinary_config(self):
         env_vars = {
@@ -103,6 +130,7 @@ class DatabaseAndCloudinaryConfigTests(SimpleTestCase):
             "CLOUDINARY_CLOUD_NAME": "demo_cloud",
             "CLOUDINARY_API_KEY": "demo_key",
             "CLOUDINARY_API_SECRET": "demo_secret",
+            "RAZORPAY_ENABLED": "True",
             "RAZORPAY_KEY_ID": "rzp_dummy_id",
             "RAZORPAY_KEY_SECRET": "dummy_secret",
         }
@@ -110,6 +138,7 @@ class DatabaseAndCloudinaryConfigTests(SimpleTestCase):
         db = mod.DATABASES["default"]
         self.assertFalse(mod.DEBUG)
         self.assertEqual(mod.SECRET_KEY, "prod-test-secret-key-value")
+        self.assertTrue(mod.RAZORPAY_ENABLED)
         self.assertEqual(mod.RAZORPAY_KEY_ID, "rzp_dummy_id")
         self.assertEqual(mod.RAZORPAY_KEY_SECRET, "dummy_secret")
         self.assertEqual(db["ENGINE"], "django.db.backends.postgresql")
@@ -580,3 +609,142 @@ class CloudinaryVerificationAndMigrationTests(TestCase):
         self.assertFalse(second_run["aborted"])
         self.assertEqual(second_run["uploaded_count"], 0)
         self.assertEqual(second_run["updated_count"], 0)
+
+
+class RazorpayOptionalCheckoutTests(TestCase):
+    """Verify online Razorpay gating and intact COD order flow across enabled/disabled modes."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="checkout_user",
+            email="checkout@example.com",
+            password="Password123!",
+            first_name="Checkout",
+        )
+        self.api_client = APIClient()
+        self.api_client.force_authenticate(user=self.user)
+        self.category = Category.objects.create(name="Motors", slug="motors")
+        self.product = Product.objects.create(
+            title="DC Gear Motor",
+            description="12V motor",
+            price="450.00",
+            stock=10,
+            category=self.category,
+        )
+        self.shipping = {
+            "full_name": "Checkout User",
+            "address_line1": "123 Robotics St",
+            "city": "Chennai",
+            "state": "TN",
+            "pincode": "600001",
+            "phone": "9876543210",
+        }
+
+    def test_razorpay_disabled_rejects_online_payment_and_preserves_cod(self):
+        with override_settings(RAZORPAY_ENABLED=False, RAZORPAY_KEY_ID="", RAZORPAY_KEY_SECRET=""):
+            with mock.patch("orders.views.razorpay.Client") as mock_rzp_client:
+                init_res = self.api_client.post(
+                    "/api/orders/pay/initiate/",
+                    {"amount": 450},
+                    format="json",
+                )
+                self.assertEqual(init_res.status_code, 503)
+                self.assertFalse(init_res.json()["razorpay_enabled"])
+                self.assertIn("disabled", init_res.json()["error"].lower())
+
+                verify_res = self.api_client.post(
+                    "/api/orders/pay/verify/",
+                    {
+                        "razorpay_order_id": "order_123",
+                        "razorpay_payment_id": "pay_123",
+                        "razorpay_signature": "sig_123",
+                        "items": [{"product_id": self.product.id, "qty": 1}],
+                        "total_amount": "450.00",
+                        "shipping_address": self.shipping,
+                    },
+                    format="json",
+                )
+                self.assertEqual(verify_res.status_code, 503)
+                self.assertFalse(verify_res.json()["razorpay_enabled"])
+
+                online_create_res = self.api_client.post(
+                    "/api/orders/create/",
+                    {
+                        "items": [{"product_id": self.product.id, "qty": 1}],
+                        "total_amount": "450.00",
+                        "shipping_address": self.shipping,
+                        "payment_method": "ONLINE",
+                    },
+                    format="json",
+                )
+                self.assertEqual(online_create_res.status_code, 503)
+
+                mock_rzp_client.assert_not_called()
+
+            with mock.patch("orders.views.send_email_async"):
+                cod_res = self.api_client.post(
+                    "/api/orders/create/",
+                    {
+                        "items": [{"product_id": self.product.id, "qty": 2}],
+                        "total_amount": "900.00",
+                        "shipping_address": self.shipping,
+                        "payment_method": "COD",
+                    },
+                    format="json",
+                )
+
+        self.assertEqual(cod_res.status_code, 200)
+        self.assertTrue(cod_res.json()["success"])
+        order = Order.objects.get(id=cod_res.json()["order_id"])
+        self.assertEqual(order.payment_method, "COD")
+        self.assertEqual(order.status, "pending")
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 8)
+
+    def test_razorpay_enabled_allows_online_checkout_flow(self):
+        with override_settings(
+            RAZORPAY_ENABLED=True,
+            RAZORPAY_KEY_ID="rzp_test_enabled_id",
+            RAZORPAY_KEY_SECRET="test_enabled_secret",
+        ):
+            mock_client = mock.Mock()
+            mock_client.order.create.return_value = {
+                "id": "order_rzp_001",
+                "amount": 45000,
+                "currency": "INR",
+            }
+            mock_client.utility.verify_payment_signature.return_value = True
+
+            with mock.patch("orders.views.razorpay.Client", return_value=mock_client):
+                init_res = self.api_client.post(
+                    "/api/orders/pay/initiate/",
+                    {"amount": 450},
+                    format="json",
+                )
+                self.assertEqual(init_res.status_code, 200)
+                self.assertEqual(init_res.json()["id"], "order_rzp_001")
+                self.assertEqual(init_res.json()["keyId"], "rzp_test_enabled_id")
+
+                with mock.patch("orders.views.send_email_async"):
+                    verify_res = self.api_client.post(
+                        "/api/orders/pay/verify/",
+                        {
+                            "razorpay_order_id": "order_rzp_001",
+                            "razorpay_payment_id": "pay_rzp_001",
+                            "razorpay_signature": "valid_sig",
+                            "items": [{"product_id": self.product.id, "qty": 1}],
+                            "total_amount": "450.00",
+                            "shipping_address": self.shipping,
+                        },
+                        format="json",
+                    )
+
+        self.assertEqual(verify_res.status_code, 200)
+        self.assertTrue(verify_res.json()["success"])
+        order = Order.objects.get(id=verify_res.json()["order_id"])
+        self.assertEqual(order.payment_method, "ONLINE")
+        self.assertEqual(order.status, "paid")
+        self.assertEqual(order.razorpay_order_id, "order_rzp_001")
+        self.assertEqual(order.razorpay_payment_id, "pay_rzp_001")
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 9)
