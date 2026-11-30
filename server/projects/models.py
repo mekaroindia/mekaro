@@ -2,6 +2,7 @@ import os
 from django.db import models
 from django.dispatch import receiver
 from django.db.models.signals import post_delete
+from backend.storage import get_raw_media_storage
 
 class ProjectRequest(models.Model):
     PROJECT_TYPES = [
@@ -73,7 +74,7 @@ class ProjectFile(models.Model):
     ]
 
     project = models.ForeignKey(MekaroProject, on_delete=models.CASCADE, related_name='files')
-    file = models.FileField(upload_to='projects/files/')
+    file = models.FileField(upload_to='projects/files/', storage=get_raw_media_storage)
     file_name = models.CharField(max_length=255, blank=True)
     file_type = models.CharField(max_length=50, choices=FILE_TYPE_CHOICES, blank=True)
     file_size = models.CharField(max_length=50, blank=True)

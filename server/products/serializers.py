@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from backend.storage import ensure_https_url
 from .models import Product, Category, ProductImage, Review, YouTubeVideo
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -6,11 +7,21 @@ class CategorySerializer(serializers.ModelSerializer):
         model = Category
         fields = ['id', 'name', 'slug', 'image']
 
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret['image'] = ensure_https_url(ret.get('image'))
+        return ret
+
 
 class ProductImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProductImage
         fields = ['id', 'image']
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret['image'] = ensure_https_url(ret.get('image'))
+        return ret
 
 
 class ReviewSerializer(serializers.ModelSerializer):

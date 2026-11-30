@@ -313,4 +313,5 @@ def download_project_file(request, pk):
         pass
 
     # Fallback to redirecting to file URL (e.g. Cloudinary or MEDIA_URL)
-    return HttpResponseRedirect(project_file.file.url)
+    from backend.storage import ensure_https_url
+    return HttpResponseRedirect(ensure_https_url(project_file.file.url))

@@ -3,8 +3,12 @@ $ErrorActionPreference = "Stop"
 Write-Host "Create Superuser on Remote Render Database" -ForegroundColor Cyan
 Write-Host "------------------------------------------"
 
-# 1. Ask for the External Database URL
-$dbUrl = Read-Host "postgresql://mekaro_db_user:yB7xMl1CwFwow66M52VrsSZCS80As1C7@dpg-d65avd63jp1c73almq60-a.singapore-postgres.render.com/mekaro_db"
+# 1. Ask for the External Database URL (or use existing $env:DATABASE_URL)
+$dbUrl = if (-not [string]::IsNullOrWhiteSpace($env:DATABASE_URL)) {
+    $env:DATABASE_URL
+} else {
+    Read-Host "Enter External PostgreSQL DATABASE_URL"
+}
 
 if ([string]::IsNullOrWhiteSpace($dbUrl)) {
     Write-Error "Database URL cannot be empty."

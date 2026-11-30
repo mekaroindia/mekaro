@@ -6,11 +6,31 @@ Thumbs.db
 venv/
 env/
 .env
+.env.*
+!.env.example
+
+# Backups & Dumps
+_backups/
+server/media/
+server/staticfiles/
+*.sqlite3
+*.sqlite
+*.db
+*.sql
+*.dump
+*.custom
+*.bak
+*.zip
+
+# Keys & Credentials
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
 
 # Python
 __pycache__/
 *.py[cod]
-db.sqlite3
 
 # Node
 node_modules/

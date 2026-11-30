@@ -18,6 +18,24 @@ from .permissions import IsAdminUserOnly
 
 from django.db import transaction
 
+def _razorpay_unavailable_response():
+    """Return a 503 Response when Razorpay online payments are disabled or unconfigured."""
+    enabled = getattr(settings, "RAZORPAY_ENABLED", False)
+    has_keys = bool(
+        getattr(settings, "RAZORPAY_KEY_ID", "")
+        and getattr(settings, "RAZORPAY_KEY_SECRET", "")
+    )
+    if enabled and has_keys:
+        return None
+    return Response(
+        {
+            "error": "Online payments are currently disabled. Please use Cash on Delivery.",
+            "razorpay_enabled": False,
+        },
+        status=503,
+    )
+
+
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def create_order(request):
@@ -38,6 +56,11 @@ def create_order(request):
     payment_method = request.data.get('payment_method', 'COD')
     is_priority = request.data.get('is_priority', False)
     priority_hours = request.data.get('priority_hours', None)
+
+    if str(payment_method).upper() == 'ONLINE':
+        disabled_resp = _razorpay_unavailable_response()
+        if disabled_resp is not None:
+            return disabled_resp
 
     # Validate products
     for item in items:
@@ -134,6 +157,10 @@ import razorpay
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def initiate_payment(request):
+    disabled_resp = _razorpay_unavailable_response()
+    if disabled_resp is not None:
+        return disabled_resp
+
     amount = float(request.data['amount']) # Amount in INR
     
     client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
@@ -160,6 +187,10 @@ def initiate_payment(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def verify_payment(request):
+    disabled_resp = _razorpay_unavailable_response()
+    if disabled_resp is not None:
+        return disabled_resp
+
     try:
         razorpay_order_id = request.data['razorpay_order_id']
         razorpay_payment_id = request.data['razorpay_payment_id']

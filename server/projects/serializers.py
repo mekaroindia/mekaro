@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from backend.storage import ensure_https_url
 from .models import ProjectRequest, MekaroProject, ProjectFile
 
 class ProjectRequestSerializer(serializers.ModelSerializer):
@@ -22,9 +23,8 @@ class ProjectFileSerializer(serializers.ModelSerializer):
         if not obj.file:
             return None
         request = self.context.get('request')
-        if request:
-            return request.build_absolute_uri(obj.file.url)
-        return obj.file.url
+        url = request.build_absolute_uri(obj.file.url) if request else obj.file.url
+        return ensure_https_url(url)
 
 
 class MekaroProjectSerializer(serializers.ModelSerializer):
@@ -45,9 +45,8 @@ class MekaroProjectSerializer(serializers.ModelSerializer):
         if not obj.cover_image:
             return None
         request = self.context.get('request')
-        if request:
-            return request.build_absolute_uri(obj.cover_image.url)
-        return obj.cover_image.url
+        url = request.build_absolute_uri(obj.cover_image.url) if request else obj.cover_image.url
+        return ensure_https_url(url)
 
     def get_file_count(self, obj):
         return obj.files.count()
