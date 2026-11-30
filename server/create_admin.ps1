@@ -1,9 +1,15 @@
 $ErrorActionPreference = "Stop"
 
-# Database URL provided by user
-$env:DATABASE_URL = "postgresql://mekaro_db_user:yB7xMl1CwFwow66M52VrsSZCS80As1C7@dpg-d65avd63jp1c73almq60-a.singapore-postgres.render.com/mekaro_db"
+# Require DATABASE_URL from environment or prompt safely (no hardcoded credentials)
+if ([string]::IsNullOrWhiteSpace($env:DATABASE_URL)) {
+    $env:DATABASE_URL = Read-Host "Enter PostgreSQL DATABASE_URL"
+}
+if ([string]::IsNullOrWhiteSpace($env:DATABASE_URL)) {
+    Write-Error "DATABASE_URL cannot be empty."
+    exit 1
+}
 
-Write-Host "Using Database: postgresql://.../mekaro_db" -ForegroundColor Cyan
+Write-Host "Using configured DATABASE_URL..." -ForegroundColor Cyan
 
 # Use the virtual environment python directly
 $pythonPath = ".\venv\Scripts\python.exe"

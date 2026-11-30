@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import dj_database_url
 import os
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 from pathlib import Path
 
@@ -26,8 +27,8 @@ load_dotenv()
 SECRET_KEY = 'django-insecure-z+ux&hnguc+84!jxiya(d%7io=x0_2x!r9&4n^p_-lef4f*jq+'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = 'RENDER' not in os.environ
+IS_PRODUCTION = 'RENDER' in os.environ
+DEBUG = not IS_PRODUCTION
 
 ALLOWED_HOSTS = ['*']
 
@@ -90,14 +91,38 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 
 # Cloudinary Storage
+CLOUDINARY_CLOUD_NAME = os.getenv('CLOUDINARY_CLOUD_NAME', '').strip()
+CLOUDINARY_API_KEY = os.getenv('CLOUDINARY_API_KEY', '').strip()
+CLOUDINARY_API_SECRET = os.getenv('CLOUDINARY_API_SECRET', '').strip()
+CLOUDINARY_CONFIGURED = all([
+    CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET,
+])
+
+if IS_PRODUCTION and not CLOUDINARY_CONFIGURED:
+    raise ImproperlyConfigured(
+        "Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) "
+        "must be configured in production."
+    )
+
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
-    'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
-    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
+    'CLOUD_NAME': CLOUDINARY_CLOUD_NAME,
+    'API_KEY': CLOUDINARY_API_KEY,
+    'API_SECRET': CLOUDINARY_API_SECRET,
+    'SECURE': True,
     'SECURE_URLS': True,
 }
 
-if os.getenv('CLOUDINARY_CLOUD_NAME'):
+if CLOUDINARY_CONFIGURED:
+    import cloudinary
+
+    cloudinary.config(
+        cloud_name=CLOUDINARY_CLOUD_NAME,
+        api_key=CLOUDINARY_API_KEY,
+        api_secret=CLOUDINARY_API_SECRET,
+        secure=True,
+    )
     STORAGES = {
         "default": {
             "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
@@ -106,7 +131,6 @@ if os.getenv('CLOUDINARY_CLOUD_NAME'):
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 else:
     STORAGES = {
         "default": {
@@ -116,7 +140,6 @@ else:
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
-    DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
 
 ROOT_URLCONF = 'backend.urls'
 
@@ -140,30 +163,62 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+# Production uses Supabase PostgreSQL Transaction Pooler (port 6543).
 
-DATABASE_URL = os.getenv('DATABASE_URL')
-if DATABASE_URL and '[YOUR-PASSWORD]' not in DATABASE_URL and 'postgres:[YOUR-PASSWORD]' not in DATABASE_URL:
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
+_HAS_DB_PLACEHOLDER = (
+    '[YOUR-PASSWORD]' in DATABASE_URL
+    or 'postgres:[YOUR-PASSWORD]' in DATABASE_URL
+    or '[YOUR_PROJECT_ID]' in DATABASE_URL
+)
+
+if IS_PRODUCTION:
+    if not DATABASE_URL or _HAS_DB_PLACEHOLDER:
+        raise ImproperlyConfigured(
+            "Production DATABASE_URL is missing or contains placeholder values."
+        )
     try:
-        DATABASES = {
-            'default': dj_database_url.config(
+        _prod_db = dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=0,
+            ssl_require=True,
+        )
+    except Exception as exc:
+        raise ImproperlyConfigured(
+            "Production DATABASE_URL could not be parsed."
+        ) from exc
+
+    if not _prod_db or _prod_db.get('ENGINE') != 'django.db.backends.postgresql':
+        raise ImproperlyConfigured(
+            "Production DATABASE_URL must configure PostgreSQL (Supabase)."
+        )
+
+    _prod_db['DISABLE_SERVER_SIDE_CURSORS'] = True
+    DATABASES = {'default': _prod_db}
+else:
+    if DATABASE_URL and not _HAS_DB_PLACEHOLDER:
+        try:
+            _dev_db = dj_database_url.config(
                 default=DATABASE_URL,
-                conn_max_age=600
+                conn_max_age=0,
             )
-        }
-    except Exception:
+            if _dev_db.get('ENGINE') == 'django.db.backends.postgresql':
+                _dev_db['DISABLE_SERVER_SIDE_CURSORS'] = True
+            DATABASES = {'default': _dev_db}
+        except Exception:
+            DATABASES = {
+                'default': {
+                    'ENGINE': 'django.db.backends.sqlite3',
+                    'NAME': BASE_DIR / 'db.sqlite3',
+                }
+            }
+    else:
         DATABASES = {
             'default': {
                 'ENGINE': 'django.db.backends.sqlite3',
                 'NAME': BASE_DIR / 'db.sqlite3',
             }
         }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -201,7 +256,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

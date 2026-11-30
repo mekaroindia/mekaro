@@ -1,4 +1,4 @@
-Django>=5.0
+Django>=5.0,<6.0
 djangorestframework
 django-cors-headers
 python-dotenv
@@ -12,6 +12,6 @@ requests
 geopy
 djangorestframework-simplejwt
 google-auth
-cloudinary
-django-cloudinary-storage
+cloudinary>=1.36.0
+django-cloudinary-storage>=0.3.0
 resend

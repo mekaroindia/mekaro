@@ -1,10 +1,16 @@
 from rest_framework import serializers
+from backend.storage import ensure_https_url
 from .models import Workshop, WorkshopImage
 
 class WorkshopImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkshopImage
         fields = ['id', 'image']
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        ret['image'] = ensure_https_url(ret.get('image'))
+        return ret
 
 class WorkshopSerializer(serializers.ModelSerializer):
     images = WorkshopImageSerializer(many=True, read_only=True)
