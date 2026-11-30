@@ -23,12 +23,24 @@ load_dotenv()
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-z+ux&hnguc+84!jxiya(d%7io=x0_2x!r9&4n^p_-lef4f*jq+'
-
 # SECURITY WARNING: don't run with debug turned on in production!
 IS_PRODUCTION = 'RENDER' in os.environ
 DEBUG = not IS_PRODUCTION
+
+# SECURITY WARNING: keep the secret key used in production secret!
+_RAW_SECRET_KEY = os.getenv('SECRET_KEY', '').strip()
+if IS_PRODUCTION:
+    if not _RAW_SECRET_KEY or _RAW_SECRET_KEY == 'your_django_secret_key_here':
+        raise ImproperlyConfigured(
+            "Production SECRET_KEY must be configured in environment variables."
+        )
+    SECRET_KEY = _RAW_SECRET_KEY
+else:
+    SECRET_KEY = (
+        _RAW_SECRET_KEY
+        if _RAW_SECRET_KEY and _RAW_SECRET_KEY != 'your_django_secret_key_here'
+        else 'django-insecure-local-dev-only-static-key'
+    )
 
 ALLOWED_HOSTS = ['*']
 
@@ -286,6 +298,16 @@ SIMPLE_JWT = {
 }
 
 # Razorpay Settings
-RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', 'rzp_test_SE556F7QvgEmZ4')
-RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', 'xLsjI5BcYVPiYUWQAKuobFdz')
+RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '').strip()
+RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET', '').strip()
+
+if IS_PRODUCTION and (
+    not RAZORPAY_KEY_ID
+    or not RAZORPAY_KEY_SECRET
+    or RAZORPAY_KEY_ID.startswith('your_razorpay_')
+    or RAZORPAY_KEY_SECRET.startswith('your_razorpay_')
+):
+    raise ImproperlyConfigured(
+        "Production RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET must be configured in environment variables."
+    )
 

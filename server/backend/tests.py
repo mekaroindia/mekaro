@@ -34,39 +34,77 @@ class DatabaseAndCloudinaryConfigTests(SimpleTestCase):
         with self.assertRaises(ImproperlyConfigured):
             self._reload_settings_with_env({
                 "RENDER": "1",
+                "SECRET_KEY": "prod-test-secret-key-value",
                 "CLOUDINARY_CLOUD_NAME": "demo",
                 "CLOUDINARY_API_KEY": "123",
                 "CLOUDINARY_API_SECRET": "secret",
+                "RAZORPAY_KEY_ID": "rzp_dummy_id",
+                "RAZORPAY_KEY_SECRET": "dummy_secret",
             })
 
     def test_production_placeholder_database_url_raises(self):
         with self.assertRaises(ImproperlyConfigured):
             self._reload_settings_with_env({
                 "RENDER": "1",
+                "SECRET_KEY": "prod-test-secret-key-value",
                 "DATABASE_URL": "postgresql://postgres:[YOUR-PASSWORD]@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres",
                 "CLOUDINARY_CLOUD_NAME": "demo",
                 "CLOUDINARY_API_KEY": "123",
                 "CLOUDINARY_API_SECRET": "secret",
+                "RAZORPAY_KEY_ID": "rzp_dummy_id",
+                "RAZORPAY_KEY_SECRET": "dummy_secret",
             })
 
     def test_production_missing_cloudinary_raises(self):
         with self.assertRaises(ImproperlyConfigured):
             self._reload_settings_with_env({
                 "RENDER": "1",
+                "SECRET_KEY": "prod-test-secret-key-value",
                 "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
+                "RAZORPAY_KEY_ID": "rzp_dummy_id",
+                "RAZORPAY_KEY_SECRET": "dummy_secret",
+            })
+
+    def test_production_missing_secret_key_raises(self):
+        with self.assertRaises(ImproperlyConfigured):
+            self._reload_settings_with_env({
+                "RENDER": "1",
+                "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
+                "CLOUDINARY_CLOUD_NAME": "demo",
+                "CLOUDINARY_API_KEY": "123",
+                "CLOUDINARY_API_SECRET": "secret",
+                "RAZORPAY_KEY_ID": "rzp_dummy_id",
+                "RAZORPAY_KEY_SECRET": "dummy_secret",
+            })
+
+    def test_production_missing_razorpay_raises(self):
+        with self.assertRaises(ImproperlyConfigured):
+            self._reload_settings_with_env({
+                "RENDER": "1",
+                "SECRET_KEY": "prod-test-secret-key-value",
+                "DATABASE_URL": "postgresql://postgres:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require",
+                "CLOUDINARY_CLOUD_NAME": "demo",
+                "CLOUDINARY_API_KEY": "123",
+                "CLOUDINARY_API_SECRET": "secret",
             })
 
     def test_production_supabase_pooler_and_cloudinary_config(self):
         env_vars = {
             "RENDER": "1",
+            "SECRET_KEY": "prod-test-secret-key-value",
             "DATABASE_URL": "postgresql://postgres.proj:pw@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres",
             "CLOUDINARY_CLOUD_NAME": "demo_cloud",
             "CLOUDINARY_API_KEY": "demo_key",
             "CLOUDINARY_API_SECRET": "demo_secret",
+            "RAZORPAY_KEY_ID": "rzp_dummy_id",
+            "RAZORPAY_KEY_SECRET": "dummy_secret",
         }
         mod = self._reload_settings_with_env(env_vars)
         db = mod.DATABASES["default"]
         self.assertFalse(mod.DEBUG)
+        self.assertEqual(mod.SECRET_KEY, "prod-test-secret-key-value")
+        self.assertEqual(mod.RAZORPAY_KEY_ID, "rzp_dummy_id")
+        self.assertEqual(mod.RAZORPAY_KEY_SECRET, "dummy_secret")
         self.assertEqual(db["ENGINE"], "django.db.backends.postgresql")
         self.assertEqual(str(db["PORT"]), "6543")
         self.assertEqual(db["CONN_MAX_AGE"], 0)
@@ -91,14 +129,29 @@ class DatabaseAndCloudinaryConfigTests(SimpleTestCase):
                 self.assertTrue(img_url.startswith("https://res.cloudinary.com/demo_cloud/image/upload/"))
 
     def test_local_dev_defaults_to_sqlite_and_filesystem_storage(self):
-        mod = self._reload_settings_with_env({})
-        self.assertTrue(mod.DEBUG)
-        self.assertEqual(mod.DATABASES["default"]["ENGINE"], "django.db.backends.sqlite3")
+        mod1 = self._reload_settings_with_env({})
+        key1 = mod1.SECRET_KEY
+        mod2 = self._reload_settings_with_env({})
+        key2 = mod2.SECRET_KEY
+        self.assertTrue(mod2.DEBUG)
+        self.assertEqual(key1, key2)
+        self.assertEqual(mod2.RAZORPAY_KEY_ID, "")
+        self.assertEqual(mod2.RAZORPAY_KEY_SECRET, "")
+        self.assertEqual(mod2.DATABASES["default"]["ENGINE"], "django.db.backends.sqlite3")
         self.assertEqual(
-            mod.STORAGES["default"]["BACKEND"],
+            mod2.STORAGES["default"]["BACKEND"],
             "django.core.files.storage.FileSystemStorage",
         )
         self.assertIsInstance(get_raw_media_storage(), FileSystemStorage)
+
+        mod_env = self._reload_settings_with_env({
+            "SECRET_KEY": "local-env-secret",
+            "RAZORPAY_KEY_ID": "rzp_local_id",
+            "RAZORPAY_KEY_SECRET": "local_secret",
+        })
+        self.assertEqual(mod_env.SECRET_KEY, "local-env-secret")
+        self.assertEqual(mod_env.RAZORPAY_KEY_ID, "rzp_local_id")
+        self.assertEqual(mod_env.RAZORPAY_KEY_SECRET, "local_secret")
 
     def test_ensure_https_url_helper(self):
         self.assertEqual(
