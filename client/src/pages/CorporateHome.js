@@ -24,6 +24,41 @@ const FOUNDER_FOCUS = {
   4: "Administration, coordination & documentation",
 };
 
+const ABOUT_PILLARS = [
+  {
+    code: "01",
+    title: "Education",
+    subtitle: "Structured classroom labs",
+    image: "/assets/corporate/pillar-education.jpg",
+    alt: "Students assembling a robotics kit in a structured classroom laboratory",
+    spanClass: "is-wide",
+  },
+  {
+    code: "02",
+    title: "Technology",
+    subtitle: "Controllers & sensors",
+    image: "/assets/corporate/pillar-technology.jpg",
+    alt: "Microcontroller board, ultrasonic sensor module, servo actuator, and OLED display",
+    spanClass: "is-compact",
+  },
+  {
+    code: "03",
+    title: "Engineering",
+    subtitle: "CAD & 3D prototyping",
+    image: "/assets/corporate/pillar-engineering.jpg",
+    alt: "Robotic CAD model displayed beside an active 3D printer prototyping parts",
+    spanClass: "is-compact",
+  },
+  {
+    code: "04",
+    title: "Practice",
+    subtitle: "Build · Break · Make",
+    image: "/assets/corporate/pillar-practice.jpg",
+    alt: "Hands testing a custom rover prototype chassis with precision tools and multimeter",
+    spanClass: "is-wide",
+  },
+];
+
 const SOLUTIONS = [
   {
     id: "robotics-education",
@@ -1066,27 +1101,19 @@ export default function CorporateHome() {
                   .
                 </p>
 
-                <div className="mk-pillars-matrix">
-                  <div className="mk-pillar-cell">
-                    <em>01</em>
-                    <strong>Education</strong>
-                    <span>Structured classroom labs</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <em>02</em>
-                    <strong>Technology</strong>
-                    <span>Controllers &amp; sensors</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <em>03</em>
-                    <strong>Engineering</strong>
-                    <span>CAD &amp; 3D prototyping</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <em>04</em>
-                    <strong>Practice</strong>
-                    <span>Build · Break · Make</span>
-                  </div>
+                <div className="mk-pillars-collage">
+                  {ABOUT_PILLARS.map((pillar) => (
+                    <figure key={pillar.code} className={`mk-pillar-tile ${pillar.spanClass}`}>
+                      <img src={pillar.image} alt={pillar.alt} />
+                      <figcaption className="mk-pillar-caption">
+                        <em>{pillar.code}</em>
+                        <div>
+                          <strong>{pillar.title}</strong>
+                          <span>{pillar.subtitle}</span>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
 

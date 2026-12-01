@@ -671,39 +671,102 @@
   max-width: 52ch;
 }
 
-.mk-pillars-matrix {
+.mk-pillars-collage {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 24px;
-  padding-top: 24px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 20px;
   border-top: 1px solid var(--mk-border);
 }
 
-.mk-pillar-cell {
-  border-left: 2px solid var(--mk-cyan);
-  padding-left: 12px;
+.mk-pillar-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--mk-border);
+  background: var(--mk-navy);
+  height: 146px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.mk-pillar-cell em {
+.mk-pillar-tile.is-wide {
+  grid-column: span 7;
+}
+
+.mk-pillar-tile.is-compact {
+  grid-column: span 5;
+}
+
+.mk-pillar-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-pillar-tile:first-child img {
+  object-position: center 22%;
+}
+
+.mk-pillar-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 22, 40, 0.05) 18%, rgba(10, 22, 40, 0.88) 100%);
+  pointer-events: none;
+}
+
+.mk-pillar-tile:hover {
+  border-color: var(--mk-cyan);
+  box-shadow: var(--mk-shadow-sm);
+}
+
+.mk-pillar-tile:hover img {
+  transform: scale(1.04);
+}
+
+.mk-pillar-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mk-pillar-caption em {
+  align-self: flex-start;
   font-style: normal;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.68rem;
-  color: var(--mk-cyan-dark);
-  margin-bottom: 2px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #22d3ee;
+  background: rgba(10, 22, 40, 0.72);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 3px;
+  padding: 2px 7px;
+  backdrop-filter: blur(4px);
 }
 
-.mk-pillar-cell strong {
+.mk-pillar-caption strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.94rem;
-  color: var(--mk-navy);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
 }
 
-.mk-pillar-cell span {
-  font-size: 0.82rem;
-  color: var(--mk-muted);
+.mk-pillar-caption span {
   display: block;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  line-height: 1.3;
+  margin-top: 1px;
 }
 
 .mk-overview-team {
@@ -1776,12 +1839,16 @@
   .mk-overview-copy {
     font-size: 0.96rem;
     line-height: 1.65;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
 
-  .mk-pillars-matrix {
-    gap: 14px 20px;
-    padding-top: 18px;
+  .mk-pillars-collage {
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .mk-pillar-tile {
+    height: clamp(104px, 15vh, 140px);
   }
 
   .mk-leader-row {
@@ -2193,8 +2260,18 @@
     gap: 16px;
   }
 
+  .mk-pillars-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mk-pillar-tile.is-wide,
+  .mk-pillar-tile.is-compact {
+    grid-column: span 1;
+    height: 132px;
+  }
+
   .mk-audience-strip,
-  .mk-pillars-matrix,
   .mk-why-cards,
   .mk-service-quad,
   .mk-edu-topics,
