@@ -1,27 +1,40 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { FaInstagram, FaLinkedin, FaYoutube, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaYoutube,
+  FaChevronDown,
+  FaChevronUp,
+  FaEnvelope,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
 import API from "../api/axios";
 import { toast } from "react-toastify";
 
 export default function Footer({ hideOnMobile }) {
+  const location = useLocation();
   const [email, setEmail] = useState("");
-  const [trackingId, setTrackingId] = useState("");
   const [loading, setLoading] = useState(false);
   const [expanded, setExpanded] = useState({});
 
   const toggleSection = (section) => {
     if (window.innerWidth <= 768) {
-      setExpanded(prev => ({ ...prev, [section]: !prev[section] }));
+      setExpanded((prev) => ({ ...prev, [section]: !prev[section] }));
     }
   };
 
-  const handleSubscribe = async () => {
-    if (!email) return;
+  const handleSubscribe = async (e) => {
+    if (e) e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed) {
+      toast.error("Please enter an email address.");
+      return;
+    }
     setLoading(true);
     try {
-      await API.post("/api/subscribe/", { email });
-      toast.success("Subscribed successfully! Check your email. 🚀");
+      await API.post("/api/subscribe/", { email: trimmed });
+      toast.success("Subscribed successfully. Check your inbox for updates.");
       setEmail("");
     } catch (err) {
       console.error(err);
@@ -31,260 +44,451 @@ export default function Footer({ hideOnMobile }) {
     }
   };
 
-  const handleTrack = () => {
-    if (trackingId) {
-      window.location.href = `/store/track-order/${trackingId}`;
-    }
-  };
+  const corporateSectionHref = (id) => (location.pathname === "/" ? `#${id}` : `/#${id}`);
 
   return (
-    <footer className={`footer ${hideOnMobile ? 'hide-on-mobile' : ''}`}>
-      <div className="footer-container">
-
-        {/* COL 1: BRAND */}
-        <div className="footer-col brand-col">
-          <Link to="/" className="footer-logo">
-            <div className="logo-icon">M</div>
-            <span className="logo-text">MEKARO</span>
+    <footer className={`mk-footer ${hideOnMobile ? "hide-on-mobile" : ""}`}>
+      <div className="mk-footer-container">
+        {/* COL 1: BRAND & VERIFIED CONTACT */}
+        <div className="mk-footer-col mk-brand-col">
+          <Link to="/" className="mk-footer-logo" aria-label="Mekaro India Home">
+            <img
+              src="/mekaro_logo.png"
+              alt="Mekaro India"
+              className="mk-footer-logo-img"
+              width="128"
+              height="44"
+            />
           </Link>
-          <p className="footer-desc">
-            Robotics, STEM education, laboratory solutions, and curated engineering electronics.
+          <p className="mk-footer-desc">
+            Mekaro India delivers practical robotics education, structured STEM learning programs,
+            institutional partnerships, turnkey robotics laboratories, and engineering hardware.
           </p>
-          <div className="social-icons">
-            <a href="https://www.instagram.com/mekaro.india/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <FaInstagram className="social-icon" />
+          <div className="mk-footer-meta">
+            <a href="mailto:mekaro.india@gmail.com" className="mk-footer-meta-row">
+              <FaEnvelope /> <span>mekaro.india@gmail.com</span>
             </a>
-            <a href="https://www.youtube.com/channel/UCErg7lS9-M7jEeUR-k-qilA" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <FaYoutube className="social-icon" />
+            <div className="mk-footer-meta-row">
+              <FaMapMarkerAlt /> <span>Ambattur, Chennai, Tamil Nadu, India</span>
+            </div>
+          </div>
+          <div className="mk-social-icons">
+            <a
+              href="https://www.instagram.com/mekaro.india/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Mekaro Instagram"
+            >
+              <FaInstagram className="mk-social-icon" />
             </a>
-            <a href="https://www.linkedin.com/company/mekaro-india/" target="_blank" rel="noopener noreferrer" aria-label="Linkedin">
-              <FaLinkedin className="social-icon" />
+            <a
+              href="https://www.youtube.com/channel/UCErg7lS9-M7jEeUR-k-qilA"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Mekaro YouTube"
+            >
+              <FaYoutube className="mk-social-icon" />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/mekaro-india/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Mekaro LinkedIn"
+            >
+              <FaLinkedin className="mk-social-icon" />
             </a>
           </div>
         </div>
 
-        {/* COL 2: SHOP */}
-        <div className="footer-col links-col">
-          <div className="footer-title-row" onClick={() => toggleSection('shop')}>
-            <span className="footer-title">Shop</span>
-            <span className="mobile-toggle">
-              {expanded['shop'] ? <FaChevronUp /> : <FaChevronDown />}
+        {/* COL 2: CORPORATE */}
+        <div className="mk-footer-col">
+          <button
+            type="button"
+            className="mk-footer-title-row"
+            onClick={() => toggleSection("corporate")}
+            aria-expanded={Boolean(expanded.corporate)}
+          >
+            <span className="mk-footer-title">Corporate</span>
+            <span className="mk-mobile-toggle">
+              {expanded.corporate ? <FaChevronUp /> : <FaChevronDown />}
             </span>
-          </div>
-          <div className={`footer-link-list ${expanded['shop'] ? 'expanded' : ''}`}>
-            <Link to="/store" className="footer-link">All Products</Link>
-            <Link to="/store?category=Development%20Boards" className="footer-link">Development Boards</Link>
-            <Link to="/store?category=Sensors" className="footer-link">Sensors</Link>
-            <Link to="/store?category=Drone%20Parts" className="footer-link">Drone Parts</Link>
-            <Link to="/store?category=3D%20Printers%20and%20Parts" className="footer-link">3D Printers</Link>
+          </button>
+          <div className={`mk-footer-link-list ${expanded.corporate ? "expanded" : ""}`}>
+            <a href={corporateSectionHref("about")} className="mk-footer-link">About</a>
+            <a href={corporateSectionHref("solutions")} className="mk-footer-link">Solutions</a>
+            <a href={corporateSectionHref("education")} className="mk-footer-link">Education</a>
+            <a href={corporateSectionHref("laboratories")} className="mk-footer-link">Laboratories</a>
+            <a href={corporateSectionHref("projects")} className="mk-footer-link">Projects</a>
+            <a href={corporateSectionHref("contact")} className="mk-footer-link">Contact</a>
           </div>
         </div>
 
-        {/* COL 3: SUPPORT */}
-        <div className="footer-col links-col">
-          <div className="footer-title-row" onClick={() => toggleSection('support')}>
-            <span className="footer-title">Support</span>
-            <span className="mobile-toggle">
-              {expanded['support'] ? <FaChevronUp /> : <FaChevronDown />}
+        {/* COL 3: STORE & RESOURCES */}
+        <div className="mk-footer-col">
+          <button
+            type="button"
+            className="mk-footer-title-row"
+            onClick={() => toggleSection("store")}
+            aria-expanded={Boolean(expanded.store)}
+          >
+            <span className="mk-footer-title">Store &amp; Resources</span>
+            <span className="mk-mobile-toggle">
+              {expanded.store ? <FaChevronUp /> : <FaChevronDown />}
             </span>
-          </div>
-          <div className={`footer-link-list ${expanded['support'] ? 'expanded' : ''}`}>
-            <Link to="/about" className="footer-link">About Us</Link>
-            <Link to="/project-files" className="footer-link">Project Blueprints &amp; Files</Link>
-            <Link to="/team" className="footer-link">Tutors &amp; Staff</Link>
-            <Link to="/contact" className="footer-link">Contact Support</Link>
-            <Link to="/terms" className="footer-link">Terms of Service</Link>
-            <Link to="/privacy" className="footer-link">Privacy Policy</Link>
-            <Link to="/shipping-policy" className="footer-link">Shipping &amp; Returns</Link>
-            <Link to="/store/track-order" className="footer-link">Track Your Order</Link>
+          </button>
+          <div className={`mk-footer-link-list ${expanded.store ? "expanded" : ""}`}>
+            <Link to="/store" className="mk-footer-link">Explore Store</Link>
+            <Link to="/store/projects" className="mk-footer-link">Engineering Projects</Link>
+            <Link to="/store/project-files" className="mk-footer-link">Project Blueprints &amp; Files</Link>
+            <Link to="/store/workshops" className="mk-footer-link">Workshops</Link>
+            <Link to="/store/team" className="mk-footer-link">Instructors &amp; Team</Link>
+            <Link to="/store/track-order" className="mk-footer-link">Track Store Order</Link>
           </div>
         </div>
 
-        {/* COL 4: NEWSLETTER & TRACKING */}
-        <div className="footer-col newsletter-col">
-          <span className="footer-title">Stay Updated</span>
-          <p className="footer-text">Subscribe for the latest tech news.</p>
-          <div className="newsletter-form">
+        {/* COL 4: INSTITUTIONAL UPDATES & LEGAL */}
+        <div className="mk-footer-col mk-newsletter-col">
+          <span className="mk-footer-title">Institutional Updates</span>
+          <p className="mk-footer-text">
+            Receive updates on new robotics kits, workshop schedules, and educational releases.
+          </p>
+          <form className="mk-newsletter-form" onSubmit={handleSubscribe}>
+            <label htmlFor="footer-subscribe-email" className="mk-sr-only">
+              Email for updates
+            </label>
             <input
-              placeholder="Enter your email"
+              id="footer-subscribe-email"
+              type="email"
+              placeholder="Enter work or personal email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="newsletter-input"
+              className="mk-newsletter-input"
+              required
             />
             <button
-              onClick={handleSubscribe}
+              type="submit"
               disabled={loading}
-              className="newsletter-btn"
+              className="mk-newsletter-btn"
             >
-              {loading ? "..." : "Go"}
+              {loading ? "..." : "Subscribe"}
             </button>
+          </form>
+
+          <div className="mk-footer-legal-links">
+            <Link to="/store/terms" className="mk-footer-link">Terms</Link>
+            <Link to="/store/privacy" className="mk-footer-link">Privacy</Link>
+            <Link to="/store/shipping-policy" className="mk-footer-link">Shipping Policy</Link>
           </div>
         </div>
-
       </div>
 
-      <div className="footer-bottom">
-        <div className="footer-contact-mobile">
-          📧 mekaro.india@gmail.com
-        </div>
-        © {new Date().getFullYear()} MEKARO Electronics. All rights reserved.
+      <div className="mk-footer-bottom">
+        <span>© {new Date().getFullYear()} Mekaro India. All rights reserved.</span>
+        <span>Robotics Education • Institutional STEM Labs • Engineering Store</span>
       </div>
 
       <style>{`
-        /* --- GLOBAL --- */
-        .footer {
-          background: var(--bg-darker);
-          border-top: 1px solid rgba(255, 255, 255, 0.05);
-          padding: 40px 0 24px; /* Reduced from 80px */
-          font-family: 'Outfit', sans-serif;
-          color: var(--text-muted);
+        .mk-sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+
+        .mk-footer {
+          background: #0a1628;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 64px 0 28px;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          color: #cbd5e1;
           margin-top: auto;
         }
 
-        .footer-container {
-          max-width: 1280px;
+        .mk-footer-container {
+          max-width: 1240px;
           margin: 0 auto;
-          padding: 0 40px;
+          padding: 0 24px;
           display: grid;
-          grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-          gap: 60px;
+          grid-template-columns: 1.55fr 0.9fr 1fr 1.25fr;
+          gap: 48px;
         }
 
-        /* --- COLUMNS --- */
-        .footer-col {
+        .mk-footer-col {
           display: flex;
           flex-direction: column;
         }
 
-        /* --- BRAND --- */
-        .footer-logo {
-          display: flex; alignItems: center; gap: 12px;
-          color: #ffffff; font-size: 24px; font-weight: 700;
-          margin-bottom: 20px; letter-spacing: -0.02em;
-          font-family: 'Outfit', sans-serif;
-          text-decoration: none; /* Ensure it looks like a logo */
-        }
-        .logo-icon {
-          width: 28px; height: 28px;
-          background: linear-gradient(135deg, var(--primary), var(--secondary));
-          border-radius: 6px;
-          display: flex; alignItems: center; justifyContent: center;
-          color: #ffffff; font-weight: 800; font-size: 16px;
-          padding: 6.5px; margin: 0;
-          line-height: 1;
-        }
-        .logo-text {
-             font-weight: 800; font-size: 18px; 
-             background: linear-gradient(to right, #fff, #dadada);
-             -webkit-background-clip: text; 
-             -webkit-text-fill-color: transparent;
-        }
-        .footer-desc {
-          font-size: 14px; line-height: 1.6;
-          margin-bottom: 24px; color: var(--text-muted);
-          max-width: 280px;
+        .mk-footer-logo {
+          display: inline-flex;
+          align-items: center;
+          margin-bottom: 18px;
+          width: fit-content;
+          text-decoration: none;
         }
 
-        /* --- LINKS --- */
-        .footer-title {
-          color: #ffffff; font-size: 13px; font-weight: 700;
-          text-transform: uppercase; letter-spacing: 0.1em;
-          margin-bottom: 20px; display: block;
-        }
-        .footer-title-row { display: flex; justify-content: space-between; align-items: center; }
-        
-        .footer-link-list { display: flex; flex-direction: column; gap: 12px; }
-        .footer-link {
-          color: var(--text-muted); text-decoration: none; font-size: 14px;
-          transition: all 0.2s ease;
-          display: inline-block; width: fit-content;
-        }
-        .footer-link:hover { 
-          color: var(--primary); 
-          transform: translateX(4px); 
-          text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        .mk-footer-logo-img {
+          height: 44px;
+          width: auto;
+          object-fit: contain;
+          display: block;
         }
 
-        /* --- SOCIALS --- */
-        .social-icons { display: flex; gap: 16px; }
-        .social-icon { 
-          font-size: 18px; color: var(--text-muted); transition: all 0.2s ease; cursor: pointer; 
+        .mk-footer-desc {
+          font-size: 14px;
+          line-height: 1.65;
+          color: #94a3b8;
+          margin: 0 0 18px;
+          max-width: 340px;
         }
-        .social-icon:hover { color: #ffffff; transform: translateY(-2px); }
 
-        /* --- NEWSLETTER --- */
-        .newsletter-form { 
+        .mk-footer-meta {
           display: flex;
-          border: 1px solid rgba(255,255,255,0.1); 
+          flex-direction: column;
+          gap: 8px;
+          margin-bottom: 20px;
+        }
+
+        .mk-footer-meta-row {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: #cbd5e1;
+          font-size: 13.5px;
+          text-decoration: none;
+        }
+
+        .mk-footer-meta-row svg {
+          color: #22d3ee;
+          flex-shrink: 0;
+        }
+
+        .mk-footer-meta-row:hover {
+          color: #ffffff;
+        }
+
+        .mk-social-icons {
+          display: flex;
+          gap: 14px;
+        }
+
+        .mk-social-icons a {
+          width: 36px;
+          height: 36px;
           border-radius: 6px;
-          overflow: hidden; 
-          margin-top: 12px;
-          transition: all 0.2s;
-          background: rgba(255,255,255,0.02);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #cbd5e1;
+          transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
         }
-        .newsletter-form:focus-within { 
-          border-color: var(--primary); 
-          box-shadow: 0 0 0 1px var(--primary-glow);
-        }
-        
-        .newsletter-input {
-          background: transparent; border: none; padding: 12px 16px;
-          color: #ffffff; flex: 1; font-size: 14px; outline: none;
-        }
-        .newsletter-btn {
-          background: #ffffff; color: #000; border: none;
-          padding: 0 20px; font-weight: 700; font-size: 13px;
-          cursor: pointer; transition: background 0.2s;
-        }
-        .newsletter-btn:hover { background: var(--primary); color: #fff; }
 
-        /* --- BOTTOM BAR --- */
-        .footer-bottom {
-          margin-top: 60px; padding-top: 24px;
-          border-top: 1px solid rgba(255, 255, 255, 0.05);
-          text-align: center; font-size: 13px; color: #555;
+        .mk-social-icons a:hover {
+          color: #22d3ee;
+          border-color: #22d3ee;
+          background: rgba(34, 211, 238, 0.08);
         }
-        .footer-contact-mobile { display: none; }
-        .mobile-toggle { display: none; color: #fff; }
 
-        /* --- RESPONSIVE --- */
+        .mk-social-icon {
+          font-size: 16px;
+        }
+
+        .mk-footer-title-row {
+          background: none;
+          border: none;
+          padding: 0;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: default;
+          text-align: left;
+        }
+
+        .mk-footer-title {
+          color: #ffffff;
+          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          margin-bottom: 18px;
+          display: block;
+        }
+
+        .mk-mobile-toggle {
+          display: none;
+          color: #cbd5e1;
+          font-size: 12px;
+        }
+
+        .mk-footer-link-list {
+          display: flex;
+          flex-direction: column;
+          gap: 11px;
+        }
+
+        .mk-footer-link {
+          color: #94a3b8;
+          text-decoration: none;
+          font-size: 14px;
+          transition: color 0.2s ease;
+          width: fit-content;
+        }
+
+        .mk-footer-link:hover {
+          color: #22d3ee;
+        }
+
+        .mk-footer-text {
+          font-size: 13.5px;
+          line-height: 1.6;
+          color: #94a3b8;
+          margin: 0 0 14px;
+        }
+
+        .mk-newsletter-form {
+          display: flex;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: 6px;
+          overflow: hidden;
+          background: rgba(255, 255, 255, 0.04);
+        }
+
+        .mk-newsletter-form:focus-within {
+          border-color: #22d3ee;
+        }
+
+        .mk-newsletter-input {
+          background: transparent;
+          border: none;
+          padding: 11px 13px;
+          color: #ffffff;
+          flex: 1;
+          min-width: 0;
+          font-size: 13.5px;
+          outline: none;
+        }
+
+        .mk-newsletter-input::placeholder {
+          color: #64748b;
+        }
+
+        .mk-newsletter-btn {
+          background: #0891b2;
+          color: #ffffff;
+          border: none;
+          padding: 0 16px;
+          font-weight: 600;
+          font-size: 13px;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        .mk-newsletter-btn:hover:not(:disabled) {
+          background: #0e7490;
+        }
+
+        .mk-newsletter-btn:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+
+        .mk-footer-legal-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-top: 18px;
+          font-size: 12.5px;
+        }
+
+        .mk-footer-legal-links .mk-footer-link {
+          font-size: 12.5px;
+          color: #64748b;
+        }
+
+        .mk-footer-bottom {
+          max-width: 1240px;
+          margin: 44px auto 0;
+          padding: 20px 24px 0;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+          font-size: 13px;
+          color: #64748b;
+        }
+
         @media (max-width: 1024px) {
-          .footer-container { 
-            grid-template-columns: 1fr 1fr; 
-            gap: 40px; 
+          .mk-footer-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
           }
         }
 
         @media (max-width: 768px) {
-          .footer.hide-on-mobile {
+          .mk-footer.hide-on-mobile {
             display: none !important;
           }
-          .footer { padding: 40px 0 24px; }
-          .footer-container { display: flex; flex-direction: column; gap: 0; padding: 0 24px; }
-          
-          .footer-col { margin-bottom: 0; }
-          .brand-col { margin-bottom: 32px; }
-          .newsletter-col { margin-top: 32px; }
 
-          .footer-title-row { 
-            padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer;
-          }
-          .footer-title { margin-bottom: 0; }
-          .mobile-toggle { display: block; opacity: 0.8; }
-
-          .footer-link-list {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.3s ease, margin 0.3s ease;
-          }
-          .footer-link-list.expanded {
-            max-height: 300px; margin: 12px 0;
+          .mk-footer {
+            padding: 44px 0 24px;
           }
 
-          .footer-bottom { 
-            margin-top: 32px; text-align: left; padding: 24px; 
-            color: var(--text-muted);
+          .mk-footer-container {
+            grid-template-columns: 1fr;
+            gap: 0;
           }
-          .footer-contact-mobile { display: block; margin-bottom: 8px; color: #fff; }
+
+          .mk-brand-col {
+            margin-bottom: 24px;
+          }
+
+          .mk-footer-title-row {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+          }
+
+          .mk-footer-title {
+            margin-bottom: 0;
+          }
+
+          .mk-mobile-toggle {
+            display: inline-flex;
+          }
+
+          .mk-footer-link-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease, margin 0.25s ease;
+          }
+
+          .mk-footer-link-list.expanded {
+            max-height: 280px;
+            margin: 12px 0;
+          }
+
+          .mk-newsletter-col {
+            margin-top: 24px;
+          }
+
+          .mk-newsletter-col .mk-footer-title {
+            margin-bottom: 10px;
+          }
+
+          .mk-footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: 32px;
+          }
         }
       `}</style>
     </footer>

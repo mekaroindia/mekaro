@@ -57,8 +57,12 @@ export default function Navbar() {
               {mobileMenuOpen ? <FaTimes /> : <FaBars />}
             </div>
 
-            <Link to="/" style={logoStyle}>
-              <span style={{ fontWeight: "800", fontSize: "20px", background: "linear-gradient(to right, #fff, #dadada)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>MEKARO.</span>
+            <Link to="/" style={logoStyle} aria-label="Mekaro India Home">
+              <img
+                src="/mekaro_logo.png"
+                alt="Mekaro India"
+                style={{ height: "38px", width: "auto", objectFit: "contain", display: "block" }}
+              />
             </Link>
           </div>
 
