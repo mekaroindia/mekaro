@@ -17,6 +17,41 @@ import Footer from "../components/Footer";
 import { coreTeam } from "../data/team";
 import "./CorporateHome.css";
 
+const HERO_WORKS = [
+  {
+    id: "labs",
+    title: "Turnkey Robotics Labs",
+    subtitle: "Planned spaces & 3D printing",
+    image: "/assets/corporate/stem-lab-environment.jpg",
+    alt: "Commissioned school robotics laboratory with benches, CAD stations, and 3D printers",
+    spanClass: "is-wide",
+  },
+  {
+    id: "classroom",
+    title: "Student STEM Sessions",
+    subtitle: "Structured cohort builds",
+    image: "/assets/corporate/pillar-education.jpg",
+    alt: "School students assembling and testing an ultrasonic robotics vehicle",
+    spanClass: "is-compact",
+  },
+  {
+    id: "hardware",
+    title: "Controllers & Sensor Kits",
+    subtitle: "Curated classroom hardware",
+    image: "/assets/corporate/hero-hardware-kits.jpg",
+    alt: "Microcontroller board, servo motor, ultrasonic sensor, OLED module, and tools",
+    spanClass: "is-compact",
+  },
+  {
+    id: "workshops",
+    title: "Faculty & Campus Workshops",
+    subtitle: "Guided onboarding & robotics demos",
+    image: "/assets/corporate/why-educator-support.jpg",
+    alt: "Mekaro robotics engineer conducting hands-on robotic arm onboarding with educators",
+    spanClass: "is-wide",
+  },
+];
+
 const FOUNDER_FOCUS = {
   1: "Vision, strategy & institutional partnerships",
   2: "Technical architecture, software & robotics systems",
@@ -1049,41 +1084,22 @@ export default function CorporateHome() {
                     Explore Our Solutions
                   </button>
                 </div>
-
-                <div className="mk-audience-strip">
-                  <div className="mk-audience-item">
-                    <strong>School Management &amp; Principals</strong>
-                    <span>Turnkey STEM infrastructure &amp; transparent institutional planning</span>
-                  </div>
-                  <div className="mk-audience-item">
-                    <strong>STEM Coordinators &amp; Educators</strong>
-                    <span>Practical learning tracks, hardware kits &amp; teaching enablement</span>
-                  </div>
-                </div>
               </div>
 
               <div className="mk-hero-media mk-hero-anim-2">
-                <div className="mk-hero-primary-frame" ref={heroFrameRef}>
-                  <img
-                    src="/assets/corporate/stem-lab-environment.jpg"
-                    alt="Modern school robotics and STEM laboratory equipped with workbenches, 3D printers, and CAD stations"
-                    className="mk-hero-primary-img"
-                    width="1200"
-                    height="750"
-                  />
-                  <div className="mk-hero-caption">
-                    <strong>Institutional Robotics Lab Environment</strong>
-                    <span>PLANNING · COMMISSIONING</span>
-                  </div>
-                </div>
-
-                <div className="mk-hero-inset">
-                  <img
-                    src="/assets/corporate/hardware-kit-ecosystem.jpg"
-                    alt="Curated robotics controllers, ultrasonic sensors, servo actuators, and precision lab tools"
-                    width="420"
-                    height="264"
-                  />
+                <div className="mk-hero-collage" ref={heroFrameRef}>
+                  {HERO_WORKS.map((work) => (
+                    <figure
+                      key={work.id}
+                      className={`mk-hero-work ${work.spanClass} mk-hero-work-${work.id}`}
+                    >
+                      <img src={work.image} alt={work.alt} />
+                      <figcaption className="mk-hero-work-cap">
+                        <strong>{work.title}</strong>
+                        <span>{work.subtitle}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
             </div>

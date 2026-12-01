@@ -145,6 +145,8 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
       name: /Bringing Robotics and STEM Learning Into Every Classroom\./i,
     })
   ).toBeInTheDocument();
+  expect(document.querySelector(".mk-audience-strip")).toBeNull();
+  expect(document.querySelectorAll(".mk-hero-collage img")).toHaveLength(4);
 
   expect(
     screen.getByText(/Connecting Classroom Learning With Real Engineering Practice/i)
