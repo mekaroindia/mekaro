@@ -329,65 +329,47 @@ const PARTNERSHIP_FRAMEWORK = [
 
 const WHY_MEKARO_ITEMS = [
   {
-    title: "Unified Education + Hardware Ecosystem",
-    detail:
-      "Unlike vendors that only sell disconnected kits or theory slides, Mekaro connects classroom programs with real prototyping hardware and lab setups.",
+    code: "01",
+    title: "Unified Ecosystem",
+    detail: "Curriculum, prototyping kits, and turnkey lab setups aligned together.",
   },
   {
-    title: "Designed Around Institutional Practicality",
-    detail:
-      "Spaces, kit organization, and session activities are planned so teachers can manage full student batches smoothly.",
+    code: "02",
+    title: "Complete Infrastructure",
+    detail: "Layout, benches, computers, kits, and 3D printing scoped coherently.",
   },
   {
-    title: "Complete Laboratory Infrastructure Support",
-    detail:
-      "From floor layout and ergonomic workbenches to 3D printers, computers, and electronics inventories, every element is scoped coherently.",
+    code: "03",
+    title: "Project-Led Learning",
+    detail: "Students build working circuits and physical prototypes beyond theory.",
   },
   {
-    title: "Practical Project-Led Pedagogy",
-    detail:
-      "Students build working circuits, sensor-driven mechanisms, and tangible engineering prototypes rather than memorizing concepts.",
-  },
-  {
-    title: "Transparent Process & Direct Technical Support",
-    detail:
-      "Schools receive clear requirement documentation, verified equipment lists, and responsive assistance without exaggerated claims.",
-  },
-  {
-    title: "Educator Enablement Included",
-    detail:
-      "Labs remain active throughout the academic year when faculty receive clear workflows, reference blueprints, and practical orientation.",
+    code: "04",
+    title: "Educator Enablement",
+    detail: "Faculty onboarding, structured lab workflows, and responsive support.",
   },
 ];
 
 const FAQS = [
   {
     q: "What does a school robotics laboratory require?",
-    a: "A functional school robotics laboratory requires dedicated workspace with workbenches, accessible power outlets, computing stations for programming and CAD, robotics and electronics kits organized in storage bins, basic testing tools, and prototyping equipment such as 3D printers.",
+    a: "Dedicated workbenches, accessible power outlets, computing stations, organized robotics/electronics kits, basic testing tools, and 3D prototyping equipment.",
   },
   {
     q: "Can Mekaro plan and set up a complete robotics laboratory?",
-    a: "Yes. Mekaro handles requirement scoping, spatial planning, furniture and workstation coordination, robotics kits, electronics supplies, 3D printing equipment, installation, and commissioning.",
+    a: "Yes. We manage scoping, spatial layout, furniture, kits, electronics supplies, 3D printers, installation, and commissioning.",
   },
   {
-    q: "How does a school determine which grade levels can participate?",
-    a: "During discovery, Mekaro works with your school coordinators to align learning themes—from foundational electronics and mechanical assembly to programming and prototyping—around your participating grade levels.",
+    q: "How are grade levels and curriculum support structured?",
+    a: "Learning tracks align with your participating grades and include educator onboarding plus practical lab session guides.",
   },
   {
-    q: "Does Mekaro provide educator orientation and curriculum support?",
-    a: "Yes. Institutional setups and partnerships include educator onboarding and practical session resources so teachers can guide lab activities confidently.",
+    q: "Can a school request a customised quotation?",
+    a: "Yes. Proposals are tailored to room dimensions, batch size, and academic goals via our consultation form below.",
   },
   {
-    q: "Can a school request a customised proposal and quotation?",
-    a: "Yes. Every school has different room dimensions, batch sizes, and budget priorities. Use the institutional enquiry form below to request a tailored specification and quotation.",
-  },
-  {
-    q: "How does the institutional partnership process begin?",
-    a: "Begin by sharing your institution's requirements through our contact section or emailing mekaro.india@gmail.com. We schedule an initial consultation to review space and educational objectives before drafting a structured plan.",
-  },
-  {
-    q: "Can schools or students also source components individually?",
-    a: "Yes. Verified robotics parts, development boards, sensors, drone parts, and 3D printer components are available directly through the Mekaro Store at /store.",
+    q: "Can schools or students source hardware separately?",
+    a: "Yes. Curated boards, sensors, drone parts, and 3D printer components are available directly at /store.",
   },
 ];
 
@@ -1476,18 +1458,22 @@ export default function CorporateHome() {
         ==================================================================== */}
         <section id="why-mekaro" className="mk-section mk-band-stone">
           <div className="mk-container">
-            <div className="mk-why-faq-grid">
-              <div className="mk-why-col mk-reveal">
+            <div className="mk-section-head mk-reveal">
+              <div>
                 <div className="mk-eyebrow">06 · Why Choose Mekaro</div>
                 <h2 className="mk-h2">Built Around Technical Capability &amp; Institutional Trust</h2>
-                <p className="mk-overview-copy">
-                  Principals and STEM coordinators need a partner who handles educational clarity and
-                  physical engineering hardware with equal care.
-                </p>
+              </div>
+              <p className="mk-lead">
+                Educational clarity paired with reliable laboratory hardware and engineering support.
+              </p>
+            </div>
 
-                <div className="mk-why-items">
+            <div className="mk-why-faq-grid">
+              <div className="mk-why-col mk-reveal">
+                <div className="mk-why-cards">
                   {WHY_MEKARO_ITEMS.map((item) => (
-                    <div key={item.title} className="mk-why-item">
+                    <div key={item.title} className="mk-why-card">
+                      <span>{item.code}</span>
                       <strong>{item.title}</strong>
                       <p>{item.detail}</p>
                     </div>
@@ -1496,7 +1482,7 @@ export default function CorporateHome() {
               </div>
 
               <div id="faq" className="mk-faq-col mk-reveal">
-                <h3>Institutional Frequently Asked Questions</h3>
+                <h3>Frequently Asked Questions</h3>
                 <div>
                   {FAQS.map((faq, idx) => {
                     const isOpen = openFaqIndex === idx;

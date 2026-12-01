@@ -154,7 +154,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
     screen.getByText(/Turnkey Robotics & STEM Laboratories Built for Active Classrooms/i)
   ).toBeInTheDocument();
   expect(screen.getByText(/How a School Works With Mekaro/i)).toBeInTheDocument();
-  expect(screen.getByText(/Institutional Frequently Asked Questions/i)).toBeInTheDocument();
+  expect(screen.getByText(/^Frequently Asked Questions$/i)).toBeInTheDocument();
 
   const logos = screen.getAllByAltText(/Mekaro India/i);
   expect(logos.length).toBeGreaterThanOrEqual(2);

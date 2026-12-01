@@ -1384,52 +1384,73 @@
 .mk-why-faq-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 44px;
-  align-items: start;
+  gap: 36px;
+  align-items: stretch;
 }
 
 .mk-why-col {
-  grid-column: span 5;
+  grid-column: span 6;
+  display: flex;
 }
 
-.mk-why-items {
-  margin-top: 24px;
+.mk-why-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.mk-why-card {
+  background-color: var(--mk-white);
+  border: 1px solid var(--mk-border);
+  border-top: 2px solid var(--mk-cyan);
+  border-radius: var(--mk-radius-sm);
+  padding: 22px 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: flex-start;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.mk-why-item {
-  border-left: 2px solid var(--mk-cyan);
-  padding-left: 16px;
+.mk-why-card:hover {
+  border-color: var(--mk-navy);
+  border-top-color: var(--mk-cyan);
+  box-shadow: 0 10px 24px rgba(10, 22, 40, 0.05);
 }
 
-.mk-why-item strong {
+.mk-why-card span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--mk-cyan-dark);
+  margin-bottom: 10px;
+}
+
+.mk-why-card strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   color: var(--mk-navy);
-  margin-bottom: 3px;
+  margin-bottom: 8px;
 }
 
-.mk-why-item p {
+.mk-why-card p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.55;
-  color: var(--mk-body);
+  color: var(--mk-muted);
 }
 
 .mk-faq-col {
-  grid-column: span 7;
+  grid-column: span 6;
   background-color: var(--mk-white);
   border: 1px solid var(--mk-border);
   border-radius: var(--mk-radius-md);
-  padding: 28px 30px;
+  padding: 26px 28px;
 }
 
 .mk-faq-col h3 {
-  font-size: 1.35rem;
-  margin-bottom: 18px;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
 }
 
 .mk-faq-item {
@@ -1440,14 +1461,14 @@
   width: 100%;
   background: none;
   border: none;
-  padding: 16px 0;
+  padding: 14px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   text-align: left;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--mk-navy);
   cursor: pointer;
@@ -1455,7 +1476,7 @@
 
 .mk-faq-icon {
   color: var(--mk-cyan-dark);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -1465,9 +1486,9 @@
 }
 
 .mk-faq-panel {
-  padding-bottom: 16px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  padding-bottom: 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
   color: var(--mk-body);
 }
 
@@ -1974,43 +1995,50 @@
 
   /* 06 Why Mekaro & FAQ fit */
   .mk-why-faq-grid {
-    gap: 32px;
-    align-items: center;
+    gap: 28px;
+    align-items: stretch;
   }
 
-  .mk-why-items {
-    margin-top: 10px;
-    gap: 7px;
+  .mk-why-cards {
+    gap: 14px;
   }
 
-  .mk-why-item strong {
-    font-size: 0.86rem;
-    margin-bottom: 1px;
+  .mk-why-card {
+    padding: 18px 16px;
   }
 
-  .mk-why-item p {
-    font-size: 0.77rem;
-    line-height: 1.36;
-  }
-
-  .mk-faq-col {
-    padding: 14px 20px;
-  }
-
-  .mk-faq-col h3 {
-    font-size: 1.08rem;
+  .mk-why-card span {
     margin-bottom: 6px;
   }
 
+  .mk-why-card strong {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+  }
+
+  .mk-why-card p {
+    font-size: 0.81rem;
+    line-height: 1.45;
+  }
+
+  .mk-faq-col {
+    padding: 20px 24px;
+  }
+
+  .mk-faq-col h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+
   .mk-faq-trigger {
-    padding: 7px 0;
-    font-size: 0.84rem;
+    padding: 11px 0;
+    font-size: 0.88rem;
   }
 
   .mk-faq-panel {
-    padding-bottom: 7px;
-    font-size: 0.78rem;
-    line-height: 1.38;
+    padding-bottom: 11px;
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 
   /* 08 Contact fit */
@@ -2167,6 +2195,7 @@
 
   .mk-audience-strip,
   .mk-pillars-matrix,
+  .mk-why-cards,
   .mk-service-quad,
   .mk-edu-topics,
   .mk-lab-checklist,
