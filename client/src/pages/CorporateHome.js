@@ -15,7 +15,6 @@ import { toast } from "react-toastify";
 import API from "../api/axios";
 import Footer from "../components/Footer";
 import { coreTeam } from "../data/team";
-import { getImageUrl } from "../utils/imageUtils";
 import "./CorporateHome.css";
 
 const FOUNDER_FOCUS = {
@@ -508,9 +507,6 @@ export default function CorporateHome() {
   const [activeTrackId, setActiveTrackId] = useState(EDUCATION_TRACKS[0].id);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
-  const [projects, setProjects] = useState([]);
-  const [projectsLoaded, setProjectsLoaded] = useState(false);
-
   const [form, setForm] = useState({
     name: "",
     designation: "",
@@ -534,69 +530,6 @@ export default function CorporateHome() {
   const activeService = SOLUTIONS.find((s) => s.id === selectedServiceId) || SOLUTIONS[0];
   const activeTrack = EDUCATION_TRACKS.find((t) => t.id === activeTrackId) || EDUCATION_TRACKS[0];
 
-  // Fetch showcase projects & innovative builds gracefully
-  useEffect(() => {
-    let active = true;
-    Promise.allSettled([
-      API.get("/api/projects/showcase/"),
-      API.get("/api/products/?is_innovative_project=true"),
-    ])
-      .then((results) => {
-        if (!active) return;
-        const list = [];
-        const showcaseRes = results[0];
-        const prodRes = results[1];
-
-        if (showcaseRes.status === "fulfilled" && Array.isArray(showcaseRes.value?.data)) {
-          showcaseRes.value.data.slice(0, 3).forEach((item) => {
-            list.push({
-              id: `proj-${item.id}`,
-              title: item.title || "Engineering Project",
-              description:
-                item.description ||
-                "Hands-on robotics and embedded prototype documented for student learners.",
-              tag: item.category || "Robotics & Embedded Systems",
-              image: getImageUrl(item.image) || "/assets/neon_robotics_banner_v2.png",
-              to: "/store/projects",
-            });
-          });
-        }
-
-        if (prodRes.status === "fulfilled") {
-          const prodItems = Array.isArray(prodRes.value?.data?.results)
-            ? prodRes.value.data.results
-            : Array.isArray(prodRes.value?.data)
-              ? prodRes.value.data
-              : [];
-          prodItems.slice(0, Math.max(0, 3 - list.length)).forEach((p) => {
-            const firstImg =
-              p.product_images?.[0]?.image ||
-              (Array.isArray(p.images) && p.images[0]) ||
-              null;
-            list.push({
-              id: `prod-${p.id}`,
-              title: p.title,
-              description:
-                p.description ||
-                "Hardware build kit curated for hands-on experimentation and classroom projects.",
-              tag: p.category?.name || "Hardware Innovation Kit",
-              image: getImageUrl(firstImg) || "/assets/corporate/hardware-kit-ecosystem.jpg",
-              to: `/store/product/${p.id}`,
-            });
-          });
-        }
-
-        setProjects(list);
-      })
-      .finally(() => {
-        if (active) setProjectsLoaded(true);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   // Scroll state + active nav section tracking + parallax
   useEffect(() => {
     const prefersReducedMotion =
@@ -604,7 +537,7 @@ export default function CorporateHome() {
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const sectionIds = ["about", "solutions", "education", "laboratories", "projects", "contact"];
+    const sectionIds = ["about", "solutions", "education", "laboratories", "contact"];
     const onScroll = () => {
       const y = window.scrollY || window.pageYOffset || 0;
       setScrolled(y > 24);
@@ -938,13 +871,6 @@ export default function CorporateHome() {
             </button>
             <button
               type="button"
-              className={`mk-nav-link ${activeNav === "projects" ? "is-active" : ""}`}
-              onClick={() => scrollToSection("projects")}
-            >
-              Projects
-            </button>
-            <button
-              type="button"
               className={`mk-nav-link ${activeNav === "contact" ? "is-active" : ""}`}
               onClick={() => scrollToSection("contact")}
             >
@@ -1042,9 +968,6 @@ export default function CorporateHome() {
           </button>
           <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("laboratories")}>
             Laboratories
-          </button>
-          <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("projects")}>
-            Projects
           </button>
           <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("contact")}>
             Contact
@@ -1549,165 +1472,13 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            06. PROJECT PORTFOLIO
-        ==================================================================== */}
-        <section id="projects" className="mk-section mk-band-white">
-          <div className="mk-container">
-            <div className="mk-section-head mk-reveal">
-              <div>
-                <div className="mk-eyebrow">06 · Project Portfolio</div>
-                <h2 className="mk-h2">Hardware Prototyping &amp; Project Ecosystem</h2>
-              </div>
-              <Link to="/store/projects" className="mk-btn mk-btn-outline">
-                Explore All Engineering Projects <FaArrowRight />
-              </Link>
-            </div>
-
-            {projects.length > 0 ? (
-              <div className="mk-portfolio-grid mk-reveal">
-                <article className="mk-featured-project">
-                  <div className="mk-featured-img-wrap">
-                    <img
-                      src={projects[0].image}
-                      alt={projects[0].title}
-                      loading="lazy"
-                      width="960"
-                      height="540"
-                    />
-                  </div>
-                  <div className="mk-featured-body">
-                    <span className="mk-tech-tag">{projects[0].tag}</span>
-                    <h3>{projects[0].title}</h3>
-                    <p>{projects[0].description}</p>
-                    <div className="mk-portfolio-actions">
-                      <Link to={projects[0].to} className="mk-btn mk-btn-primary">
-                        View Project <FaArrowRight />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="mk-project-side">
-                  {projects.slice(1, 3).map((proj) => (
-                    <article key={proj.id} className="mk-mini-project">
-                      <div className="mk-mini-thumb">
-                        <img src={proj.image} alt={proj.title} loading="lazy" width="480" height="270" />
-                      </div>
-                      <span className="mk-tech-tag">{proj.tag}</span>
-                      <h4>{proj.title}</h4>
-                      <p>{proj.description}</p>
-                      <div style={{ marginTop: "8px" }}>
-                        <Link to={proj.to} className="mk-inline-link">
-                          Inspect Project Details <FaArrowRight />
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
-                  {projects.length === 1 && (
-                    <article className="mk-mini-project">
-                      <span className="mk-tech-tag">DOCUMENTATION · BLUEPRINTS</span>
-                      <h4>Project Files &amp; Component Store</h4>
-                      <p>
-                        Explore downloadable project blueprints alongside tested microcontrollers,
-                        sensors, drone components, and 3D printer hardware in the Mekaro Store.
-                      </p>
-                      <div style={{ marginTop: "8px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                        <Link to="/store/project-files" className="mk-inline-link">
-                          Project Blueprints <FaArrowRight />
-                        </Link>
-                        <Link to="/store" className="mk-inline-link">
-                          Mekaro Store <FaArrowRight />
-                        </Link>
-                      </div>
-                    </article>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="mk-portfolio-grid mk-reveal">
-                <article className="mk-featured-project">
-                  <div className="mk-featured-img-wrap">
-                    <img
-                      src="/assets/neon_robotics_banner_v2.png"
-                      alt="Mekaro robotics engineering bench with robotic arm, chassis modules, and CAD schematic display"
-                      loading="lazy"
-                      width="960"
-                      height="540"
-                    />
-                  </div>
-                  <div className="mk-featured-body">
-                    <span className="mk-tech-tag">
-                      {projectsLoaded ? "EMBEDDED HARDWARE · ROBOTICS BUILDS" : "LOADING PORTFOLIO"}
-                    </span>
-                    <h3>Applied Student Engineering &amp; Prototype Development</h3>
-                    <p>
-                      Mekaro projects guide students through component selection, schematic planning,
-                      microcontroller programming, and physical assembly. Rather than displaying static
-                      models, we encourage schools and student makers to inspect real hardware builds and
-                      project blueprints directly.
-                    </p>
-                    <div className="mk-portfolio-actions">
-                      <Link to="/store/projects" className="mk-btn mk-btn-primary">
-                        Browse Engineering Projects <FaArrowRight />
-                      </Link>
-                      <Link to="/store/project-files" className="mk-btn mk-btn-outline">
-                        Project Blueprints &amp; Files
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="mk-project-side">
-                  <article className="mk-mini-project">
-                    <div className="mk-mini-thumb">
-                      <img
-                        src="/assets/corporate/hardware-kit-ecosystem.jpg"
-                        alt="Curated robotics controllers, sensors, actuators, and measuring equipment"
-                        loading="lazy"
-                        width="640"
-                        height="360"
-                      />
-                    </div>
-                    <span className="mk-tech-tag">HARDWARE SUPPLY · MEKARO STORE</span>
-                    <h4>Curated Robotics &amp; Electronics Inventory</h4>
-                    <p>
-                      Development boards, sensor modules, actuators, drone frames, and 3D printer parts
-                      sourced for classroom labs and independent builders.
-                    </p>
-                    <div style={{ marginTop: "8px" }}>
-                      <Link to="/store" className="mk-inline-link">
-                        Explore Hardware Store <FaArrowRight />
-                      </Link>
-                    </div>
-                  </article>
-
-                  <article className="mk-mini-project">
-                    <span className="mk-tech-tag">WORKSHOPS &amp; PRACTICAL BUILDS</span>
-                    <h4>Institutional Workshops &amp; Technical Training</h4>
-                    <p>
-                      Focused short-term hardware workshops introducing students to sensors,
-                      microcontrollers, and practical troubleshooting.
-                    </p>
-                    <div style={{ marginTop: "8px" }}>
-                      <Link to="/store/workshops" className="mk-inline-link">
-                        View Workshops <FaArrowRight />
-                      </Link>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* ===================================================================
-            07. WHY MEKARO & INSTITUTIONAL FAQ
+            06. WHY MEKARO & INSTITUTIONAL FAQ
         ==================================================================== */}
         <section id="why-mekaro" className="mk-section mk-band-stone">
           <div className="mk-container">
             <div className="mk-why-faq-grid">
               <div className="mk-why-col mk-reveal">
-                <div className="mk-eyebrow">07 · Why Choose Mekaro</div>
+                <div className="mk-eyebrow">06 · Why Choose Mekaro</div>
                 <h2 className="mk-h2">Built Around Technical Capability &amp; Institutional Trust</h2>
                 <p className="mk-overview-copy">
                   Principals and STEM coordinators need a partner who handles educational clarity and
@@ -1751,13 +1522,13 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            08. INSTITUTIONAL CONTACT & ENQUIRY
+            07. INSTITUTIONAL CONTACT & ENQUIRY
         ==================================================================== */}
         <section id="contact" className="mk-section mk-band-white">
           <div className="mk-container">
             <div className="mk-contact-grid">
               <div className="mk-contact-info mk-reveal">
-                <div className="mk-eyebrow">08 · Consultation &amp; Proposals</div>
+                <div className="mk-eyebrow">07 · Consultation &amp; Proposals</div>
                 <h2 className="mk-h2">Let&apos;s Plan Your School&apos;s Next STEM Initiative.</h2>
                 <p className="mk-overview-copy">
                   Whether your institution is planning a dedicated robotics laboratory, introducing

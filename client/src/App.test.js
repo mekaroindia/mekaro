@@ -237,31 +237,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
     });
   });
 
-  view.unmount();
-});
-
-test("renders live showcase projects when available", async () => {
-  API.get.mockImplementation((url) => {
-    if (url.startsWith("/api/projects/showcase/")) {
-      return Promise.resolve({
-        data: [
-          {
-            id: 7,
-            title: "Autonomous Line Follower Platform",
-            description: "IR sensor array rover for closed-loop classroom control.",
-            category: "Robotics & Control",
-            image: "/assets/neon_robotics_banner_v2.png",
-          },
-        ],
-      });
-    }
-    return Promise.resolve({ data: [] });
-  });
-
-  const view = renderAt("/");
-  expect(
-    await screen.findByText(/Autonomous Line Follower Platform/i)
-  ).toBeInTheDocument();
+  expect(document.getElementById("projects")).toBeNull();
   view.unmount();
 });
 

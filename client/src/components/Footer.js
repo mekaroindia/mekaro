@@ -127,7 +127,6 @@ export default function Footer({ hideOnMobile }) {
             <a href={corporateSectionHref("solutions")} className="mk-footer-link">Solutions</a>
             <a href={corporateSectionHref("education")} className="mk-footer-link">Education</a>
             <a href={corporateSectionHref("laboratories")} className="mk-footer-link">Laboratories</a>
-            <a href={corporateSectionHref("projects")} className="mk-footer-link">Projects</a>
             <a href={corporateSectionHref("contact")} className="mk-footer-link">Contact</a>
           </div>
         </div>
