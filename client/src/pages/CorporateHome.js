@@ -18,11 +18,11 @@ import { coreTeam } from "../data/team";
 import { getImageUrl } from "../utils/imageUtils";
 import "./CorporateHome.css";
 
-const FOUNDER_PHOTOS = {
-  1: "/media/Coreteam/harish.jpg",
-  2: "/media/Coreteam/kannan.jpg",
-  3: "/media/Coreteam/hari.jpg",
-  4: "/media/Coreteam/ash.jpg",
+const FOUNDER_FOCUS = {
+  1: "Vision, strategy & institutional partnerships",
+  2: "Technical architecture, software & robotics systems",
+  3: "Operations, execution & school project delivery",
+  4: "Administration, coordination & documentation",
 };
 
 const SOLUTIONS = [
@@ -566,8 +566,8 @@ export default function CorporateHome() {
           const prodItems = Array.isArray(prodRes.value?.data?.results)
             ? prodRes.value.data.results
             : Array.isArray(prodRes.value?.data)
-            ? prodRes.value.data
-            : [];
+              ? prodRes.value.data
+              : [];
           prodItems.slice(0, Math.max(0, 3 - list.length)).forEach((p) => {
             const firstImg =
               p.product_images?.[0]?.image ||
@@ -861,7 +861,6 @@ export default function CorporateHome() {
                 height="30"
               />
             </span>
-            <span className="mk-logo-tag">ROBOTICS &amp; STEM</span>
           </a>
 
           <div className="mk-nav-center">
@@ -1142,7 +1141,7 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            01. COMPANY OVERVIEW & VERIFIED LEADERSHIP
+            01. COMPANY OVERVIEW & LEADERSHIP DIRECTORY
         ==================================================================== */}
         <section id="about" className="mk-section mk-band-white">
           <div className="mk-container">
@@ -1151,15 +1150,9 @@ export default function CorporateHome() {
                 <div className="mk-eyebrow">01 · Company Overview</div>
                 <h2 className="mk-h2">Connecting Classroom Learning With Real Engineering Practice</h2>
                 <p className="mk-overview-copy">
-                  Mekaro India was established to bridge the gap between conceptual science education
-                  and functional engineering execution. We support schools in moving beyond rote
-                  demonstrations so students learn by building, testing, and refining physical
-                  systems.
-                </p>
-                <p className="mk-overview-copy">
-                  Our work operates at the intersection of four disciplines: structured education,
-                  applied robotics technology, practical engineering workflows, and physical laboratory
-                  infrastructure—reinforced by an active engineering components store at{" "}
+                  Mekaro India helps schools bring hands-on robotics education, structured STEM
+                  programs, and turnkey laboratories into active classrooms—supported by our
+                  engineering hardware store at{" "}
                   <Link to="/store" className="mk-inline-link">
                     /store
                   </Link>
@@ -1168,20 +1161,24 @@ export default function CorporateHome() {
 
                 <div className="mk-pillars-matrix">
                   <div className="mk-pillar-cell">
+                    <em>01</em>
                     <strong>Education</strong>
-                    <span>Structured concepts built around progressive classroom labs.</span>
+                    <span>Structured classroom labs</span>
                   </div>
                   <div className="mk-pillar-cell">
+                    <em>02</em>
                     <strong>Technology</strong>
-                    <span>Controllers, sensors, motors, and embedded automation tools.</span>
+                    <span>Controllers &amp; sensors</span>
                   </div>
                   <div className="mk-pillar-cell">
+                    <em>03</em>
                     <strong>Engineering</strong>
-                    <span>Design thinking, wiring discipline, CAD, and 3D prototyping.</span>
+                    <span>CAD &amp; 3D prototyping</span>
                   </div>
                   <div className="mk-pillar-cell">
-                    <strong>Practical Innovation</strong>
-                    <span>Following Build · Break · Make from sketch to testable build.</span>
+                    <em>04</em>
+                    <strong>Practice</strong>
+                    <span>Build · Break · Make</span>
                   </div>
                 </div>
               </div>
@@ -1190,43 +1187,34 @@ export default function CorporateHome() {
                 <div className="mk-team-header">
                   <h3>Founding Leadership</h3>
                   <Link to="/store/team" className="mk-inline-link">
-                    View Instructors &amp; Technical Staff <FaArrowRight />
+                    Instructors &amp; Technical Staff <FaArrowRight />
                   </Link>
                 </div>
 
-                <div className="mk-team-grid">
-                  {coreTeam.map((leader) => (
-                    <article key={leader.id} className="mk-leader-card">
-                      <div className="mk-leader-media">
-                        <img
-                          src={FOUNDER_PHOTOS[leader.id] || "/mekaro_logo.png"}
-                          alt={`${leader.name} — ${leader.role}`}
-                          className="mk-leader-img"
-                          loading="lazy"
-                          width="480"
-                          height="360"
-                        />
-                      </div>
-                      <div className="mk-leader-body">
-                        <div className="mk-leader-top">
-                          <div>
-                            <h4 className="mk-leader-name">{leader.name}</h4>
-                            <p className="mk-leader-role">{leader.role}</p>
-                          </div>
-                          {leader.linkedin && (
-                            <a
-                              href={leader.linkedin}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mk-leader-linkedin"
-                              aria-label={`${leader.name} on LinkedIn`}
-                            >
-                              <FaLinkedin />
-                            </a>
-                          )}
+                <div className="mk-leader-list">
+                  {coreTeam.map((leader, idx) => (
+                    <article key={leader.id} className="mk-leader-row">
+                      <span className="mk-leader-idx">0{idx + 1}</span>
+                      <div className="mk-leader-info">
+                        <div className="mk-leader-heading">
+                          <h4 className="mk-leader-name">{leader.name}</h4>
+                          <span className="mk-leader-role">{leader.role}</span>
                         </div>
-                        <p className="mk-leader-bio">{leader.bio}</p>
+                        <p className="mk-leader-focus">
+                          {FOUNDER_FOCUS[leader.id] || leader.role}
+                        </p>
                       </div>
+                      {leader.linkedin && (
+                        <a
+                          href={leader.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mk-leader-linkedin"
+                          aria-label={`${leader.name} on LinkedIn`}
+                        >
+                          <FaLinkedin />
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -1431,7 +1419,7 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            04. ROBOTICS LABORATORY SOLUTIONS (DARK BLUEPRINT ANCHOR BAND)
+            04. ROBOTICS LABORATORY SOLUTIONS (CONNECTED ARCHITECTURAL TIMELINE)
         ==================================================================== */}
         <section id="laboratories" className="mk-section mk-band-dark">
           <div className="mk-container">
@@ -1453,8 +1441,20 @@ export default function CorporateHome() {
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                <div style={{ marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
+              <div className="mk-lab-media-col">
+                <div className="mk-lab-media">
+                  <img
+                    src="/assets/corporate/stem-lab-environment.jpg"
+                    alt="Organized institutional STEM lab with CAD stations, 3D printing bay, and storage"
+                    loading="lazy"
+                    width="1200"
+                    height="750"
+                  />
+                </div>
+                <div className="mk-lab-cta-bar">
+                  <span>Ready to scope a campus laboratory?</span>
                   <button
                     type="button"
                     className="mk-btn mk-btn-cyan"
@@ -1464,16 +1464,6 @@ export default function CorporateHome() {
                   </button>
                 </div>
               </div>
-
-              <div className="mk-lab-media">
-                <img
-                  src="/assets/corporate/stem-lab-environment.jpg"
-                  alt="Organized institutional STEM lab with CAD stations, 3D printing bay, and storage"
-                  loading="lazy"
-                  width="1200"
-                  height="750"
-                />
-              </div>
             </div>
 
             <div className="mk-lifecycle-head mk-reveal">
@@ -1481,15 +1471,19 @@ export default function CorporateHome() {
               <span>DISCOVERY → PLANNING → IMPLEMENTATION → COMMISSIONING → ENABLEMENT</span>
             </div>
 
-            <div className="mk-lifecycle-grid mk-reveal">
-              {LAB_LIFECYCLE.map((stage) => (
-                <div key={stage.step} className="mk-stage-card">
+            <ol className="mk-lifecycle-timeline mk-reveal">
+              {LAB_LIFECYCLE.map((stage, idx) => (
+                <li key={stage.step} className="mk-timeline-step">
+                  <div className="mk-timeline-node-row" aria-hidden="true">
+                    <span className="mk-timeline-node">0{idx + 1}</span>
+                    <span className="mk-timeline-line" />
+                  </div>
                   <span className="mk-stage-code">{stage.step}</span>
                   <h4>{stage.title}</h4>
                   <p>{stage.detail}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -1931,9 +1925,8 @@ export default function CorporateHome() {
                   {submitState.message && (
                     <div
                       role={submitState.type === "error" ? "alert" : "status"}
-                      className={`mk-status-banner ${
-                        submitState.type === "success" ? "is-success" : "is-error"
-                      }`}
+                      className={`mk-status-banner ${submitState.type === "success" ? "is-success" : "is-error"
+                        }`}
                     >
                       {submitState.message}
                     </div>

@@ -649,78 +649,85 @@
 }
 
 /* ==========================================================================
-   01. COMPANY OVERVIEW & LEADERSHIP
+   01. COMPANY OVERVIEW & MINIMALIST LEADERSHIP DIRECTORY
    ========================================================================== */
 
 .mk-overview-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 48px;
-  align-items: start;
+  gap: 56px;
+  align-items: center;
 }
 
 .mk-overview-story {
-  grid-column: span 5;
+  grid-column: span 6;
 }
 
 .mk-overview-copy {
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   color: var(--mk-body);
   line-height: 1.7;
-  margin: 0 0 16px;
+  margin: 0 0 28px;
+  max-width: 52ch;
 }
 
 .mk-pillars-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 26px 0;
+  gap: 18px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mk-border);
 }
 
 .mk-pillar-cell {
-  background-color: var(--mk-warm);
-  border: 1px solid var(--mk-border-warm);
-  border-radius: var(--mk-radius-sm);
-  padding: 14px;
+  border-left: 2px solid var(--mk-cyan);
+  padding-left: 12px;
+}
+
+.mk-pillar-cell em {
+  display: block;
+  font-style: normal;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--mk-cyan-dark);
+  margin-bottom: 2px;
 }
 
 .mk-pillar-cell strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--mk-navy);
-  margin-bottom: 4px;
 }
 
 .mk-pillar-cell span {
   font-size: 0.82rem;
   color: var(--mk-muted);
-  line-height: 1.45;
   display: block;
 }
 
 .mk-overview-team {
-  grid-column: span 7;
+  grid-column: span 6;
 }
 
 .mk-team-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--mk-border);
+  border-bottom: 1px solid var(--mk-navy);
 }
 
 .mk-team-header h3 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .mk-inline-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--mk-cyan-dark);
   text-decoration: none;
@@ -730,53 +737,40 @@
   color: var(--mk-navy);
 }
 
-.mk-team-grid {
+.mk-leader-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-leader-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: 36px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--mk-border);
+  transition: background-color 0.2s ease;
 }
 
-.mk-leader-card {
-  display: flex;
-  flex-direction: column;
+.mk-leader-row:hover {
   background-color: var(--mk-warm);
-  border: 1px solid var(--mk-border-warm);
-  border-radius: var(--mk-radius-md);
-  overflow: hidden;
 }
 
-.mk-leader-media {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: #e2e8f0;
+.mk-leader-idx {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--mk-cyan-dark);
 }
 
-.mk-leader-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-  display: block;
-  transition: transform 0.35s var(--mk-ease);
+.mk-leader-info {
+  min-width: 0;
 }
 
-.mk-leader-card:hover .mk-leader-img {
-  transform: scale(1.03);
-}
-
-.mk-leader-body {
-  padding: 16px;
+.mk-leader-heading {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.mk-leader-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .mk-leader-name {
@@ -786,27 +780,30 @@
 
 .mk-leader-role {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--mk-indigo);
-  margin: 2px 0 0;
+}
+
+.mk-leader-focus {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--mk-muted);
 }
 
 .mk-leader-linkedin {
   color: var(--mk-muted);
-  font-size: 1rem;
-  padding: 2px;
-  transition: color 0.2s ease;
+  font-size: 1.05rem;
+  padding: 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .mk-leader-linkedin:hover {
-  color: var(--mk-cyan-dark);
-}
-
-.mk-leader-bio {
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--mk-muted);
-  margin: 0;
+  color: var(--mk-navy);
+  background-color: var(--mk-white);
 }
 
 /* ==========================================================================
@@ -1116,30 +1113,33 @@
 .mk-lab-intro {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 40px;
+  gap: 44px;
   align-items: center;
-  margin-bottom: 52px;
+  margin-bottom: 44px;
 }
 
 .mk-lab-copy {
-  grid-column: span 6;
+  grid-column: span 7;
 }
 
 .mk-lab-checklist {
   list-style: none;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
+  gap: 0 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .mk-lab-checklist li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #e2e8f0;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .mk-lab-checklist svg {
@@ -1148,11 +1148,17 @@
   flex-shrink: 0;
 }
 
+.mk-lab-media-col {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .mk-lab-media {
-  grid-column: span 6;
   border-radius: var(--mk-radius-md);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .mk-lab-media img {
@@ -1163,10 +1169,23 @@
   display: block;
 }
 
+.mk-lab-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mk-lab-cta-bar span {
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
 .mk-lifecycle-head {
   margin-bottom: 24px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1175,45 +1194,83 @@
 }
 
 .mk-lifecycle-head h3 {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 .mk-lifecycle-head span {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--mk-cyan-bright);
 }
 
-.mk-lifecycle-grid {
+.mk-lifecycle-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px;
 }
 
-.mk-stage-card {
-  background-color: var(--mk-navy-soft);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 3px solid var(--mk-cyan-bright);
-  border-radius: var(--mk-radius-sm);
-  padding: 20px 18px;
+.mk-timeline-step {
   display: flex;
   flex-direction: column;
 }
 
-.mk-stage-code {
+.mk-timeline-node-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mk-timeline-node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mk-cyan-bright);
+  background-color: rgba(34, 211, 238, 0.1);
+  color: var(--mk-cyan-bright);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mk-timeline-step:hover .mk-timeline-node {
+  background-color: var(--mk-cyan-bright);
+  color: var(--mk-navy);
+}
+
+.mk-timeline-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.55), rgba(255, 255, 255, 0.1));
+}
+
+.mk-timeline-step:last-child .mk-timeline-line {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.35), transparent);
+}
+
+.mk-stage-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
   color: var(--mk-cyan-bright);
-  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
 }
 
-.mk-stage-card h4 {
-  font-size: 1rem;
-  margin-bottom: 8px;
+.mk-timeline-step h4 {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
 }
 
-.mk-stage-card p {
-  font-size: 0.85rem;
+.mk-timeline-step p {
+  font-size: 0.84rem;
   line-height: 1.55;
   color: #cbd5e1;
   margin: 0;
@@ -1799,75 +1856,25 @@
     height: clamp(88px, 13vh, 122px);
   }
 
-  /* 01 Overview & horizontal compact founder cards */
+  /* 01 Overview minimalist ruled directory */
   .mk-overview-grid {
-    gap: 32px;
+    gap: 44px;
     align-items: center;
   }
 
   .mk-overview-copy {
-    font-size: 0.9rem;
-    line-height: 1.55;
-    margin-bottom: 10px;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 22px;
   }
 
   .mk-pillars-matrix {
-    gap: 10px;
-    margin: 14px 0 0;
+    gap: 14px 20px;
+    padding-top: 18px;
   }
 
-  .mk-pillar-cell {
-    padding: 10px 12px;
-  }
-
-  .mk-pillar-cell span {
-    font-size: 0.78rem;
-  }
-
-  .mk-team-header {
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-  }
-
-  .mk-team-grid {
-    gap: 12px;
-  }
-
-  .mk-leader-card {
-    display: grid;
-    grid-template-columns: 108px 1fr;
-    align-items: stretch;
-  }
-
-  .mk-leader-media {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 124px;
-  }
-
-  .mk-leader-body {
-    padding: 10px 12px;
-  }
-
-  .mk-leader-top {
-    margin-bottom: 4px;
-  }
-
-  .mk-leader-name {
-    font-size: 0.9rem;
-  }
-
-  .mk-leader-role {
-    font-size: 0.66rem;
-  }
-
-  .mk-leader-bio {
-    font-size: 0.75rem;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .mk-leader-row {
+    padding: 14px 8px;
   }
 
   /* 02 Solutions ledger + spotlight fit */
@@ -1979,52 +1986,67 @@
     max-height: clamp(180px, 32vh, 250px);
   }
 
-  /* 04 Labs fit */
+  /* 04 Labs fit (connected horizontal timeline) */
   .mk-lab-intro {
-    gap: 24px;
-    margin-bottom: 14px;
+    gap: 32px;
+    margin-bottom: 20px;
   }
 
   .mk-lab-checklist {
-    margin-top: 10px;
-    gap: 6px 12px;
+    margin-top: 14px;
+    gap: 0 20px;
   }
 
   .mk-lab-checklist li {
-    font-size: 0.81rem;
+    font-size: 0.82rem;
+    padding: 8px 0;
+  }
+
+  .mk-lab-media-col {
+    gap: 10px;
   }
 
   .mk-lab-media img {
     aspect-ratio: auto;
-    height: clamp(160px, 26vh, 250px);
+    height: clamp(165px, 27vh, 255px);
   }
 
   .mk-lifecycle-head {
-    padding-top: 12px;
-    margin-bottom: 10px;
+    padding-top: 16px;
+    margin-bottom: 14px;
   }
 
   .mk-lifecycle-head h3 {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
   }
 
-  .mk-stage-card {
-    padding: 11px 12px;
+  .mk-lifecycle-timeline {
+    gap: 20px;
+  }
+
+  .mk-timeline-node-row {
+    margin-bottom: 10px;
+  }
+
+  .mk-timeline-node {
+    width: 26px;
+    height: 26px;
+    font-size: 0.7rem;
   }
 
   .mk-stage-code {
-    font-size: 0.68rem;
-    margin-bottom: 5px;
+    font-size: 0.66rem;
+    margin-bottom: 3px;
   }
 
-  .mk-stage-card h4 {
+  .mk-timeline-step h4 {
     font-size: 0.92rem;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
-  .mk-stage-card p {
+  .mk-timeline-step p {
     font-size: 0.78rem;
-    line-height: 1.42;
+    line-height: 1.44;
   }
 
   /* 05 Partnerships & Work Matrix fit */
@@ -2116,38 +2138,38 @@
   }
 
   .mk-why-items {
-    margin-top: 12px;
-    gap: 10px;
+    margin-top: 10px;
+    gap: 7px;
   }
 
   .mk-why-item strong {
-    font-size: 0.88rem;
-    margin-bottom: 2px;
+    font-size: 0.86rem;
+    margin-bottom: 1px;
   }
 
   .mk-why-item p {
-    font-size: 0.79rem;
-    line-height: 1.4;
+    font-size: 0.77rem;
+    line-height: 1.36;
   }
 
   .mk-faq-col {
-    padding: 16px 22px;
+    padding: 14px 20px;
   }
 
   .mk-faq-col h3 {
-    font-size: 1.12rem;
-    margin-bottom: 8px;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
   }
 
   .mk-faq-trigger {
-    padding: 8px 0;
-    font-size: 0.86rem;
+    padding: 7px 0;
+    font-size: 0.84rem;
   }
 
   .mk-faq-panel {
-    padding-bottom: 8px;
-    font-size: 0.8rem;
-    line-height: 1.42;
+    padding-bottom: 7px;
+    font-size: 0.78rem;
+    line-height: 1.38;
   }
 
   /* 08 Contact fit */
@@ -2227,7 +2249,7 @@
   .mk-edu-details,
   .mk-edu-schematic,
   .mk-lab-copy,
-  .mk-lab-media,
+  .mk-lab-media-col,
   .mk-partner-pillars,
   .mk-process-matrix,
   .mk-featured-project,
@@ -2259,8 +2281,9 @@
     display: block;
   }
 
-  .mk-lifecycle-grid {
+  .mk-lifecycle-timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 18px;
   }
 }
 
@@ -2306,11 +2329,10 @@
 
   .mk-audience-strip,
   .mk-pillars-matrix,
-  .mk-team-grid,
   .mk-service-quad,
   .mk-edu-topics,
   .mk-lab-checklist,
-  .mk-lifecycle-grid,
+  .mk-lifecycle-timeline,
   .mk-form-row {
     grid-template-columns: 1fr;
   }

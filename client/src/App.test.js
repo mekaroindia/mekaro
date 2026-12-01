@@ -149,6 +149,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
   expect(
     screen.getByText(/Connecting Classroom Learning With Real Engineering Practice/i)
   ).toBeInTheDocument();
+  expect(document.querySelectorAll("#about img")).toHaveLength(0);
   expect(
     screen.getByText(/Turnkey Robotics & STEM Laboratories Built for Active Classrooms/i)
   ).toBeInTheDocument();
