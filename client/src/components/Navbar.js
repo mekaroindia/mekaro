@@ -57,13 +57,21 @@ export default function Navbar() {
               {mobileMenuOpen ? <FaTimes /> : <FaBars />}
             </div>
 
-            <Link to="/" style={logoStyle} aria-label="Mekaro India Home">
+            <a
+              href="/store"
+              style={logoStyle}
+              aria-label="Mekaro Store Home"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.assign("/store");
+              }}
+            >
               <img
                 src="/mekaro_logo.png"
                 alt="Mekaro India"
                 style={{ height: "38px", width: "auto", objectFit: "contain", display: "block" }}
               />
-            </Link>
+            </a>
           </div>
 
           {/* CENTER: SEARCH (Desktop Only) */}

@@ -158,6 +158,9 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
   const logos = screen.getAllByAltText(/Mekaro India/i);
   expect(logos.length).toBeGreaterThanOrEqual(2);
   logos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
+  screen
+    .getAllByRole("link", { name: /Mekaro India Home/i })
+    .forEach((link) => expect(link).toHaveAttribute("href", "/"));
 
   expect(screen.getAllByRole("link", { name: /Explore Store/i })[0]).toHaveAttribute(
     "href",
@@ -271,6 +274,9 @@ test("renders migrated store at /store and supports product listing and cart", a
   const storeLogos = screen.getAllByAltText(/Mekaro India/i);
   expect(storeLogos.length).toBeGreaterThanOrEqual(2);
   storeLogos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
+  screen
+    .getAllByRole("link", { name: /Mekaro Store Home/i })
+    .forEach((link) => expect(link).toHaveAttribute("href", "/store"));
 
   expect(screen.getAllByText("Development Boards").length).toBeGreaterThanOrEqual(1);
   fireEvent.click(screen.getByRole("button", { name: /Add/i }));

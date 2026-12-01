@@ -1895,16 +1895,16 @@
 
   .mk-spotlight-visual {
     aspect-ratio: auto;
-    height: clamp(135px, 22vh, 210px);
+    height: clamp(120px, 20vh, 195px);
   }
 
   .mk-spotlight-body {
-    padding: 16px 22px;
+    padding: 14px 20px;
   }
 
   .mk-spotlight-body h3 {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
   }
 
   .mk-service-quad {
@@ -1981,35 +1981,35 @@
 
   /* 04 Labs fit */
   .mk-lab-intro {
-    gap: 28px;
-    margin-bottom: 22px;
+    gap: 24px;
+    margin-bottom: 14px;
   }
 
   .mk-lab-checklist {
-    margin-top: 14px;
-    gap: 8px 14px;
+    margin-top: 10px;
+    gap: 6px 12px;
   }
 
   .mk-lab-checklist li {
-    font-size: 0.83rem;
+    font-size: 0.81rem;
   }
 
   .mk-lab-media img {
     aspect-ratio: auto;
-    height: clamp(190px, 30vh, 280px);
+    height: clamp(160px, 26vh, 250px);
   }
 
   .mk-lifecycle-head {
-    padding-top: 16px;
-    margin-bottom: 12px;
+    padding-top: 12px;
+    margin-bottom: 10px;
   }
 
   .mk-lifecycle-head h3 {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .mk-stage-card {
-    padding: 14px 14px;
+    padding: 11px 12px;
   }
 
   .mk-stage-code {
@@ -2131,23 +2131,23 @@
   }
 
   .mk-faq-col {
-    padding: 18px 24px;
+    padding: 16px 22px;
   }
 
   .mk-faq-col h3 {
-    font-size: 1.18rem;
-    margin-bottom: 10px;
+    font-size: 1.12rem;
+    margin-bottom: 8px;
   }
 
   .mk-faq-trigger {
-    padding: 10px 0;
-    font-size: 0.88rem;
+    padding: 8px 0;
+    font-size: 0.86rem;
   }
 
   .mk-faq-panel {
-    padding-bottom: 10px;
-    font-size: 0.82rem;
-    line-height: 1.45;
+    padding-bottom: 8px;
+    font-size: 0.8rem;
+    line-height: 1.42;
   }
 
   /* 08 Contact fit */

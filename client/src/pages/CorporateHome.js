@@ -843,7 +843,15 @@ export default function CorporateHome() {
       ====================================================================== */}
       <header className={`mk-header ${scrolled ? "is-scrolled" : ""}`}>
         <nav className="mk-nav" aria-label="Primary Navigation">
-          <Link to="/" className="mk-logo-link" aria-label="Mekaro India Home">
+          <a
+            href="/"
+            className="mk-logo-link"
+            aria-label="Mekaro India Home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.assign("/");
+            }}
+          >
             <span className="mk-logo-frame">
               <img
                 src="/mekaro_logo.png"
@@ -854,7 +862,7 @@ export default function CorporateHome() {
               />
             </span>
             <span className="mk-logo-tag">ROBOTICS &amp; STEM</span>
-          </Link>
+          </a>
 
           <div className="mk-nav-center">
             <button
