@@ -22,7 +22,7 @@ export default function Navbar() {
   const onSubmit = (e) => {
     e.preventDefault();
     const q = search.trim();
-    navigate(q ? `/?q=${encodeURIComponent(q)}` : "/");
+    navigate(q ? `/store?q=${encodeURIComponent(q)}` : "/store");
     setMobileMenuOpen(false);
   };
 
@@ -88,25 +88,26 @@ export default function Navbar() {
             {/* Desktop Links */}
             <div className="desktop-links" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
               <Link to="/" style={linkStyle}>Home</Link>
-              <Link to="/about" style={linkStyle}>About</Link>
-              <Link to="/team" style={linkStyle}>Tutors & Staff</Link>
-              <Link to="/projects" style={linkStyle}>Projects</Link>
-              <Link to="/project-files" style={linkStyle}>Project Files</Link>
-              <Link to="/workshops" style={linkStyle}>Workshops</Link>
+              <Link to="/store" style={{ ...linkStyle, color: "var(--primary)", fontWeight: "600" }}>Store</Link>
+              <Link to="/store/about" style={linkStyle}>About</Link>
+              <Link to="/store/team" style={linkStyle}>Tutors & Staff</Link>
+              <Link to="/store/projects" style={linkStyle}>Projects</Link>
+              <Link to="/store/project-files" style={linkStyle}>Project Files</Link>
+              <Link to="/store/workshops" style={linkStyle}>Workshops</Link>
             </div>
 
             {/* Icons (Visible on Mobile too) */}
             {token ? (
-              <Link to="/profile" style={{ color: "white", fontSize: "18px" }}>
+              <Link to="/store/profile" style={{ color: "white", fontSize: "18px" }}>
                 <FaUser />
               </Link>
             ) : (
-              <Link to="/login" style={linkStyle}>
+              <Link to="/store/login" style={linkStyle}>
                 Login
               </Link>
             )}
 
-            <Link to="/cart" style={{ color: "white", fontSize: "18px", position: "relative" }}>
+            <Link to="/store/cart" style={{ color: "white", fontSize: "18px", position: "relative" }}>
               <FaShoppingCart />
               {cartCount > 0 && (
                 <span style={{
@@ -126,7 +127,7 @@ export default function Navbar() {
                 onClick={() => {
                   localStorage.removeItem("token");
                   toast.info("Logged out successfully");
-                  window.location.href = "/login";
+                  window.location.href = "/store/login";
                 }}
                 style={{ ...buttonStyle, marginLeft: "10px", padding: "6px 12px" }}
               >
@@ -163,19 +164,20 @@ export default function Navbar() {
         }}>
 
           <Link to="/" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Home</Link>
-          <Link to="/about" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>About</Link>
-          <Link to="/team" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Tutors & Staff</Link>
-          <Link to="/projects" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Projects</Link>
-          <Link to="/project-files" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Project Files</Link>
-          <Link to="/workshops" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Workshops</Link>
+          <Link to="/store" onClick={() => setMobileMenuOpen(false)} style={{ ...linkStyle, color: "var(--primary)", fontWeight: "600" }}>Store</Link>
+          <Link to="/store/about" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>About</Link>
+          <Link to="/store/team" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Tutors & Staff</Link>
+          <Link to="/store/projects" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Projects</Link>
+          <Link to="/store/project-files" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Project Files</Link>
+          <Link to="/store/workshops" onClick={() => setMobileMenuOpen(false)} style={linkStyle}>Workshops</Link>
 
           {!token && (
             <div style={{ marginTop: "20px", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "20px" }}>
-              <Link to="/login"><button style={{ width: "100%", padding: "12px", marginBottom: "10px", borderRadius: "8px", border: "1px solid var(--primary)", background: "transparent", color: "var(--primary)" }}>Login</button></Link>
+              <Link to="/store/login" onClick={() => setMobileMenuOpen(false)}><button style={{ width: "100%", padding: "12px", marginBottom: "10px", borderRadius: "8px", border: "1px solid var(--primary)", background: "transparent", color: "var(--primary)" }}>Login</button></Link>
             </div>
           )}
           {token && (
-            <button onClick={() => { localStorage.removeItem("token"); window.location.href = "/login"; }} style={{ ...buttonStyle, width: "100%", marginTop: "20px" }}>Logout</button>
+            <button onClick={() => { localStorage.removeItem("token"); window.location.href = "/store/login"; }} style={{ ...buttonStyle, width: "100%", marginTop: "20px" }}>Logout</button>
           )}
         </div>
       )}

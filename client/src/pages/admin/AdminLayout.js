@@ -11,7 +11,7 @@ export default function AdminLayout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     sessionStorage.removeItem("user");
-    navigate("/login");
+    navigate("/store/login");
   };
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function AdminLayout() {
     if (!token) {
       localStorage.removeItem("user");
       sessionStorage.removeItem("user");
-      navigate("/login");
+      navigate("/store/login");
       return;
     }
 

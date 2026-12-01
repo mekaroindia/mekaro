@@ -156,7 +156,7 @@ export default function ProductPage() {
 
   const handleBuyNow = () => {
     buyNow(product, inputQty);
-    navigate("/checkout");
+    navigate("/store/checkout");
   };
 
   const handleIncrease = () => {
@@ -496,7 +496,7 @@ export default function ProductPage() {
                     key={p.id}
                     className="related-card"
                     onClick={() => {
-                      navigate(`/product/${p.id}`);
+                      navigate(`/store/product/${p.id}`);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                   >
@@ -526,7 +526,7 @@ export default function ProductPage() {
                 {/* SEE MORE CARD */}
                 <div
                   className="related-card see-more-card"
-                  onClick={() => navigate(`/?category=${encodeURIComponent(product.category?.name)}`)}
+                  onClick={() => navigate(`/store?category=${encodeURIComponent(product.category?.name)}`)}
                 >
                   <div className="see-more-content">
                     <span className="see-more-text">See More</span>

@@ -25,7 +25,7 @@ export default function Register() {
     API.post("/api/register/", form)
       .then(() => {
         toast.info("Please verify your email before logging in.");
-        setTimeout(() => navigate("/verify-otp", { state: { email: form.email } }), 1200);
+        setTimeout(() => navigate("/store/verify-otp", { state: { email: form.email } }), 1200);
       })
       .catch(err => {
         if (err.response && err.response.data) {
@@ -56,7 +56,7 @@ export default function Register() {
         const res = await API.post("/api/google-login/", { token: tokenResponse.access_token });
         if (res.data.is_new_user) {
           toast.info("Please set a password to complete registration.");
-          navigate("/complete-profile", { state: res.data });
+          navigate("/store/complete-profile", { state: res.data });
           return;
         }
 
@@ -67,7 +67,7 @@ export default function Register() {
         toast.success("Account created successfully!", { position: "top-center", autoClose: 1500 });
         const isStaff = Boolean(res.data?.user?.isAdmin || res.data?.user?.is_staff || res.data?.user?.is_superuser);
         setTimeout(() => {
-          navigate(isStaff ? "/admin/dashboard" : "/");
+          navigate(isStaff ? "/admin/dashboard" : "/store");
         }, 1500);
 
       } catch (err) {
@@ -169,7 +169,7 @@ export default function Register() {
           <div style={{ marginTop: "24px", textAlign: "center", color: "var(--text-muted)", fontSize: "14px" }}>
             <span>Already have an account? </span>
             <Link
-              to="/login"
+              to="/store/login"
               style={{
                 color: "var(--primary)",
                 fontWeight: "600",

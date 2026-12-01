@@ -24,7 +24,7 @@ export default function CompleteProfile() {
             }));
         } else {
             // Illegal access, redirect to login
-            navigate("/login");
+            navigate("/store/login");
         }
     }, [location, navigate]);
 
@@ -79,7 +79,7 @@ export default function CompleteProfile() {
             toast.success("Profile completed! Logging in...");
             const isStaff = Boolean(res.data?.user?.isAdmin || res.data?.user?.is_staff || res.data?.user?.is_superuser);
             setTimeout(() => {
-                navigate(isStaff ? "/admin/dashboard" : "/");
+                navigate(isStaff ? "/admin/dashboard" : "/store");
             }, 1500);
 
         } catch (err) {

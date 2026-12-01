@@ -122,7 +122,7 @@ function ForgotPasswordFlow() {
             const user = JSON.parse(sessionStorage.getItem("user") || "null");
             const isStaff = Boolean(user?.isAdmin || user?.is_staff || user?.is_superuser);
             setTimeout(() => {
-                navigate(isStaff ? "/admin/dashboard" : "/");
+                navigate(isStaff ? "/admin/dashboard" : "/store");
             }, 1500);
 
         } catch (err) {
@@ -139,7 +139,7 @@ function ForgotPasswordFlow() {
         const user = JSON.parse(sessionStorage.getItem("user") || "null");
         const isStaff = Boolean(user?.isAdmin || user?.is_staff || user?.is_superuser);
         setTimeout(() => {
-            navigate(isStaff ? "/admin/dashboard" : "/");
+            navigate(isStaff ? "/admin/dashboard" : "/store");
         }, 1200);
     };
 

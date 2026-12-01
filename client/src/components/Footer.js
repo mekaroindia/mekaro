@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { FaInstagram, FaLinkedin, FaYoutube, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import API from "../api/axios";
 import { toast } from "react-toastify";
@@ -32,7 +33,7 @@ export default function Footer({ hideOnMobile }) {
 
   const handleTrack = () => {
     if (trackingId) {
-      window.location.href = `/track-order/${trackingId}`;
+      window.location.href = `/store/track-order/${trackingId}`;
     }
   };
 
@@ -42,13 +43,12 @@ export default function Footer({ hideOnMobile }) {
 
         {/* COL 1: BRAND */}
         <div className="footer-col brand-col">
-          <a href="/" className="footer-logo">
+          <Link to="/" className="footer-logo">
             <div className="logo-icon">M</div>
             <span className="logo-text">MEKARO</span>
-          </a>
+          </Link>
           <p className="footer-desc">
-            The ultimate destination for premium electronics.
-            Experience innovation with our curated selection.
+            Robotics, STEM education, laboratory solutions, and curated engineering electronics.
           </p>
           <div className="social-icons">
             <a href="https://www.instagram.com/mekaro.india/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -72,11 +72,11 @@ export default function Footer({ hideOnMobile }) {
             </span>
           </div>
           <div className={`footer-link-list ${expanded['shop'] ? 'expanded' : ''}`}>
-            <a href="/" className="footer-link">All Products</a>
-            <a href="/?category=Development%20Boards" className="footer-link">Development Boards</a>
-            <a href="/?category=Sensors" className="footer-link">Sensors</a>
-            <a href="/?category=Drone%20Parts" className="footer-link">Drone Parts</a>
-            <a href="/?category=3D%20Printers%20and%20Parts" className="footer-link">3D Printers</a>
+            <Link to="/store" className="footer-link">All Products</Link>
+            <Link to="/store?category=Development%20Boards" className="footer-link">Development Boards</Link>
+            <Link to="/store?category=Sensors" className="footer-link">Sensors</Link>
+            <Link to="/store?category=Drone%20Parts" className="footer-link">Drone Parts</Link>
+            <Link to="/store?category=3D%20Printers%20and%20Parts" className="footer-link">3D Printers</Link>
           </div>
         </div>
 
@@ -89,14 +89,14 @@ export default function Footer({ hideOnMobile }) {
             </span>
           </div>
           <div className={`footer-link-list ${expanded['support'] ? 'expanded' : ''}`}>
-            <a href="/about" className="footer-link">About Us</a>
-            <a href="/project-files" className="footer-link">Project Blueprints &amp; Files</a>
-            <a href="/team" className="footer-link">Tutors & Staff</a>
-            <a href="/contact" className="footer-link">Contact Support</a>
-            <a href="/terms" className="footer-link">Terms of Service</a>
-            <a href="/privacy" className="footer-link">Privacy Policy</a>
-            <a href="/shipping-policy" className="footer-link">Shipping & Returns</a>
-            <a href="/track-order" className="footer-link">Track Your Order</a>
+            <Link to="/about" className="footer-link">About Us</Link>
+            <Link to="/project-files" className="footer-link">Project Blueprints &amp; Files</Link>
+            <Link to="/team" className="footer-link">Tutors &amp; Staff</Link>
+            <Link to="/contact" className="footer-link">Contact Support</Link>
+            <Link to="/terms" className="footer-link">Terms of Service</Link>
+            <Link to="/privacy" className="footer-link">Privacy Policy</Link>
+            <Link to="/shipping-policy" className="footer-link">Shipping &amp; Returns</Link>
+            <Link to="/store/track-order" className="footer-link">Track Your Order</Link>
           </div>
         </div>
 

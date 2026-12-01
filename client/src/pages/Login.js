@@ -35,7 +35,7 @@ function Login() {
         });
 
         setTimeout(() => {
-          navigate(isStaff ? "/admin/dashboard" : "/");
+          navigate(isStaff ? "/admin/dashboard" : "/store");
         }, 1500);
       })
       .catch((err) => {
@@ -56,7 +56,7 @@ function Login() {
           // Redirect to complete profile
           toast.info("Please complete your profile to finish specific sign up.");
           toast.info("Please set a password to complete registration.");
-          navigate("/complete-profile", { state: res.data });
+          navigate("/store/complete-profile", { state: res.data });
           return;
         }
 
@@ -67,7 +67,7 @@ function Login() {
         toast.success("Welcome back!", { position: "top-center", autoClose: 1500 });
         const isStaff = Boolean(res.data?.user?.isAdmin || res.data?.user?.is_staff || res.data?.user?.is_superuser);
         setTimeout(() => {
-          navigate(isStaff ? "/admin/dashboard" : "/");
+          navigate(isStaff ? "/admin/dashboard" : "/store");
         }, 1500);
 
       } catch (err) {
@@ -183,7 +183,7 @@ function Login() {
 
           <div style={{ textAlign: "right", marginTop: "-10px", marginBottom: "20px" }}>
             <Link
-              to="/forgot-password"
+              to="/store/forgot-password"
               style={{
                 color: "var(--text-muted)",
                 fontSize: "13px",
@@ -214,7 +214,7 @@ function Login() {
           <div style={{ marginTop: "30px", textAlign: "center", color: "var(--text-muted)", fontSize: "14px" }}>
             <span>Don't have an account? </span>
             <Link
-              to="/register"
+              to="/store/register"
               style={{
                 color: "var(--primary)",
                 fontWeight: "600",
