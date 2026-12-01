@@ -880,26 +880,32 @@
 .mk-solutions-layout {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 36px;
-  align-items: start;
+  gap: 32px;
+  align-items: stretch;
 }
 
 .mk-service-ledger {
   grid-column: span 5;
   border-top: 1px solid var(--mk-border-warm);
+  display: flex;
+  flex-direction: column;
 }
 
 .mk-service-row {
   border-bottom: 1px solid var(--mk-border-warm);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .mk-service-trigger {
   width: 100%;
+  flex: 1;
   background: none;
   border: none;
-  padding: 18px 14px;
+  padding: 15px 16px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 14px;
   text-align: left;
@@ -909,7 +915,7 @@
 }
 
 .mk-service-trigger:hover {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.72);
 }
 
 .mk-service-row.is-active .mk-service-trigger {
@@ -920,25 +926,26 @@
 .mk-service-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
+  font-weight: 600;
   color: var(--mk-cyan-dark);
-  padding-top: 3px;
   flex-shrink: 0;
 }
 
 .mk-service-meta {
   flex: 1;
+  min-width: 0;
 }
 
 .mk-service-title {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: var(--mk-navy);
   display: block;
 }
 
 .mk-service-short {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--mk-muted);
   display: block;
   margin-top: 2px;
@@ -946,7 +953,7 @@
 
 .mk-service-arrow {
   color: var(--mk-muted);
-  margin-top: 4px;
+  flex-shrink: 0;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
@@ -962,76 +969,142 @@
   border-radius: var(--mk-radius-md);
   overflow: hidden;
   box-shadow: 0 14px 36px rgba(10, 22, 40, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-spotlight-top {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  border-bottom: 1px solid var(--mk-border);
+  background-color: var(--mk-white);
 }
 
 .mk-spotlight-visual {
   position: relative;
   background-color: var(--mk-navy);
-  aspect-ratio: 16 / 8;
+  min-height: 196px;
   overflow: hidden;
 }
 
 .mk-spotlight-visual img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.mk-spotlight-tag {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  background-color: rgba(10, 22, 40, 0.88);
-  color: #ffffff;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.74rem;
-  padding: 6px 12px;
-  border-radius: var(--mk-radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.mk-spotlight-intro {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.mk-spotlight-body {
-  padding: 28px 30px;
-}
-
-.mk-spotlight-body h3 {
-  font-size: 1.45rem;
-  margin-bottom: 18px;
-}
-
-.mk-service-quad {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.mk-quad-cell {
-  border-top: 1px solid var(--mk-border);
-  padding-top: 12px;
-}
-
-.mk-quad-cell span {
+.mk-spotlight-kicker {
   display: block;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--mk-indigo);
-  margin-bottom: 5px;
+  color: var(--mk-cyan-dark);
+  margin-bottom: 8px;
 }
 
-.mk-quad-cell p,
-.mk-quad-cell ul {
+.mk-spotlight-intro h3 {
+  font-size: 1.32rem;
+  line-height: 1.22;
+  color: var(--mk-navy);
+  margin: 0 0 10px;
+}
+
+.mk-spotlight-intro p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.55;
   color: var(--mk-body);
 }
 
-.mk-quad-cell ul {
-  padding-left: 16px;
+.mk-service-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background-color: var(--mk-warm);
+  border-bottom: 1px solid var(--mk-border);
+}
+
+.mk-spec-cell {
+  padding: 13px 18px;
+  border-right: 1px solid var(--mk-border);
+}
+
+.mk-spec-cell:last-child {
+  border-right: none;
+}
+
+.mk-spec-cell span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mk-cyan-dark);
+  margin-bottom: 3px;
+}
+
+.mk-spec-cell strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mk-navy);
+  line-height: 1.3;
+}
+
+.mk-spotlight-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 16px;
+}
+
+.mk-deliverables-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mk-indigo);
+  margin-bottom: 10px;
+}
+
+.mk-service-deliverables ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mk-service-deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--mk-body);
+}
+
+.mk-service-deliverables li svg {
+  color: var(--mk-cyan-dark);
+  font-size: 0.78rem;
+  margin-top: 4px;
+  flex-shrink: 0;
 }
 
 .mk-spotlight-actions {
@@ -1040,14 +1113,65 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--mk-border);
+}
+
+.mk-spotlight-note {
+  font-size: 0.82rem;
+  color: var(--mk-muted);
 }
 
 .mk-mobile-service-panel {
   display: none;
-  padding: 0 14px 20px 17px;
+  padding: 0 14px 18px 18px;
   background-color: var(--mk-white);
+}
+
+.mk-mobile-service-summary {
+  font-size: 0.88rem;
+  color: var(--mk-body);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.mk-mobile-service-specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mk-mobile-spec-pill {
+  background-color: var(--mk-warm);
+  border: 1px solid var(--mk-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mk-mobile-spec-pill span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--mk-cyan-dark);
+}
+
+.mk-mobile-spec-pill strong {
+  font-size: 0.82rem;
+  color: var(--mk-navy);
+  text-align: right;
+}
+
+.mk-mobile-service-list {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--mk-body);
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -1871,13 +1995,13 @@
 
   /* 02 Solutions ledger + spotlight fit */
   .mk-solutions-layout {
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
 
   .mk-service-trigger {
-    padding: 10px 12px;
-    gap: 10px;
+    padding: 10px 14px;
+    gap: 12px;
   }
 
   .mk-service-title {
@@ -1885,40 +2009,51 @@
   }
 
   .mk-service-short {
-    font-size: 0.79rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 0.77rem;
   }
 
   .mk-spotlight-visual {
-    aspect-ratio: auto;
-    height: clamp(120px, 20vh, 195px);
+    min-height: clamp(148px, 22vh, 198px);
+  }
+
+  .mk-spotlight-intro {
+    padding: 16px 20px;
+  }
+
+  .mk-spotlight-intro h3 {
+    font-size: 1.18rem;
+    margin-bottom: 6px;
+  }
+
+  .mk-spotlight-intro p {
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .mk-spec-cell {
+    padding: 10px 14px;
+  }
+
+  .mk-spec-cell strong {
+    font-size: 0.8rem;
   }
 
   .mk-spotlight-body {
     padding: 14px 20px;
-  }
-
-  .mk-spotlight-body h3 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-  }
-
-  .mk-service-quad {
     gap: 12px;
-    margin-bottom: 12px;
   }
 
-  .mk-quad-cell {
-    padding-top: 8px;
+  .mk-deliverables-label {
+    margin-bottom: 7px;
   }
 
-  .mk-quad-cell p,
-  .mk-quad-cell ul {
-    font-size: 0.81rem;
-    line-height: 1.42;
+  .mk-service-deliverables ul {
+    gap: 6px;
+  }
+
+  .mk-service-deliverables li {
+    font-size: 0.82rem;
+    line-height: 1.4;
   }
 
   .mk-spotlight-actions {
@@ -2294,7 +2429,6 @@
   }
 
   .mk-why-cards,
-  .mk-service-quad,
   .mk-edu-topics,
   .mk-lab-checklist,
   .mk-lifecycle-timeline,

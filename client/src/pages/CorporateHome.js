@@ -99,108 +99,132 @@ const SOLUTIONS = [
     id: "robotics-education",
     code: "01",
     title: "Robotics Education",
-    shortDesc: "Structured hands-on robotics modules, electronics fundamentals, and applied engineering projects.",
-    image: "/assets/neon_robotics_banner_v2.png",
+    shortDesc: "Cohorts · Sensors · Microcontrollers",
+    image: "/assets/corporate/pillar-education.jpg",
+    imageFocus: "center 20%",
     tag: "ROBOTICS EDUCATION · APPLIED HARDWARE",
-    whatItIs:
-      "Cohort-based robotics instruction combining electronics fundamentals, programming, sensors, actuators, and mechanical construction.",
-    whatSchoolReceives: [
-      "Hands-on robotics kits and calibrated sensor-actuator builds",
-      "Guided microcontroller programming and system wiring",
-      "Supervised student projects focused on engineering problem-solving",
+    summary:
+      "Structured cohort instruction combining electronics fundamentals, programming, actuators, and mechanical builds.",
+    specs: [
+      { label: "Format", value: "Guided classroom lab cohorts" },
+      { label: "Hardware", value: "Controllers, sensors & actuators" },
+      { label: "Outcome", value: "Working student engineering builds" },
     ],
-    howDelivered:
-      "Delivered through structured lab sessions, educator-led workshops, and progressive build milestones.",
+    deliverables: [
+      "Calibrated robotics kits and component sets per student batch",
+      "Progressive wiring, microcontroller coding, and testing guides",
+      "Supervised cohort project milestones toward working prototypes",
+    ],
     requirementValue: "Robotics Education Program",
   },
   {
     id: "stem-programs",
     code: "02",
     title: "STEM Education Programs",
-    shortDesc: "Practical experimentation, design thinking, and project-based learning for technical confidence.",
-    image: "/assets/corporate/hardware-kit-ecosystem.jpg",
+    shortDesc: "Design Thinking · Grade Tracks",
+    image: "/assets/corporate/why-ecosystem.jpg",
+    imageFocus: "center center",
     tag: "STEM PROGRAMS · DESIGN THINKING",
-    whatItIs:
-      "Interdisciplinary science, technology, engineering, and mathematics learning built around guided physical experimentation.",
-    whatSchoolReceives: [
-      "Grade-appropriate activities aligned with classroom readiness",
-      "Design thinking workflows from concept sketch to test prototype",
-      "Structured project-based assessments and practical confidence",
+    summary:
+      "Grade-appropriate STEM learning modules planned with academic coordinators around practical physical experimentation.",
+    specs: [
+      { label: "Alignment", value: "Planned per participating grade" },
+      { label: "Approach", value: "Design thinking & prototyping" },
+      { label: "Assessment", value: "Project-led technical confidence" },
     ],
-    howDelivered:
-      "Planned jointly with school academic coordinators to complement classroom science and computer studies.",
+    deliverables: [
+      "Age-graded hands-on modules aligned to science & computing classes",
+      "Concept-to-prototype engineering worksheets for student teams",
+      "Structured term plans mapped to school timetable slots",
+    ],
     requirementValue: "STEM Curriculum Partnership",
   },
   {
     id: "lab-setup",
     code: "03",
     title: "Robotics Laboratory Setup",
-    shortDesc: "End-to-end lab planning, furniture, equipment, electronics inventory, 3D printing, and commissioning.",
-    image: "/assets/corporate/stem-lab-environment.jpg",
+    shortDesc: "Turnkey Spaces · Benches · 3D Printers",
+    image: "/assets/corporate/why-infrastructure.jpg",
+    imageFocus: "center center",
     tag: "TURNKEY INFRASTRUCTURE · LAB SETUP",
-    whatItIs:
-      "A complete institutional service to design, equip, install, and commission a functional school robotics and STEM laboratory.",
-    whatSchoolReceives: [
-      "Requirement scoping, spatial layout planning, and lab zoning",
-      "Purpose-built lab furniture, computers, tools, and 3D printers",
-      "Modular robotics kits, electronics components, and verification commissioning",
+    summary:
+      "Complete design, hardware sourcing, 3D printing setup, installation, and verification commissioning for school labs.",
+    specs: [
+      { label: "Scope", value: "Space layout to commissioning" },
+      { label: "Equipment", value: "Benches, PCs, kits & 3D printers" },
+      { label: "Handover", value: "Tested bays & labelled inventory" },
     ],
-    howDelivered:
-      "Executed across discovery, spatial design, hardware supply, on-site installation, and readiness checks.",
+    deliverables: [
+      "Architectural floor layout, electrical zoning, and bench planning",
+      "Lab furniture, computing stations, electronics, tools & 3D printers",
+      "On-site setup, functional testing, and readiness commissioning",
+    ],
     requirementValue: "Robotics Laboratory Setup",
   },
   {
     id: "institutional-solutions",
     code: "04",
     title: "School Institutional Solutions",
-    shortDesc: "Long-term institutional partnerships supporting curriculum implementation and lab utilisation.",
-    image: "/assets/neon_robotics_banner.png",
+    shortDesc: "Term Delivery · Lab Utilisation",
+    image: "/assets/corporate/stem-lab-environment.jpg",
+    imageFocus: "center center",
     tag: "INSTITUTIONAL PARTNERSHIPS · ENABLEMENT",
-    whatItIs:
-      "Ongoing academic and operational collaboration enabling schools to run consistent STEM and robotics programs.",
-    whatSchoolReceives: [
-      "Structured program planning and academic term integration",
-      "Educator onboarding, teaching alignment, and laboratory utilisation support",
-      "Periodic program reviews and continued technical assistance",
+    summary:
+      "Long-term academic partnership keeping school laboratories active across the year through faculty enablement.",
+    specs: [
+      { label: "Cadence", value: "Academic-year lab continuity" },
+      { label: "Governance", value: "Principal & coordinator reviews" },
+      { label: "Support", value: "Technical assistance & upkeep" },
     ],
-    howDelivered:
-      "Partnering directly with school management, principals, and STEM coordinators from planning through execution.",
+    deliverables: [
+      "Term-wise academic scheduling and batch utilisation planning",
+      "Educator onboarding and practical classroom coordination",
+      "Periodic program audits and ongoing technical support",
+    ],
     requirementValue: "School Institutional Partnership",
   },
   {
     id: "projects-innovation",
     code: "05",
     title: "Projects & Innovation",
-    shortDesc: "Guided student engineering prototypes, blueprints, and working hardware documentation.",
-    image: "/assets/neon_robotics_banner_v2.png",
+    shortDesc: "Working Prototypes · Blueprints",
+    image: "/assets/corporate/pillar-practice.jpg",
+    imageFocus: "center center",
     tag: "HARDWARE PROTOTYPING · STUDENT BUILDS",
-    whatItIs:
-      "Practical project building where students move from circuit schematics and code to testable physical mechanisms.",
-    whatSchoolReceives: [
-      "Working prototype architectures across automation and IoT",
-      "Access to curated electronics components and reference blueprints",
-      "Documentation practices for exhibitions and technical reviews",
+    summary:
+      "Guided hardware prototyping moving student teams from schematic planning and CAD assemblies to testable builds.",
+    specs: [
+      { label: "Focus", value: "Automation, IoT & mechanical builds" },
+      { label: "Resources", value: "Reference blueprints & store parts" },
+      { label: "Output", value: "Exhibition-ready documented projects" },
     ],
-    howDelivered:
-      "Supported through Mekaro's project repository, prototype hardware store, and technical guidance.",
+    deliverables: [
+      "Verified prototype architectures for automation and sensor projects",
+      "Curated hardware kits and spare parts via Mekaro Store",
+      "Structured documentation for academic reviews and exhibitions",
+    ],
     requirementValue: "Projects & Prototyping Support",
   },
   {
     id: "curriculum-support",
     code: "06",
     title: "Curriculum & Learning Support",
-    shortDesc: "Practical session guides, hardware documentation, and technical mentoring resources.",
-    image: "/assets/corporate/hardware-kit-ecosystem.jpg",
+    shortDesc: "Session Guides · Documentation",
+    image: "/assets/corporate/why-educator-support.jpg",
+    imageFocus: "center 20%",
     tag: "EDUCATOR ENABLEMENT · LEARNING RESOURCES",
-    whatItIs:
-      "Operational teaching documentation and practical lab references designed so educators run sessions reliably.",
-    whatSchoolReceives: [
-      "Activity guides mapped to laboratory equipment and kits",
-      "Hardware safety notes and troubleshooting checklists",
-      "Digital project files and component specification support",
+    summary:
+      "Operational teaching manuals, kit checklists, and faculty orientation built so educators run lab sessions reliably.",
+    specs: [
+      { label: "Materials", value: "Session guides & wiring notes" },
+      { label: "Safety", value: "Tool & power handling checklists" },
+      { label: "Training", value: "Practical educator orientation" },
     ],
-    howDelivered:
-      "Provided alongside lab commissioning and institutional partnership onboarding.",
+    deliverables: [
+      "Lab session guides mapped directly to installed school equipment",
+      "Component specification references and troubleshooting notes",
+      "Hands-on faculty onboarding alongside lab commissioning",
+    ],
     requirementValue: "Curriculum & Educator Support",
   },
 ];
@@ -1192,8 +1216,7 @@ export default function CorporateHome() {
                 <h2 className="mk-h2">Core Capabilities for Schools &amp; Academic Institutions</h2>
               </div>
               <p className="mk-lead">
-                Select any service area to examine what is included, how Mekaro delivers it, and how
-                your school can initiate a tailored engagement.
+                Select a service to view its delivery model, hardware scope, and school deliverables.
               </p>
             </div>
 
@@ -1222,20 +1245,20 @@ export default function CorporateHome() {
                       {/* Mobile Inline Details */}
                       {isActive && (
                         <div className="mk-mobile-service-panel">
-                          <p style={{ fontSize: "0.88rem", marginBottom: "10px" }}>
-                            <strong>What it is:</strong> {svc.whatItIs}
-                          </p>
-                          <p style={{ fontSize: "0.86rem", marginBottom: "8px" }}>
-                            <strong>What the school receives:</strong>
-                          </p>
-                          <ul style={{ margin: "0 0 10px", paddingLeft: "18px", fontSize: "0.85rem" }}>
-                            {svc.whatSchoolReceives.map((item) => (
+                          <p className="mk-mobile-service-summary">{svc.summary}</p>
+                          <div className="mk-mobile-service-specs">
+                            {svc.specs.map((sp) => (
+                              <div key={sp.label} className="mk-mobile-spec-pill">
+                                <span>{sp.label}</span>
+                                <strong>{sp.value}</strong>
+                              </div>
+                            ))}
+                          </div>
+                          <ul className="mk-mobile-service-list">
+                            {svc.deliverables.map((item) => (
                               <li key={item}>{item}</li>
                             ))}
                           </ul>
-                          <p style={{ fontSize: "0.86rem", marginBottom: "12px" }}>
-                            <strong>How Mekaro delivers it:</strong> {svc.howDelivered}
-                          </p>
                           <button
                             type="button"
                             className="mk-btn mk-btn-cyan"
@@ -1252,43 +1275,50 @@ export default function CorporateHome() {
 
               {/* Right Desktop Editorial Spotlight Panel */}
               <div className="mk-service-spotlight" role="tabpanel">
-                <div className="mk-spotlight-visual">
-                  <img
-                    src={activeService.image}
-                    alt={activeService.title}
-                    width="900"
-                    height="450"
-                  />
-                  <span className="mk-spotlight-tag">{activeService.tag}</span>
+                <div className="mk-spotlight-top">
+                  <div className="mk-spotlight-visual">
+                    <img
+                      src={activeService.image}
+                      alt={activeService.title}
+                      style={{ objectPosition: activeService.imageFocus || "center center" }}
+                      width="720"
+                      height="440"
+                    />
+                  </div>
+                  <div className="mk-spotlight-intro">
+                    <span className="mk-spotlight-kicker">{activeService.tag}</span>
+                    <h3>
+                      {activeService.code}. {activeService.title}
+                    </h3>
+                    <p>{activeService.summary}</p>
+                  </div>
+                </div>
+
+                <div className="mk-service-specs">
+                  {activeService.specs.map((spec) => (
+                    <div key={spec.label} className="mk-spec-cell">
+                      <span>{spec.label}</span>
+                      <strong>{spec.value}</strong>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="mk-spotlight-body">
-                  <h3>
-                    {activeService.code}. {activeService.title}
-                  </h3>
-
-                  <div className="mk-service-quad">
-                    <div className="mk-quad-cell">
-                      <span>What It Is</span>
-                      <p>{activeService.whatItIs}</p>
-                    </div>
-                    <div className="mk-quad-cell">
-                      <span>How Mekaro Delivers It</span>
-                      <p>{activeService.howDelivered}</p>
-                    </div>
-                    <div className="mk-quad-cell" style={{ gridColumn: "1 / -1" }}>
-                      <span>What The School Receives</span>
-                      <ul>
-                        {activeService.whatSchoolReceives.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  <div className="mk-service-deliverables">
+                    <span className="mk-deliverables-label">Included Deliverables</span>
+                    <ul>
+                      {activeService.deliverables.map((item) => (
+                        <li key={item}>
+                          <FaCheck />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div className="mk-spotlight-actions">
-                    <span style={{ fontSize: "0.86rem", color: "var(--mk-muted)" }}>
-                      <strong>Next step:</strong> Share your institution&apos;s scope for a tailored plan.
+                    <span className="mk-spotlight-note">
+                      Scoped to your grade levels, room dimensions, and academic schedule.
                     </span>
                     <button
                       type="button"
