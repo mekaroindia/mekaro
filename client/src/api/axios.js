@@ -39,8 +39,8 @@ API.interceptors.response.use(
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       // Optional: redirect to login if not already there
-      if (window.location.pathname !== "/login") {
-        window.location.href = "/login";
+      if (window.location.pathname !== "/store/login" && window.location.pathname !== "/login") {
+        window.location.href = "/store/login";
       }
     }
     return Promise.reject(error);

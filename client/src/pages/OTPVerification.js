@@ -26,7 +26,7 @@ export default function OTPVerification() {
     useEffect(() => {
         if (!initialEmail) {
             toast.error("No email provided. Redirecting to register.");
-            navigate("/register");
+            navigate("/store/register");
         }
     }, [initialEmail, navigate]);
 
@@ -56,9 +56,9 @@ export default function OTPVerification() {
                 localStorage.setItem("user", JSON.stringify(res.data.user));
                 sessionStorage.setItem("user", JSON.stringify(res.data.user));
                 const isStaff = Boolean(res.data?.user?.isAdmin || res.data?.user?.is_staff || res.data?.user?.is_superuser);
-                setTimeout(() => navigate(isStaff ? "/admin/dashboard" : "/"), 1500);
+                setTimeout(() => navigate(isStaff ? "/admin/dashboard" : "/store"), 1500);
             } else {
-                setTimeout(() => navigate("/login"), 1500);
+                setTimeout(() => navigate("/store/login"), 1500);
             }
         } catch (err) {
             setErrorMsg(err.response?.data?.error || "Verification failed.");

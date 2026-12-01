@@ -77,7 +77,7 @@ export default function TrackOrder() {
                             <form onSubmit={(e) => {
                                 e.preventDefault();
                                 const id = e.target.elements.trackingId.value;
-                                if (id) navigate(`/track-order/${id}`);
+                                if (id) navigate(`/store/track-order/${id}`);
                             }}>
                                 <div className="track-search-box">
                                     <input

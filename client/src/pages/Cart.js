@@ -28,7 +28,7 @@ export default function Cart() {
         {cart.length === 0 ? (
           <div className="empty-cart">
             <h2>Cart is empty</h2>
-            <Link to="/" className="browse-btn">Browse Products</Link>
+            <Link to="/store" className="browse-btn">Browse Products</Link>
           </div>
         ) : (
           <div className="cart-container">
@@ -130,7 +130,7 @@ export default function Cart() {
                   <span className="highlight">₹{finalAmount.toLocaleString()}</span>
                 </div>
 
-                <button className="checkout-btn" onClick={() => navigate("/checkout")}>
+                <button className="checkout-btn" onClick={() => navigate("/store/checkout")}>
                   Proceed to Checkout
                 </button>
               </div>

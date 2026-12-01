@@ -28,15 +28,15 @@ export default function FloatingRobot() {
             const token = localStorage.getItem("token");
             if (!token) {
                 toast.error("Please login first to use the AI Assistant!");
-                navigate('/login');
+                navigate('/store/login');
             } else {
-                navigate('/chat');
+                navigate('/store/chat');
             }
         }, 300);
     };
 
     const location = useLocation();
-    if (location.pathname === '/chat') {
+    if (location.pathname === '/chat' || location.pathname === '/store/chat') {
         return null;
     }
 

@@ -151,7 +151,7 @@ export default function Projects() {
                                         <div
                                             key={project.id}
                                             className="project-product-card"
-                                            onClick={() => navigate(`/product/${project.id}`)}
+                                            onClick={() => navigate(`/store/product/${project.id}`)}
                                             style={{ cursor: "pointer" }}
                                         >
                                             <div className="project-img-wrap">
@@ -194,7 +194,7 @@ export default function Projects() {
                                         </div>
                                     ))}
 
-                                    <div className="see-more-card" onClick={() => navigate('/?q=projects')}>
+                                    <div className="see-more-card" onClick={() => navigate('/store?q=projects')}>
                                         <div className="see-more-content">
                                             <span style={{ fontSize: "40px", color: "var(--primary)" }}>➜</span>
                                             <h3>See More Projects</h3>

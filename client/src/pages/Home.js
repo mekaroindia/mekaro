@@ -477,7 +477,7 @@ export default function Home() {
                 <div
                   key={product.id}
                   className="product-card"
-                  onClick={() => navigate(`/product/${product.id}`)}
+                  onClick={() => navigate(`/store/product/${product.id}`)}
                 // ... mouse events
                 >
                   <div className="product-img-wrap">

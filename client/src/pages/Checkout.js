@@ -168,7 +168,7 @@ export default function Checkout() {
     }
 
     setTimeout(() => {
-      navigate("/", { replace: true });
+      navigate("/store", { replace: true });
     }, 700);
   }
 
