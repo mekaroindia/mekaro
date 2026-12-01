@@ -1466,40 +1466,71 @@
 .mk-why-card {
   background-color: var(--mk-white);
   border: 1px solid var(--mk-border);
-  border-top: 2px solid var(--mk-cyan);
   border-radius: var(--mk-radius-sm);
-  padding: 22px 20px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .mk-why-card:hover {
-  border-color: var(--mk-navy);
-  border-top-color: var(--mk-cyan);
-  box-shadow: 0 10px 24px rgba(10, 22, 40, 0.05);
+  border-color: var(--mk-cyan);
+  box-shadow: 0 12px 26px rgba(10, 22, 40, 0.06);
 }
 
-.mk-why-card span {
+.mk-why-card-media {
+  position: relative;
+  height: 112px;
+  background-color: var(--mk-navy);
+  border-bottom: 2px solid var(--mk-cyan);
+  overflow: hidden;
+}
+
+.mk-why-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-why-card:last-child .mk-why-card-media img {
+  object-position: center 20%;
+}
+
+.mk-why-card:hover .mk-why-card-media img {
+  transform: scale(1.04);
+}
+
+.mk-why-card-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mk-why-card-body span {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   color: var(--mk-cyan-dark);
-  margin-bottom: 10px;
+  margin-bottom: 5px;
 }
 
-.mk-why-card strong {
+.mk-why-card-body strong {
   display: block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   color: var(--mk-navy);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  line-height: 1.25;
 }
 
-.mk-why-card p {
+.mk-why-card-body p {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.83rem;
+  line-height: 1.5;
   color: var(--mk-muted);
 }
 
@@ -2061,31 +2092,39 @@
   }
 
   /* 06 Why Mekaro & FAQ fit */
+  #why-mekaro .mk-section-head {
+    margin-bottom: 22px;
+  }
+
   .mk-why-faq-grid {
     gap: 28px;
     align-items: stretch;
   }
 
   .mk-why-cards {
-    gap: 14px;
+    gap: 12px;
   }
 
-  .mk-why-card {
-    padding: 18px 16px;
+  .mk-why-card-media {
+    height: clamp(82px, 11.5vh, 108px);
   }
 
-  .mk-why-card span {
-    margin-bottom: 6px;
+  .mk-why-card-body {
+    padding: 11px 14px 13px;
   }
 
-  .mk-why-card strong {
-    font-size: 0.95rem;
-    margin-bottom: 5px;
+  .mk-why-card-body span {
+    margin-bottom: 3px;
   }
 
-  .mk-why-card p {
-    font-size: 0.81rem;
-    line-height: 1.45;
+  .mk-why-card-body strong {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+
+  .mk-why-card-body p {
+    font-size: 0.79rem;
+    line-height: 1.42;
   }
 
   .mk-faq-col {
@@ -2269,6 +2308,10 @@
   .mk-pillar-tile.is-compact {
     grid-column: span 1;
     height: 132px;
+  }
+
+  .mk-why-card-media {
+    height: 148px;
   }
 
   .mk-audience-strip,

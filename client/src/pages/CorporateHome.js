@@ -367,21 +367,29 @@ const WHY_MEKARO_ITEMS = [
     code: "01",
     title: "Unified Ecosystem",
     detail: "Curriculum, prototyping kits, and turnkey lab setups aligned together.",
+    image: "/assets/corporate/why-ecosystem.jpg",
+    alt: "Open robotics curriculum workbook beside organized electronics kit and chassis",
   },
   {
     code: "02",
     title: "Complete Infrastructure",
     detail: "Layout, benches, computers, kits, and 3D printing scoped coherently.",
+    image: "/assets/corporate/why-infrastructure.jpg",
+    alt: "Commissioned school robotics laboratory with powered benches, computers, and 3D printers",
   },
   {
     code: "03",
     title: "Project-Led Learning",
     detail: "Students build working circuits and physical prototypes beyond theory.",
+    image: "/assets/corporate/why-project-learning.jpg",
+    alt: "Student wiring a live microcontroller breadboard circuit alongside a prototype rover",
   },
   {
     code: "04",
     title: "Educator Enablement",
     detail: "Faculty onboarding, structured lab workflows, and responsive support.",
+    image: "/assets/corporate/why-educator-support.jpg",
+    alt: "Robotics engineer guiding school educators with a servo mechanism and teaching manual",
   },
 ];
 
@@ -1501,11 +1509,16 @@ export default function CorporateHome() {
               <div className="mk-why-col mk-reveal">
                 <div className="mk-why-cards">
                   {WHY_MEKARO_ITEMS.map((item) => (
-                    <div key={item.title} className="mk-why-card">
-                      <span>{item.code}</span>
-                      <strong>{item.title}</strong>
-                      <p>{item.detail}</p>
-                    </div>
+                    <article key={item.title} className="mk-why-card">
+                      <div className="mk-why-card-media">
+                        <img src={item.image} alt={item.alt} />
+                      </div>
+                      <div className="mk-why-card-body">
+                        <span>{item.code}</span>
+                        <strong>{item.title}</strong>
+                        <p>{item.detail}</p>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </div>

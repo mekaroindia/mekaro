@@ -151,6 +151,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
   ).toBeInTheDocument();
   expect(document.querySelectorAll("#about .mk-overview-team img")).toHaveLength(0);
   expect(document.querySelectorAll("#about .mk-pillars-collage img")).toHaveLength(4);
+  expect(document.querySelectorAll("#why-mekaro img")).toHaveLength(4);
   expect(
     screen.getByText(/Turnkey Robotics & STEM Laboratories Built for Active Classrooms/i)
   ).toBeInTheDocument();
