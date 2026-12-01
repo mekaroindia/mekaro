@@ -53,12 +53,27 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   window.HTMLElement.prototype.scrollIntoView = jest.fn();
+  window.matchMedia = jest.fn().mockImplementation((query) => ({
+    matches: query === "(prefers-reduced-motion: reduce)",
+    media: query,
+    onchange: null,
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+    dispatchEvent: jest.fn(),
+  }));
 
   API.get.mockImplementation((url) => {
     if (url.startsWith("/api/categories/")) {
-      return Promise.resolve({ data: [{ id: 1, name: "Development Boards", slug: "development-boards", image: null }] });
+      return Promise.resolve({
+        data: [{ id: 1, name: "Development Boards", slug: "development-boards", image: null }],
+      });
     }
     if (url.startsWith("/api/videos/")) {
+      return Promise.resolve({ data: [] });
+    }
+    if (url.startsWith("/api/projects/showcase/")) {
       return Promise.resolve({ data: [] });
     }
     if (url.startsWith("/api/products/1/")) {
@@ -121,28 +136,79 @@ beforeEach(() => {
   });
 });
 
-test("renders Mekaro corporate homepage at / with all sections and working enquiry form", async () => {
+test("renders editorial corporate homepage at /, handles interactions, and submits enquiry & newsletter", async () => {
   const view = renderAt("/");
 
   expect(
-    screen.getByRole("heading", { level: 1, name: /Practical Robotics & STEM Ecosystems/i })
+    screen.getByRole("heading", {
+      level: 1,
+      name: /Bringing Robotics and STEM Learning Into Every Classroom\./i,
+    })
   ).toBeInTheDocument();
-  expect(screen.getByText(/Bridging Technical Ideas and Hands-On Execution/i)).toBeInTheDocument();
-  expect(screen.getByText(/Robotics & STEM Learning Tracks/i)).toBeInTheDocument();
-  expect(screen.getByText(/School Partnerships Built for Real Classrooms/i)).toBeInTheDocument();
-  expect(screen.getByText(/Robotics & STEM Laboratory Setup Services/i)).toBeInTheDocument();
-  expect(screen.getByText(/Hands-On Projects & Measurable Learning Outcomes/i)).toBeInTheDocument();
-  expect(screen.getByText(/Designed Around Reliability, Clarity & Real Building/i)).toBeInTheDocument();
-  expect(screen.getByText(/Institutional & Program Enquiry/i)).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /Mekaro Store/i })).toHaveAttribute("href", "/store");
 
-  fireEvent.change(screen.getByLabelText(/Full Name/i), { target: { value: "Principal Rao" } });
-  fireEvent.change(screen.getByLabelText(/Email Address/i), { target: { value: "rao@school.edu" } });
-  fireEvent.change(screen.getByLabelText(/Phone Number/i), { target: { value: "9876543210" } });
-  fireEvent.change(screen.getByLabelText(/Requirements \/ Message/i), {
-    target: { value: "Need a 30-seat robotics lab setup." },
+  expect(
+    screen.getByText(/Connecting Classroom Learning With Real Engineering Practice/i)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/Turnkey Robotics & STEM Laboratories Built for Active Classrooms/i)
+  ).toBeInTheDocument();
+  expect(screen.getByText(/How a School Works With Mekaro/i)).toBeInTheDocument();
+  expect(screen.getByText(/Institutional Frequently Asked Questions/i)).toBeInTheDocument();
+
+  const logos = screen.getAllByAltText(/Mekaro India/i);
+  expect(logos.length).toBeGreaterThanOrEqual(2);
+  logos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
+
+  expect(screen.getAllByRole("link", { name: /Explore Store/i })[0]).toHaveAttribute(
+    "href",
+    "/store"
+  );
+
+  // Switch solution in ledger
+  fireEvent.click(screen.getByRole("tab", { name: /03\s*Robotics Laboratory Setup/i }));
+  expect(
+    screen.getByRole("heading", { name: /03\. Robotics Laboratory Setup/i })
+  ).toBeInTheDocument();
+
+  // Switch education track tab
+  fireEvent.click(screen.getByRole("tab", { name: /Programming & Automation/i }));
+  expect(
+    screen.getByText(/Embedded Logic & Automation Concepts/i)
+  ).toBeInTheDocument();
+
+  // Open & close mobile drawer with Escape
+  fireEvent.click(screen.getByRole("button", { name: /Open menu/i }));
+  expect(screen.getByLabelText(/Mobile Navigation/i)).toHaveAttribute("aria-hidden", "false");
+  fireEvent.keyDown(window, { key: "Escape" });
+  expect(screen.getByLabelText(/Mobile Navigation/i)).toHaveAttribute("aria-hidden", "true");
+
+  // Toggle FAQ item
+  const faqBtn = screen.getByRole("button", {
+    name: /Can Mekaro plan and set up a complete robotics laboratory\?/i,
   });
-  fireEvent.click(screen.getByRole("button", { name: /Submit Enquiry/i }));
+  fireEvent.click(faqBtn);
+  expect(faqBtn).toHaveAttribute("aria-expanded", "true");
+
+  // Submit institutional enquiry
+  fireEvent.change(screen.getByLabelText(/Full Name \*/i), {
+    target: { value: "Principal Rao" },
+  });
+  fireEvent.change(screen.getByLabelText(/Designation/i), {
+    target: { value: "Principal" },
+  });
+  fireEvent.change(screen.getByLabelText(/School \/ Institution \*/i), {
+    target: { value: "Greenfield Public School" },
+  });
+  fireEvent.change(screen.getByLabelText(/Email Address \*/i), {
+    target: { value: "rao@school.edu" },
+  });
+  fireEvent.change(screen.getByLabelText(/Phone Number \*/i), {
+    target: { value: "9876543210" },
+  });
+  fireEvent.change(screen.getByLabelText(/Requirements \/ Message \*/i), {
+    target: { value: "Need a turnkey 30-seat robotics and STEM laboratory setup." },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /Submit Institutional Enquiry/i }));
 
   await waitFor(() => {
     expect(API.post).toHaveBeenCalledWith(
@@ -150,9 +216,48 @@ test("renders Mekaro corporate homepage at / with all sections and working enqui
       expect.objectContaining({
         name: "Principal Rao",
         email: "rao@school.edu",
+        organization: expect.stringContaining("Greenfield Public School"),
       })
     );
   });
+
+  // Submit footer newsletter
+  fireEvent.change(screen.getByLabelText(/Email for updates/i), {
+    target: { value: "coordinator@school.edu" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /^Subscribe$/i }));
+
+  await waitFor(() => {
+    expect(API.post).toHaveBeenCalledWith("/api/subscribe/", {
+      email: "coordinator@school.edu",
+    });
+  });
+
+  view.unmount();
+});
+
+test("renders live showcase projects when available", async () => {
+  API.get.mockImplementation((url) => {
+    if (url.startsWith("/api/projects/showcase/")) {
+      return Promise.resolve({
+        data: [
+          {
+            id: 7,
+            title: "Autonomous Line Follower Platform",
+            description: "IR sensor array rover for closed-loop classroom control.",
+            category: "Robotics & Control",
+            image: "/assets/neon_robotics_banner_v2.png",
+          },
+        ],
+      });
+    }
+    return Promise.resolve({ data: [] });
+  });
+
+  const view = renderAt("/");
+  expect(
+    await screen.findByText(/Autonomous Line Follower Platform/i)
+  ).toBeInTheDocument();
   view.unmount();
 });
 
@@ -162,6 +267,10 @@ test("renders migrated store at /store and supports product listing and cart", a
   await waitFor(() => {
     expect(screen.getByText("Arduino Uno R3")).toBeInTheDocument();
   });
+
+  const storeLogos = screen.getAllByAltText(/Mekaro India/i);
+  expect(storeLogos.length).toBeGreaterThanOrEqual(2);
+  storeLogos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
 
   expect(screen.getAllByText("Development Boards").length).toBeGreaterThanOrEqual(1);
   fireEvent.click(screen.getByRole("button", { name: /Add/i }));
@@ -179,14 +288,14 @@ test("supports nested /store/product/1, /store/login, and protected /store/check
   await waitFor(() => {
     expect(screen.getByText("Arduino Uno R3")).toBeInTheDocument();
   });
+  const prodLogos = screen.getAllByAltText(/Mekaro India/i);
+  expect(prodLogos.length).toBeGreaterThanOrEqual(1);
   prodView.unmount();
 
-  // Unauthenticated checkout redirects to /store/login
   const unauthView = renderAt("/store/checkout");
   expect(await screen.findByRole("heading", { name: /^Login$/i })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/store/login");
 
-  // Perform login on /store/login
   fireEvent.change(screen.getByPlaceholderText("Username"), { target: { value: "student1" } });
   fireEvent.change(screen.getByPlaceholderText("Password"), { target: { value: "Pass@1234" } });
   fireEvent.click(screen.getByRole("button", { name: /^Login$/i }));
@@ -198,7 +307,6 @@ test("supports nested /store/product/1, /store/login, and protected /store/check
   });
   unauthView.unmount();
 
-  // Authenticated COD checkout on /store/checkout
   localStorage.setItem("token", "demo-jwt");
   localStorage.setItem(
     "cart",

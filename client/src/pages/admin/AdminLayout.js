@@ -54,8 +54,8 @@ export default function AdminLayout() {
       {/* MOBILE HEADER */}
       <div className="mobile-header">
         <div className="brand" onClick={() => navigate("/admin/dashboard")} style={{ cursor: "pointer" }}>
-          <FaRocket className="brand-icon" />
-          <span className="brand-text">MEKARO Admin</span>
+          <img src="/mekaro_logo.png" alt="Mekaro" className="brand-logo-img" />
+          <span className="brand-text">Admin</span>
         </div>
         <button className="hamburger-btn" onClick={() => setIsMobileOpen(!isMobileOpen)}>
           {isMobileOpen ? <FaTimes /> : <FaBars />}
@@ -65,8 +65,8 @@ export default function AdminLayout() {
       {/* SIDEBAR */}
       <aside className={`admin-sidebar ${isMobileOpen ? "open" : ""}`}>
         <div className="sidebar-brand brand" onClick={() => navigate("/admin/dashboard")} style={{ cursor: "pointer" }}>
-          <FaRocket className="brand-icon" />
-          <span className="brand-text">MEKARO Admin</span>
+          <img src="/mekaro_logo.png" alt="Mekaro" className="brand-logo-img" />
+          <span className="brand-text">Admin</span>
         </div>
 
         <nav className="admin-nav">
@@ -161,6 +161,13 @@ export default function AdminLayout() {
           margin-right: 10px;
           color: var(--primary);
           font-size: 1.8rem;
+        }
+        .brand-logo-img {
+          height: 32px;
+          width: auto;
+          object-fit: contain;
+          margin-right: 10px;
+          display: block;
         }
         .brand-text {
           background: linear-gradient(to right, #fff, var(--primary));

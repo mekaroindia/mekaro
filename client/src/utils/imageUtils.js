@@ -37,6 +37,8 @@ export const getImageUrl = (imagePath) => {
     trimmed.startsWith("media/Coreteam/") ||
     trimmed.startsWith("/logo") ||
     trimmed.startsWith("logo") ||
+    trimmed.startsWith("/mekaro_logo") ||
+    trimmed.startsWith("mekaro_logo") ||
     trimmed.startsWith("/favicon")
   ) {
     return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;

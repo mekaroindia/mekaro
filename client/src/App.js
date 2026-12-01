@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 import CorporateHome from "./pages/CorporateHome";
@@ -146,11 +146,19 @@ function App() {
           <Route path="/chat" element={<ProtectedRoute><AssistantChat /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <FloatingRobot />
+        <ConditionalStoreAssistant />
         <ScrollToTopButton />
       </Router>
     </GoogleOAuthProvider>
   );
+}
+
+function ConditionalStoreAssistant() {
+  const location = useLocation();
+  if (location.pathname === "/") {
+    return null;
+  }
+  return <FloatingRobot />;
 }
 
 export default App;

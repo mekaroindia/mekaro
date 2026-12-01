@@ -27,7 +27,7 @@ export default function Splash({ onFinish, duration = 4000 }) {
     }}>
       <div style={styles.content}>
         <div style={styles.logoWrapper}>
-          <h1 className="neon-text">MEKARO</h1>
+          <img src="/mekaro_logo.png" alt="Mekaro India" className="splash-logo-img" />
         </div>
         <div style={styles.taglineWrapper}>
           <p className="neon-tagline">THE NEON REVOLUTION 2026</p>
@@ -36,6 +36,16 @@ export default function Splash({ onFinish, duration = 4000 }) {
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;700;900&display=swap');
+
+        .splash-logo-img {
+          width: 260px;
+          max-width: 72vw;
+          height: auto;
+          object-fit: contain;
+          display: block;
+          margin: 0 auto;
+          filter: drop-shadow(0 0 22px rgba(6, 182, 212, 0.45));
+        }
 
         .neon-text {
           font-family: 'Outfit', sans-serif;
@@ -99,7 +109,17 @@ export default function Splash({ onFinish, duration = 4000 }) {
         }
         
         @media (max-width: 768px) {
-            .neon-text {
+            .splash-logo-img {
+          width: 260px;
+          max-width: 72vw;
+          height: auto;
+          object-fit: contain;
+          display: block;
+          margin: 0 auto;
+          filter: drop-shadow(0 0 22px rgba(6, 182, 212, 0.45));
+        }
+
+        .neon-text {
                 font-size: 48px;
             }
             .neon-tagline {
