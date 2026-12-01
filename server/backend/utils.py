@@ -29,6 +29,8 @@ class EmailThread(threading.Thread):
                 "to": self.email_message.to,
                 "subject": self.email_message.subject,
             }
+            if getattr(self.email_message, "reply_to", None):
+                params["reply_to"] = self.email_message.reply_to
             if html_content:
                 params["html"] = html_content
             else:

@@ -713,19 +713,21 @@ export default function CorporateHome() {
       .join(" | ");
 
     try {
+      const submittedType = form.requirementType;
+      const submittedEmail = form.email.trim();
       await API.post("/api/enquiries/", {
         name: form.name.trim(),
-        email: form.email.trim(),
+        email: submittedEmail,
         phone: form.phone.trim(),
         organization: orgMeta,
-        message: `[${form.requirementType}] ${form.message.trim()}`,
+        requirement_type: submittedType,
+        message: `[${submittedType}] ${form.message.trim()}`,
       });
       lastSubmittedHashRef.current = payloadHash;
       toast.success("Enquiry submitted successfully.");
       setSubmitState({
         type: "success",
-        message:
-          "Thank you. Your institutional enquiry has been received by our team and will be reviewed shortly.",
+        message: `Request submitted. A confirmation for ${submittedType} has been sent to ${submittedEmail}.`,
       });
       setForm({
         name: "",
@@ -1517,9 +1519,7 @@ export default function CorporateHome() {
                 <div className="mk-eyebrow">07 · Consultation &amp; Proposals</div>
                 <h2 className="mk-h2">Let&apos;s Plan Your School&apos;s Next STEM Initiative.</h2>
                 <p className="mk-overview-copy">
-                  Whether your institution is planning a dedicated robotics laboratory, introducing
-                  structured STEM programs, or scheduling student workshops, share your details below to
-                  request a consultation and proposal.
+                  Share your requirements below to request a consultation or tailored proposal.
                 </p>
 
                 <div className="mk-contact-cards">

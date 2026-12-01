@@ -220,6 +220,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
       expect.objectContaining({
         name: "Principal Rao",
         email: "rao@school.edu",
+        requirement_type: "Robotics Laboratory Setup",
         organization: expect.stringContaining("Greenfield Public School"),
       })
     );
