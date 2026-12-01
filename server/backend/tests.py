@@ -748,3 +748,99 @@ class RazorpayOptionalCheckoutTests(TestCase):
         self.assertEqual(order.razorpay_payment_id, "pay_rzp_001")
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 9)
+
+
+class EnquiryEmailTemplateTests(TestCase):
+    """Verify category-specific HTML email templates and dual dispatch for /api/enquiries/."""
+
+    def setUp(self):
+        self.api_client = APIClient()
+
+    def test_enquiry_dispatches_respective_html_templates_per_requirement_type(self):
+        from django.utils.html import escape
+
+        cases = [
+            (
+                "Robotics Laboratory Setup",
+                "Mekaro India — Robotics Laboratory Consultation Received",
+                "LAB SETUP CONSULTATION",
+                "Room &amp; Batch Scoping",
+            ),
+            (
+                "STEM Curriculum Partnership",
+                "Mekaro India — STEM Curriculum Partnership Received",
+                "STEM PARTNERSHIP",
+                "Grade &amp; Track Alignment",
+            ),
+            (
+                "School Institutional Partnership",
+                "Mekaro India — Institutional Partnership Request Received",
+                "INSTITUTIONAL PARTNERSHIP",
+                "Custom Proposal &amp; Roadmap",
+            ),
+            (
+                "Projects & Prototyping Support",
+                "Mekaro India — Projects & Prototyping Enquiry Received",
+                "PROJECTS & PROTOTYPING",
+                "Explore Projects",
+            ),
+        ]
+
+        for req_type, expected_subject, expected_badge, expected_marker in cases:
+            with self.subTest(requirement_type=req_type):
+                with mock.patch("enquiries.views.send_email_async") as mock_send:
+                    res = self.api_client.post(
+                        "/api/enquiries/",
+                        {
+                            "name": "Principal Rao",
+                            "email": "rao@school.edu",
+                            "phone": "9876543210",
+                            "organization": "Greenfield School | City: Chennai",
+                            "requirement_type": req_type,
+                            "message": f"[{req_type}] Requesting consultation for our campus.",
+                        },
+                        format="json",
+                    )
+
+                self.assertEqual(res.status_code, 201)
+                self.assertEqual(mock_send.call_count, 2)
+
+                admin_msg = mock_send.call_args_list[0].args[0]
+                user_msg = mock_send.call_args_list[1].args[0]
+
+                self.assertEqual(admin_msg.to, ["mekaro.india@gmail.com"])
+                self.assertEqual(admin_msg.reply_to, ["rao@school.edu"])
+                self.assertIn(expected_badge, admin_msg.subject)
+                admin_html = next(c for c, m in admin_msg.alternatives if m == "text/html")
+                self.assertIn("Greenfield School", admin_html)
+                self.assertIn("Requesting consultation for our campus.", admin_html)
+                self.assertIn("https://mekaro.in/mekaro_logo.png", admin_html)
+
+                self.assertEqual(user_msg.to, ["rao@school.edu"])
+                self.assertEqual(user_msg.subject, expected_subject)
+                user_html = next(c for c, m in user_msg.alternatives if m == "text/html")
+                self.assertIn(expected_marker, user_html)
+                self.assertIn(escape(req_type), user_html)
+                self.assertIn("https://mekaro.in/mekaro_logo.png", user_html)
+
+    def test_legacy_workshop_enquiry_without_explicit_type_uses_default_template(self):
+        with mock.patch("enquiries.views.send_email_async") as mock_send:
+            res = self.api_client.post(
+                "/api/enquiries/",
+                {
+                    "name": "Faculty Lead",
+                    "email": "faculty@college.edu",
+                    "phone": "9988776655",
+                    "organization": "Engineering College",
+                    "message": "Interested in a weekend robotics workshop.",
+                },
+                format="json",
+            )
+
+        self.assertEqual(res.status_code, 201)
+        self.assertEqual(mock_send.call_count, 2)
+        user_msg = mock_send.call_args_list[1].args[0]
+        self.assertEqual(user_msg.subject, "Mekaro India — Enquiry Received")
+        user_html = next(c for c, m in user_msg.alternatives if m == "text/html")
+        self.assertIn("Workshop &amp; General Enquiry", user_html)
+

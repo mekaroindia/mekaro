@@ -15,123 +15,216 @@ import { toast } from "react-toastify";
 import API from "../api/axios";
 import Footer from "../components/Footer";
 import { coreTeam } from "../data/team";
-import { getImageUrl } from "../utils/imageUtils";
 import "./CorporateHome.css";
 
-const FOUNDER_PHOTOS = {
-  1: "/media/Coreteam/harish.jpg",
-  2: "/media/Coreteam/kannan.jpg",
-  3: "/media/Coreteam/hari.jpg",
-  4: "/media/Coreteam/ash.jpg",
+const HERO_WORKS = [
+  {
+    id: "labs",
+    title: "Turnkey Robotics Labs",
+    subtitle: "Planned spaces & 3D printing",
+    image: "/assets/corporate/stem-lab-environment.jpg",
+    alt: "Commissioned school robotics laboratory with benches, CAD stations, and 3D printers",
+    spanClass: "is-wide",
+  },
+  {
+    id: "classroom",
+    title: "Student STEM Sessions",
+    subtitle: "Structured cohort builds",
+    image: "/assets/corporate/pillar-education.jpg",
+    alt: "School students assembling and testing an ultrasonic robotics vehicle",
+    spanClass: "is-compact",
+  },
+  {
+    id: "hardware",
+    title: "Controllers & Sensor Kits",
+    subtitle: "Curated classroom hardware",
+    image: "/assets/corporate/hero-hardware-kits.jpg",
+    alt: "Microcontroller board, servo motor, ultrasonic sensor, OLED module, and tools",
+    spanClass: "is-compact",
+  },
+  {
+    id: "workshops",
+    title: "Faculty & Campus Workshops",
+    subtitle: "Guided onboarding & robotics demos",
+    image: "/assets/corporate/why-educator-support.jpg",
+    alt: "Mekaro robotics engineer conducting hands-on robotic arm onboarding with educators",
+    spanClass: "is-wide",
+  },
+];
+
+const FOUNDER_FOCUS = {
+  1: "Vision, strategy & institutional partnerships",
+  2: "Technical architecture, software & robotics systems",
+  3: "Operations, execution & school project delivery",
+  4: "Administration, coordination & documentation",
 };
+
+const ABOUT_PILLARS = [
+  {
+    code: "01",
+    title: "Education",
+    subtitle: "Structured classroom labs",
+    image: "/assets/corporate/pillar-education.jpg",
+    alt: "Students assembling a robotics kit in a structured classroom laboratory",
+    spanClass: "is-wide",
+  },
+  {
+    code: "02",
+    title: "Technology",
+    subtitle: "Controllers & sensors",
+    image: "/assets/corporate/pillar-technology.jpg",
+    alt: "Microcontroller board, ultrasonic sensor module, servo actuator, and OLED display",
+    spanClass: "is-compact",
+  },
+  {
+    code: "03",
+    title: "Engineering",
+    subtitle: "CAD & 3D prototyping",
+    image: "/assets/corporate/pillar-engineering.jpg",
+    alt: "Robotic CAD model displayed beside an active 3D printer prototyping parts",
+    spanClass: "is-compact",
+  },
+  {
+    code: "04",
+    title: "Practice",
+    subtitle: "Build · Break · Make",
+    image: "/assets/corporate/pillar-practice.jpg",
+    alt: "Hands testing a custom rover prototype chassis with precision tools and multimeter",
+    spanClass: "is-wide",
+  },
+];
 
 const SOLUTIONS = [
   {
     id: "robotics-education",
     code: "01",
     title: "Robotics Education",
-    shortDesc: "Structured hands-on robotics modules, electronics fundamentals, and applied engineering projects.",
-    image: "/assets/neon_robotics_banner_v2.png",
+    shortDesc: "Cohorts · Sensors · Microcontrollers",
+    image: "/assets/corporate/pillar-education.jpg",
+    imageFocus: "center 20%",
     tag: "ROBOTICS EDUCATION · APPLIED HARDWARE",
-    whatItIs:
-      "Cohort-based robotics instruction combining electronics fundamentals, programming, sensors, actuators, and mechanical construction.",
-    whatSchoolReceives: [
-      "Hands-on robotics kits and calibrated sensor-actuator builds",
-      "Guided microcontroller programming and system wiring",
-      "Supervised student projects focused on engineering problem-solving",
+    summary:
+      "Structured cohort instruction combining electronics fundamentals, programming, actuators, and mechanical builds.",
+    specs: [
+      { label: "Format", value: "Guided classroom lab cohorts" },
+      { label: "Hardware", value: "Controllers, sensors & actuators" },
+      { label: "Outcome", value: "Working student engineering builds" },
     ],
-    howDelivered:
-      "Delivered through structured lab sessions, educator-led workshops, and progressive build milestones.",
+    deliverables: [
+      "Calibrated robotics kits and component sets per student batch",
+      "Progressive wiring, microcontroller coding, and testing guides",
+      "Supervised cohort project milestones toward working prototypes",
+    ],
     requirementValue: "Robotics Education Program",
   },
   {
     id: "stem-programs",
     code: "02",
     title: "STEM Education Programs",
-    shortDesc: "Practical experimentation, design thinking, and project-based learning for technical confidence.",
-    image: "/assets/corporate/hardware-kit-ecosystem.jpg",
+    shortDesc: "Design Thinking · Grade Tracks",
+    image: "/assets/corporate/why-ecosystem.jpg",
+    imageFocus: "center center",
     tag: "STEM PROGRAMS · DESIGN THINKING",
-    whatItIs:
-      "Interdisciplinary science, technology, engineering, and mathematics learning built around guided physical experimentation.",
-    whatSchoolReceives: [
-      "Grade-appropriate activities aligned with classroom readiness",
-      "Design thinking workflows from concept sketch to test prototype",
-      "Structured project-based assessments and practical confidence",
+    summary:
+      "Grade-appropriate STEM learning modules planned with academic coordinators around practical physical experimentation.",
+    specs: [
+      { label: "Alignment", value: "Planned per participating grade" },
+      { label: "Approach", value: "Design thinking & prototyping" },
+      { label: "Assessment", value: "Project-led technical confidence" },
     ],
-    howDelivered:
-      "Planned jointly with school academic coordinators to complement classroom science and computer studies.",
+    deliverables: [
+      "Age-graded hands-on modules aligned to science & computing classes",
+      "Concept-to-prototype engineering worksheets for student teams",
+      "Structured term plans mapped to school timetable slots",
+    ],
     requirementValue: "STEM Curriculum Partnership",
   },
   {
     id: "lab-setup",
     code: "03",
     title: "Robotics Laboratory Setup",
-    shortDesc: "End-to-end lab planning, furniture, equipment, electronics inventory, 3D printing, and commissioning.",
-    image: "/assets/corporate/stem-lab-environment.jpg",
+    shortDesc: "Turnkey Spaces · Benches · 3D Printers",
+    image: "/assets/corporate/why-infrastructure.jpg",
+    imageFocus: "center center",
     tag: "TURNKEY INFRASTRUCTURE · LAB SETUP",
-    whatItIs:
-      "A complete institutional service to design, equip, install, and commission a functional school robotics and STEM laboratory.",
-    whatSchoolReceives: [
-      "Requirement scoping, spatial layout planning, and lab zoning",
-      "Purpose-built lab furniture, computers, tools, and 3D printers",
-      "Modular robotics kits, electronics components, and verification commissioning",
+    summary:
+      "Complete design, hardware sourcing, 3D printing setup, installation, and verification commissioning for school labs.",
+    specs: [
+      { label: "Scope", value: "Space layout to commissioning" },
+      { label: "Equipment", value: "Benches, PCs, kits & 3D printers" },
+      { label: "Handover", value: "Tested bays & labelled inventory" },
     ],
-    howDelivered:
-      "Executed across discovery, spatial design, hardware supply, on-site installation, and readiness checks.",
+    deliverables: [
+      "Architectural floor layout, electrical zoning, and bench planning",
+      "Lab furniture, computing stations, electronics, tools & 3D printers",
+      "On-site setup, functional testing, and readiness commissioning",
+    ],
     requirementValue: "Robotics Laboratory Setup",
   },
   {
     id: "institutional-solutions",
     code: "04",
     title: "School Institutional Solutions",
-    shortDesc: "Long-term institutional partnerships supporting curriculum implementation and lab utilisation.",
-    image: "/assets/neon_robotics_banner.png",
+    shortDesc: "Term Delivery · Lab Utilisation",
+    image: "/assets/corporate/stem-lab-environment.jpg",
+    imageFocus: "center center",
     tag: "INSTITUTIONAL PARTNERSHIPS · ENABLEMENT",
-    whatItIs:
-      "Ongoing academic and operational collaboration enabling schools to run consistent STEM and robotics programs.",
-    whatSchoolReceives: [
-      "Structured program planning and academic term integration",
-      "Educator onboarding, teaching alignment, and laboratory utilisation support",
-      "Periodic program reviews and continued technical assistance",
+    summary:
+      "Long-term academic partnership keeping school laboratories active across the year through faculty enablement.",
+    specs: [
+      { label: "Cadence", value: "Academic-year lab continuity" },
+      { label: "Governance", value: "Principal & coordinator reviews" },
+      { label: "Support", value: "Technical assistance & upkeep" },
     ],
-    howDelivered:
-      "Partnering directly with school management, principals, and STEM coordinators from planning through execution.",
+    deliverables: [
+      "Term-wise academic scheduling and batch utilisation planning",
+      "Educator onboarding and practical classroom coordination",
+      "Periodic program audits and ongoing technical support",
+    ],
     requirementValue: "School Institutional Partnership",
   },
   {
     id: "projects-innovation",
     code: "05",
     title: "Projects & Innovation",
-    shortDesc: "Guided student engineering prototypes, blueprints, and working hardware documentation.",
-    image: "/assets/neon_robotics_banner_v2.png",
+    shortDesc: "Working Prototypes · Blueprints",
+    image: "/assets/corporate/pillar-practice.jpg",
+    imageFocus: "center center",
     tag: "HARDWARE PROTOTYPING · STUDENT BUILDS",
-    whatItIs:
-      "Practical project building where students move from circuit schematics and code to testable physical mechanisms.",
-    whatSchoolReceives: [
-      "Working prototype architectures across automation and IoT",
-      "Access to curated electronics components and reference blueprints",
-      "Documentation practices for exhibitions and technical reviews",
+    summary:
+      "Guided hardware prototyping moving student teams from schematic planning and CAD assemblies to testable builds.",
+    specs: [
+      { label: "Focus", value: "Automation, IoT & mechanical builds" },
+      { label: "Resources", value: "Reference blueprints & store parts" },
+      { label: "Output", value: "Exhibition-ready documented projects" },
     ],
-    howDelivered:
-      "Supported through Mekaro's project repository, prototype hardware store, and technical guidance.",
+    deliverables: [
+      "Verified prototype architectures for automation and sensor projects",
+      "Curated hardware kits and spare parts via Mekaro Store",
+      "Structured documentation for academic reviews and exhibitions",
+    ],
     requirementValue: "Projects & Prototyping Support",
   },
   {
     id: "curriculum-support",
     code: "06",
     title: "Curriculum & Learning Support",
-    shortDesc: "Practical session guides, hardware documentation, and technical mentoring resources.",
-    image: "/assets/corporate/hardware-kit-ecosystem.jpg",
+    shortDesc: "Session Guides · Documentation",
+    image: "/assets/corporate/why-educator-support.jpg",
+    imageFocus: "center 20%",
     tag: "EDUCATOR ENABLEMENT · LEARNING RESOURCES",
-    whatItIs:
-      "Operational teaching documentation and practical lab references designed so educators run sessions reliably.",
-    whatSchoolReceives: [
-      "Activity guides mapped to laboratory equipment and kits",
-      "Hardware safety notes and troubleshooting checklists",
-      "Digital project files and component specification support",
+    summary:
+      "Operational teaching manuals, kit checklists, and faculty orientation built so educators run lab sessions reliably.",
+    specs: [
+      { label: "Materials", value: "Session guides & wiring notes" },
+      { label: "Safety", value: "Tool & power handling checklists" },
+      { label: "Training", value: "Practical educator orientation" },
     ],
-    howDelivered:
-      "Provided alongside lab commissioning and institutional partnership onboarding.",
+    deliverables: [
+      "Lab session guides mapped directly to installed school equipment",
+      "Component specification references and troubleshooting notes",
+      "Hands-on faculty onboarding alongside lab commissioning",
+    ],
     requirementValue: "Curriculum & Educator Support",
   },
 ];
@@ -330,65 +423,55 @@ const PARTNERSHIP_FRAMEWORK = [
 
 const WHY_MEKARO_ITEMS = [
   {
-    title: "Unified Education + Hardware Ecosystem",
-    detail:
-      "Unlike vendors that only sell disconnected kits or theory slides, Mekaro connects classroom programs with real prototyping hardware and lab setups.",
+    code: "01",
+    title: "Unified Ecosystem",
+    detail: "Curriculum, prototyping kits, and turnkey lab setups aligned together.",
+    image: "/assets/corporate/why-ecosystem.jpg",
+    alt: "Open robotics curriculum workbook beside organized electronics kit and chassis",
   },
   {
-    title: "Designed Around Institutional Practicality",
-    detail:
-      "Spaces, kit organization, and session activities are planned so teachers can manage full student batches smoothly.",
+    code: "02",
+    title: "Complete Infrastructure",
+    detail: "Layout, benches, computers, kits, and 3D printing scoped coherently.",
+    image: "/assets/corporate/why-infrastructure.jpg",
+    alt: "Commissioned school robotics laboratory with powered benches, computers, and 3D printers",
   },
   {
-    title: "Complete Laboratory Infrastructure Support",
-    detail:
-      "From floor layout and ergonomic workbenches to 3D printers, computers, and electronics inventories, every element is scoped coherently.",
+    code: "03",
+    title: "Project-Led Learning",
+    detail: "Students build working circuits and physical prototypes beyond theory.",
+    image: "/assets/corporate/why-project-learning.jpg",
+    alt: "Student wiring a live microcontroller breadboard circuit alongside a prototype rover",
   },
   {
-    title: "Practical Project-Led Pedagogy",
-    detail:
-      "Students build working circuits, sensor-driven mechanisms, and tangible engineering prototypes rather than memorizing concepts.",
-  },
-  {
-    title: "Transparent Process & Direct Technical Support",
-    detail:
-      "Schools receive clear requirement documentation, verified equipment lists, and responsive assistance without exaggerated claims.",
-  },
-  {
-    title: "Educator Enablement Included",
-    detail:
-      "Labs remain active throughout the academic year when faculty receive clear workflows, reference blueprints, and practical orientation.",
+    code: "04",
+    title: "Educator Enablement",
+    detail: "Faculty onboarding, structured lab workflows, and responsive support.",
+    image: "/assets/corporate/why-educator-support.jpg",
+    alt: "Robotics engineer guiding school educators with a servo mechanism and teaching manual",
   },
 ];
 
 const FAQS = [
   {
     q: "What does a school robotics laboratory require?",
-    a: "A functional school robotics laboratory requires dedicated workspace with workbenches, accessible power outlets, computing stations for programming and CAD, robotics and electronics kits organized in storage bins, basic testing tools, and prototyping equipment such as 3D printers.",
+    a: "Dedicated workbenches, accessible power outlets, computing stations, organized robotics/electronics kits, basic testing tools, and 3D prototyping equipment.",
   },
   {
     q: "Can Mekaro plan and set up a complete robotics laboratory?",
-    a: "Yes. Mekaro handles requirement scoping, spatial planning, furniture and workstation coordination, robotics kits, electronics supplies, 3D printing equipment, installation, and commissioning.",
+    a: "Yes. We manage scoping, spatial layout, furniture, kits, electronics supplies, 3D printers, installation, and commissioning.",
   },
   {
-    q: "How does a school determine which grade levels can participate?",
-    a: "During discovery, Mekaro works with your school coordinators to align learning themes—from foundational electronics and mechanical assembly to programming and prototyping—around your participating grade levels.",
+    q: "How are grade levels and curriculum support structured?",
+    a: "Learning tracks align with your participating grades and include educator onboarding plus practical lab session guides.",
   },
   {
-    q: "Does Mekaro provide educator orientation and curriculum support?",
-    a: "Yes. Institutional setups and partnerships include educator onboarding and practical session resources so teachers can guide lab activities confidently.",
+    q: "Can a school request a customised quotation?",
+    a: "Yes. Proposals are tailored to room dimensions, batch size, and academic goals via our consultation form below.",
   },
   {
-    q: "Can a school request a customised proposal and quotation?",
-    a: "Yes. Every school has different room dimensions, batch sizes, and budget priorities. Use the institutional enquiry form below to request a tailored specification and quotation.",
-  },
-  {
-    q: "How does the institutional partnership process begin?",
-    a: "Begin by sharing your institution's requirements through our contact section or emailing mekaro.india@gmail.com. We schedule an initial consultation to review space and educational objectives before drafting a structured plan.",
-  },
-  {
-    q: "Can schools or students also source components individually?",
-    a: "Yes. Verified robotics parts, development boards, sensors, drone parts, and 3D printer components are available directly through the Mekaro Store at /store.",
+    q: "Can schools or students source hardware separately?",
+    a: "Yes. Curated boards, sensors, drone parts, and 3D printer components are available directly at /store.",
   },
 ];
 
@@ -508,9 +591,6 @@ export default function CorporateHome() {
   const [activeTrackId, setActiveTrackId] = useState(EDUCATION_TRACKS[0].id);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
-  const [projects, setProjects] = useState([]);
-  const [projectsLoaded, setProjectsLoaded] = useState(false);
-
   const [form, setForm] = useState({
     name: "",
     designation: "",
@@ -534,69 +614,6 @@ export default function CorporateHome() {
   const activeService = SOLUTIONS.find((s) => s.id === selectedServiceId) || SOLUTIONS[0];
   const activeTrack = EDUCATION_TRACKS.find((t) => t.id === activeTrackId) || EDUCATION_TRACKS[0];
 
-  // Fetch showcase projects & innovative builds gracefully
-  useEffect(() => {
-    let active = true;
-    Promise.allSettled([
-      API.get("/api/projects/showcase/"),
-      API.get("/api/products/?is_innovative_project=true"),
-    ])
-      .then((results) => {
-        if (!active) return;
-        const list = [];
-        const showcaseRes = results[0];
-        const prodRes = results[1];
-
-        if (showcaseRes.status === "fulfilled" && Array.isArray(showcaseRes.value?.data)) {
-          showcaseRes.value.data.slice(0, 3).forEach((item) => {
-            list.push({
-              id: `proj-${item.id}`,
-              title: item.title || "Engineering Project",
-              description:
-                item.description ||
-                "Hands-on robotics and embedded prototype documented for student learners.",
-              tag: item.category || "Robotics & Embedded Systems",
-              image: getImageUrl(item.image) || "/assets/neon_robotics_banner_v2.png",
-              to: "/store/projects",
-            });
-          });
-        }
-
-        if (prodRes.status === "fulfilled") {
-          const prodItems = Array.isArray(prodRes.value?.data?.results)
-            ? prodRes.value.data.results
-            : Array.isArray(prodRes.value?.data)
-            ? prodRes.value.data
-            : [];
-          prodItems.slice(0, Math.max(0, 3 - list.length)).forEach((p) => {
-            const firstImg =
-              p.product_images?.[0]?.image ||
-              (Array.isArray(p.images) && p.images[0]) ||
-              null;
-            list.push({
-              id: `prod-${p.id}`,
-              title: p.title,
-              description:
-                p.description ||
-                "Hardware build kit curated for hands-on experimentation and classroom projects.",
-              tag: p.category?.name || "Hardware Innovation Kit",
-              image: getImageUrl(firstImg) || "/assets/corporate/hardware-kit-ecosystem.jpg",
-              to: `/store/product/${p.id}`,
-            });
-          });
-        }
-
-        setProjects(list);
-      })
-      .finally(() => {
-        if (active) setProjectsLoaded(true);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   // Scroll state + active nav section tracking + parallax
   useEffect(() => {
     const prefersReducedMotion =
@@ -604,7 +621,7 @@ export default function CorporateHome() {
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const sectionIds = ["about", "solutions", "education", "laboratories", "projects", "contact"];
+    const sectionIds = ["about", "solutions", "education", "laboratories", "contact"];
     const onScroll = () => {
       const y = window.scrollY || window.pageYOffset || 0;
       setScrolled(y > 24);
@@ -798,19 +815,21 @@ export default function CorporateHome() {
       .join(" | ");
 
     try {
+      const submittedType = form.requirementType;
+      const submittedEmail = form.email.trim();
       await API.post("/api/enquiries/", {
         name: form.name.trim(),
-        email: form.email.trim(),
+        email: submittedEmail,
         phone: form.phone.trim(),
         organization: orgMeta,
-        message: `[${form.requirementType}] ${form.message.trim()}`,
+        requirement_type: submittedType,
+        message: `[${submittedType}] ${form.message.trim()}`,
       });
       lastSubmittedHashRef.current = payloadHash;
       toast.success("Enquiry submitted successfully.");
       setSubmitState({
         type: "success",
-        message:
-          "Thank you. Your institutional enquiry has been received by our team and will be reviewed shortly.",
+        message: `Request submitted. A confirmation for ${submittedType} has been sent to ${submittedEmail}.`,
       });
       setForm({
         name: "",
@@ -843,7 +862,15 @@ export default function CorporateHome() {
       ====================================================================== */}
       <header className={`mk-header ${scrolled ? "is-scrolled" : ""}`}>
         <nav className="mk-nav" aria-label="Primary Navigation">
-          <Link to="/" className="mk-logo-link" aria-label="Mekaro India Home">
+          <a
+            href="/"
+            className="mk-logo-link"
+            aria-label="Mekaro India Home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.assign("/");
+            }}
+          >
             <span className="mk-logo-frame">
               <img
                 src="/mekaro_logo.png"
@@ -853,8 +880,7 @@ export default function CorporateHome() {
                 height="30"
               />
             </span>
-            <span className="mk-logo-tag">ROBOTICS &amp; STEM</span>
-          </Link>
+          </a>
 
           <div className="mk-nav-center">
             <button
@@ -928,13 +954,6 @@ export default function CorporateHome() {
               onClick={() => scrollToSection("laboratories")}
             >
               Laboratories
-            </button>
-            <button
-              type="button"
-              className={`mk-nav-link ${activeNav === "projects" ? "is-active" : ""}`}
-              onClick={() => scrollToSection("projects")}
-            >
-              Projects
             </button>
             <button
               type="button"
@@ -1036,9 +1055,6 @@ export default function CorporateHome() {
           <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("laboratories")}>
             Laboratories
           </button>
-          <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("projects")}>
-            Projects
-          </button>
           <button type="button" className="mk-drawer-link" onClick={() => scrollToSection("contact")}>
             Contact
           </button>
@@ -1092,41 +1108,22 @@ export default function CorporateHome() {
                     Explore Our Solutions
                   </button>
                 </div>
-
-                <div className="mk-audience-strip">
-                  <div className="mk-audience-item">
-                    <strong>School Management &amp; Principals</strong>
-                    <span>Turnkey STEM infrastructure &amp; transparent institutional planning</span>
-                  </div>
-                  <div className="mk-audience-item">
-                    <strong>STEM Coordinators &amp; Educators</strong>
-                    <span>Practical learning tracks, hardware kits &amp; teaching enablement</span>
-                  </div>
-                </div>
               </div>
 
               <div className="mk-hero-media mk-hero-anim-2">
-                <div className="mk-hero-primary-frame" ref={heroFrameRef}>
-                  <img
-                    src="/assets/corporate/stem-lab-environment.jpg"
-                    alt="Modern school robotics and STEM laboratory equipped with workbenches, 3D printers, and CAD stations"
-                    className="mk-hero-primary-img"
-                    width="1200"
-                    height="750"
-                  />
-                  <div className="mk-hero-caption">
-                    <strong>Institutional Robotics Lab Environment</strong>
-                    <span>PLANNING · COMMISSIONING</span>
-                  </div>
-                </div>
-
-                <div className="mk-hero-inset">
-                  <img
-                    src="/assets/corporate/hardware-kit-ecosystem.jpg"
-                    alt="Curated robotics controllers, ultrasonic sensors, servo actuators, and precision lab tools"
-                    width="420"
-                    height="264"
-                  />
+                <div className="mk-hero-collage" ref={heroFrameRef}>
+                  {HERO_WORKS.map((work) => (
+                    <figure
+                      key={work.id}
+                      className={`mk-hero-work ${work.spanClass} mk-hero-work-${work.id}`}
+                    >
+                      <img src={work.image} alt={work.alt} />
+                      <figcaption className="mk-hero-work-cap">
+                        <strong>{work.title}</strong>
+                        <span>{work.subtitle}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1134,7 +1131,7 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            01. COMPANY OVERVIEW & VERIFIED LEADERSHIP
+            01. COMPANY OVERVIEW & LEADERSHIP DIRECTORY
         ==================================================================== */}
         <section id="about" className="mk-section mk-band-white">
           <div className="mk-container">
@@ -1143,38 +1140,28 @@ export default function CorporateHome() {
                 <div className="mk-eyebrow">01 · Company Overview</div>
                 <h2 className="mk-h2">Connecting Classroom Learning With Real Engineering Practice</h2>
                 <p className="mk-overview-copy">
-                  Mekaro India was established to bridge the gap between conceptual science education
-                  and functional engineering execution. We support schools in moving beyond rote
-                  demonstrations so students learn by building, testing, and refining physical
-                  systems.
-                </p>
-                <p className="mk-overview-copy">
-                  Our work operates at the intersection of four disciplines: structured education,
-                  applied robotics technology, practical engineering workflows, and physical laboratory
-                  infrastructure—reinforced by an active engineering components store at{" "}
+                  Mekaro India helps schools bring hands-on robotics education, structured STEM
+                  programs, and turnkey laboratories into active classrooms—supported by our
+                  engineering hardware store at{" "}
                   <Link to="/store" className="mk-inline-link">
                     /store
                   </Link>
                   .
                 </p>
 
-                <div className="mk-pillars-matrix">
-                  <div className="mk-pillar-cell">
-                    <strong>Education</strong>
-                    <span>Structured concepts built around progressive classroom labs.</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <strong>Technology</strong>
-                    <span>Controllers, sensors, motors, and embedded automation tools.</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <strong>Engineering</strong>
-                    <span>Design thinking, wiring discipline, CAD, and 3D prototyping.</span>
-                  </div>
-                  <div className="mk-pillar-cell">
-                    <strong>Practical Innovation</strong>
-                    <span>Following Build · Break · Make from sketch to testable build.</span>
-                  </div>
+                <div className="mk-pillars-collage">
+                  {ABOUT_PILLARS.map((pillar) => (
+                    <figure key={pillar.code} className={`mk-pillar-tile ${pillar.spanClass}`}>
+                      <img src={pillar.image} alt={pillar.alt} />
+                      <figcaption className="mk-pillar-caption">
+                        <em>{pillar.code}</em>
+                        <div>
+                          <strong>{pillar.title}</strong>
+                          <span>{pillar.subtitle}</span>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
 
@@ -1182,43 +1169,34 @@ export default function CorporateHome() {
                 <div className="mk-team-header">
                   <h3>Founding Leadership</h3>
                   <Link to="/store/team" className="mk-inline-link">
-                    View Instructors &amp; Technical Staff <FaArrowRight />
+                    Instructors &amp; Technical Staff <FaArrowRight />
                   </Link>
                 </div>
 
-                <div className="mk-team-grid">
-                  {coreTeam.map((leader) => (
-                    <article key={leader.id} className="mk-leader-card">
-                      <div className="mk-leader-media">
-                        <img
-                          src={FOUNDER_PHOTOS[leader.id] || "/mekaro_logo.png"}
-                          alt={`${leader.name} — ${leader.role}`}
-                          className="mk-leader-img"
-                          loading="lazy"
-                          width="480"
-                          height="360"
-                        />
-                      </div>
-                      <div className="mk-leader-body">
-                        <div className="mk-leader-top">
-                          <div>
-                            <h4 className="mk-leader-name">{leader.name}</h4>
-                            <p className="mk-leader-role">{leader.role}</p>
-                          </div>
-                          {leader.linkedin && (
-                            <a
-                              href={leader.linkedin}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mk-leader-linkedin"
-                              aria-label={`${leader.name} on LinkedIn`}
-                            >
-                              <FaLinkedin />
-                            </a>
-                          )}
+                <div className="mk-leader-list">
+                  {coreTeam.map((leader, idx) => (
+                    <article key={leader.id} className="mk-leader-row">
+                      <span className="mk-leader-idx">0{idx + 1}</span>
+                      <div className="mk-leader-info">
+                        <div className="mk-leader-heading">
+                          <h4 className="mk-leader-name">{leader.name}</h4>
+                          <span className="mk-leader-role">{leader.role}</span>
                         </div>
-                        <p className="mk-leader-bio">{leader.bio}</p>
+                        <p className="mk-leader-focus">
+                          {FOUNDER_FOCUS[leader.id] || leader.role}
+                        </p>
                       </div>
+                      {leader.linkedin && (
+                        <a
+                          href={leader.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mk-leader-linkedin"
+                          aria-label={`${leader.name} on LinkedIn`}
+                        >
+                          <FaLinkedin />
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -1238,8 +1216,7 @@ export default function CorporateHome() {
                 <h2 className="mk-h2">Core Capabilities for Schools &amp; Academic Institutions</h2>
               </div>
               <p className="mk-lead">
-                Select any service area to examine what is included, how Mekaro delivers it, and how
-                your school can initiate a tailored engagement.
+                Select a service to view its delivery model, hardware scope, and school deliverables.
               </p>
             </div>
 
@@ -1268,20 +1245,20 @@ export default function CorporateHome() {
                       {/* Mobile Inline Details */}
                       {isActive && (
                         <div className="mk-mobile-service-panel">
-                          <p style={{ fontSize: "0.88rem", marginBottom: "10px" }}>
-                            <strong>What it is:</strong> {svc.whatItIs}
-                          </p>
-                          <p style={{ fontSize: "0.86rem", marginBottom: "8px" }}>
-                            <strong>What the school receives:</strong>
-                          </p>
-                          <ul style={{ margin: "0 0 10px", paddingLeft: "18px", fontSize: "0.85rem" }}>
-                            {svc.whatSchoolReceives.map((item) => (
+                          <p className="mk-mobile-service-summary">{svc.summary}</p>
+                          <div className="mk-mobile-service-specs">
+                            {svc.specs.map((sp) => (
+                              <div key={sp.label} className="mk-mobile-spec-pill">
+                                <span>{sp.label}</span>
+                                <strong>{sp.value}</strong>
+                              </div>
+                            ))}
+                          </div>
+                          <ul className="mk-mobile-service-list">
+                            {svc.deliverables.map((item) => (
                               <li key={item}>{item}</li>
                             ))}
                           </ul>
-                          <p style={{ fontSize: "0.86rem", marginBottom: "12px" }}>
-                            <strong>How Mekaro delivers it:</strong> {svc.howDelivered}
-                          </p>
                           <button
                             type="button"
                             className="mk-btn mk-btn-cyan"
@@ -1298,43 +1275,50 @@ export default function CorporateHome() {
 
               {/* Right Desktop Editorial Spotlight Panel */}
               <div className="mk-service-spotlight" role="tabpanel">
-                <div className="mk-spotlight-visual">
-                  <img
-                    src={activeService.image}
-                    alt={activeService.title}
-                    width="900"
-                    height="450"
-                  />
-                  <span className="mk-spotlight-tag">{activeService.tag}</span>
+                <div className="mk-spotlight-top">
+                  <div className="mk-spotlight-visual">
+                    <img
+                      src={activeService.image}
+                      alt={activeService.title}
+                      style={{ objectPosition: activeService.imageFocus || "center center" }}
+                      width="720"
+                      height="440"
+                    />
+                  </div>
+                  <div className="mk-spotlight-intro">
+                    <span className="mk-spotlight-kicker">{activeService.tag}</span>
+                    <h3>
+                      {activeService.code}. {activeService.title}
+                    </h3>
+                    <p>{activeService.summary}</p>
+                  </div>
+                </div>
+
+                <div className="mk-service-specs">
+                  {activeService.specs.map((spec) => (
+                    <div key={spec.label} className="mk-spec-cell">
+                      <span>{spec.label}</span>
+                      <strong>{spec.value}</strong>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="mk-spotlight-body">
-                  <h3>
-                    {activeService.code}. {activeService.title}
-                  </h3>
-
-                  <div className="mk-service-quad">
-                    <div className="mk-quad-cell">
-                      <span>What It Is</span>
-                      <p>{activeService.whatItIs}</p>
-                    </div>
-                    <div className="mk-quad-cell">
-                      <span>How Mekaro Delivers It</span>
-                      <p>{activeService.howDelivered}</p>
-                    </div>
-                    <div className="mk-quad-cell" style={{ gridColumn: "1 / -1" }}>
-                      <span>What The School Receives</span>
-                      <ul>
-                        {activeService.whatSchoolReceives.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  <div className="mk-service-deliverables">
+                    <span className="mk-deliverables-label">Included Deliverables</span>
+                    <ul>
+                      {activeService.deliverables.map((item) => (
+                        <li key={item}>
+                          <FaCheck />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <div className="mk-spotlight-actions">
-                    <span style={{ fontSize: "0.86rem", color: "var(--mk-muted)" }}>
-                      <strong>Next step:</strong> Share your institution&apos;s scope for a tailored plan.
+                    <span className="mk-spotlight-note">
+                      Scoped to your grade levels, room dimensions, and academic schedule.
                     </span>
                     <button
                       type="button"
@@ -1423,7 +1407,7 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            04. ROBOTICS LABORATORY SOLUTIONS (DARK BLUEPRINT ANCHOR BAND)
+            04. ROBOTICS LABORATORY SOLUTIONS (CONNECTED ARCHITECTURAL TIMELINE)
         ==================================================================== */}
         <section id="laboratories" className="mk-section mk-band-dark">
           <div className="mk-container">
@@ -1445,8 +1429,20 @@ export default function CorporateHome() {
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                <div style={{ marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
+              <div className="mk-lab-media-col">
+                <div className="mk-lab-media">
+                  <img
+                    src="/assets/corporate/stem-lab-environment.jpg"
+                    alt="Organized institutional STEM lab with CAD stations, 3D printing bay, and storage"
+                    loading="lazy"
+                    width="1200"
+                    height="750"
+                  />
+                </div>
+                <div className="mk-lab-cta-bar">
+                  <span>Ready to scope a campus laboratory?</span>
                   <button
                     type="button"
                     className="mk-btn mk-btn-cyan"
@@ -1456,16 +1452,6 @@ export default function CorporateHome() {
                   </button>
                 </div>
               </div>
-
-              <div className="mk-lab-media">
-                <img
-                  src="/assets/corporate/stem-lab-environment.jpg"
-                  alt="Organized institutional STEM lab with CAD stations, 3D printing bay, and storage"
-                  loading="lazy"
-                  width="1200"
-                  height="750"
-                />
-              </div>
             </div>
 
             <div className="mk-lifecycle-head mk-reveal">
@@ -1473,15 +1459,19 @@ export default function CorporateHome() {
               <span>DISCOVERY → PLANNING → IMPLEMENTATION → COMMISSIONING → ENABLEMENT</span>
             </div>
 
-            <div className="mk-lifecycle-grid mk-reveal">
-              {LAB_LIFECYCLE.map((stage) => (
-                <div key={stage.step} className="mk-stage-card">
+            <ol className="mk-lifecycle-timeline mk-reveal">
+              {LAB_LIFECYCLE.map((stage, idx) => (
+                <li key={stage.step} className="mk-timeline-step">
+                  <div className="mk-timeline-node-row" aria-hidden="true">
+                    <span className="mk-timeline-node">0{idx + 1}</span>
+                    <span className="mk-timeline-line" />
+                  </div>
                   <span className="mk-stage-code">{stage.step}</span>
                   <h4>{stage.title}</h4>
                   <p>{stage.detail}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -1547,183 +1537,40 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            06. PROJECT PORTFOLIO
-        ==================================================================== */}
-        <section id="projects" className="mk-section mk-band-white">
-          <div className="mk-container">
-            <div className="mk-section-head mk-reveal">
-              <div>
-                <div className="mk-eyebrow">06 · Project Portfolio</div>
-                <h2 className="mk-h2">Hardware Prototyping &amp; Project Ecosystem</h2>
-              </div>
-              <Link to="/store/projects" className="mk-btn mk-btn-outline">
-                Explore All Engineering Projects <FaArrowRight />
-              </Link>
-            </div>
-
-            {projects.length > 0 ? (
-              <div className="mk-portfolio-grid mk-reveal">
-                <article className="mk-featured-project">
-                  <div className="mk-featured-img-wrap">
-                    <img
-                      src={projects[0].image}
-                      alt={projects[0].title}
-                      loading="lazy"
-                      width="960"
-                      height="540"
-                    />
-                  </div>
-                  <div className="mk-featured-body">
-                    <span className="mk-tech-tag">{projects[0].tag}</span>
-                    <h3>{projects[0].title}</h3>
-                    <p>{projects[0].description}</p>
-                    <div className="mk-portfolio-actions">
-                      <Link to={projects[0].to} className="mk-btn mk-btn-primary">
-                        View Project <FaArrowRight />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="mk-project-side">
-                  {projects.slice(1, 3).map((proj) => (
-                    <article key={proj.id} className="mk-mini-project">
-                      <div className="mk-mini-thumb">
-                        <img src={proj.image} alt={proj.title} loading="lazy" width="480" height="270" />
-                      </div>
-                      <span className="mk-tech-tag">{proj.tag}</span>
-                      <h4>{proj.title}</h4>
-                      <p>{proj.description}</p>
-                      <div style={{ marginTop: "8px" }}>
-                        <Link to={proj.to} className="mk-inline-link">
-                          Inspect Project Details <FaArrowRight />
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
-                  {projects.length === 1 && (
-                    <article className="mk-mini-project">
-                      <span className="mk-tech-tag">DOCUMENTATION · BLUEPRINTS</span>
-                      <h4>Project Files &amp; Component Store</h4>
-                      <p>
-                        Explore downloadable project blueprints alongside tested microcontrollers,
-                        sensors, drone components, and 3D printer hardware in the Mekaro Store.
-                      </p>
-                      <div style={{ marginTop: "8px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                        <Link to="/store/project-files" className="mk-inline-link">
-                          Project Blueprints <FaArrowRight />
-                        </Link>
-                        <Link to="/store" className="mk-inline-link">
-                          Mekaro Store <FaArrowRight />
-                        </Link>
-                      </div>
-                    </article>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="mk-portfolio-grid mk-reveal">
-                <article className="mk-featured-project">
-                  <div className="mk-featured-img-wrap">
-                    <img
-                      src="/assets/neon_robotics_banner_v2.png"
-                      alt="Mekaro robotics engineering bench with robotic arm, chassis modules, and CAD schematic display"
-                      loading="lazy"
-                      width="960"
-                      height="540"
-                    />
-                  </div>
-                  <div className="mk-featured-body">
-                    <span className="mk-tech-tag">
-                      {projectsLoaded ? "EMBEDDED HARDWARE · ROBOTICS BUILDS" : "LOADING PORTFOLIO"}
-                    </span>
-                    <h3>Applied Student Engineering &amp; Prototype Development</h3>
-                    <p>
-                      Mekaro projects guide students through component selection, schematic planning,
-                      microcontroller programming, and physical assembly. Rather than displaying static
-                      models, we encourage schools and student makers to inspect real hardware builds and
-                      project blueprints directly.
-                    </p>
-                    <div className="mk-portfolio-actions">
-                      <Link to="/store/projects" className="mk-btn mk-btn-primary">
-                        Browse Engineering Projects <FaArrowRight />
-                      </Link>
-                      <Link to="/store/project-files" className="mk-btn mk-btn-outline">
-                        Project Blueprints &amp; Files
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="mk-project-side">
-                  <article className="mk-mini-project">
-                    <div className="mk-mini-thumb">
-                      <img
-                        src="/assets/corporate/hardware-kit-ecosystem.jpg"
-                        alt="Curated robotics controllers, sensors, actuators, and measuring equipment"
-                        loading="lazy"
-                        width="640"
-                        height="360"
-                      />
-                    </div>
-                    <span className="mk-tech-tag">HARDWARE SUPPLY · MEKARO STORE</span>
-                    <h4>Curated Robotics &amp; Electronics Inventory</h4>
-                    <p>
-                      Development boards, sensor modules, actuators, drone frames, and 3D printer parts
-                      sourced for classroom labs and independent builders.
-                    </p>
-                    <div style={{ marginTop: "8px" }}>
-                      <Link to="/store" className="mk-inline-link">
-                        Explore Hardware Store <FaArrowRight />
-                      </Link>
-                    </div>
-                  </article>
-
-                  <article className="mk-mini-project">
-                    <span className="mk-tech-tag">WORKSHOPS &amp; PRACTICAL BUILDS</span>
-                    <h4>Institutional Workshops &amp; Technical Training</h4>
-                    <p>
-                      Focused short-term hardware workshops introducing students to sensors,
-                      microcontrollers, and practical troubleshooting.
-                    </p>
-                    <div style={{ marginTop: "8px" }}>
-                      <Link to="/store/workshops" className="mk-inline-link">
-                        View Workshops <FaArrowRight />
-                      </Link>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* ===================================================================
-            07. WHY MEKARO & INSTITUTIONAL FAQ
+            06. WHY MEKARO & INSTITUTIONAL FAQ
         ==================================================================== */}
         <section id="why-mekaro" className="mk-section mk-band-stone">
           <div className="mk-container">
+            <div className="mk-section-head mk-reveal">
+              <div>
+                <div className="mk-eyebrow">06 · Why Choose Mekaro</div>
+                <h2 className="mk-h2">Built Around Technical Capability &amp; Institutional Trust</h2>
+              </div>
+              <p className="mk-lead">
+                Educational clarity paired with reliable laboratory hardware and engineering support.
+              </p>
+            </div>
+
             <div className="mk-why-faq-grid">
               <div className="mk-why-col mk-reveal">
-                <div className="mk-eyebrow">07 · Why Choose Mekaro</div>
-                <h2 className="mk-h2">Built Around Technical Capability &amp; Institutional Trust</h2>
-                <p className="mk-overview-copy">
-                  Principals and STEM coordinators need a partner who handles educational clarity and
-                  physical engineering hardware with equal care.
-                </p>
-
-                <div className="mk-why-items">
+                <div className="mk-why-cards">
                   {WHY_MEKARO_ITEMS.map((item) => (
-                    <div key={item.title} className="mk-why-item">
-                      <strong>{item.title}</strong>
-                      <p>{item.detail}</p>
-                    </div>
+                    <article key={item.title} className="mk-why-card">
+                      <div className="mk-why-card-media">
+                        <img src={item.image} alt={item.alt} />
+                      </div>
+                      <div className="mk-why-card-body">
+                        <span>{item.code}</span>
+                        <strong>{item.title}</strong>
+                        <p>{item.detail}</p>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </div>
 
               <div id="faq" className="mk-faq-col mk-reveal">
-                <h3>Institutional Frequently Asked Questions</h3>
+                <h3>Frequently Asked Questions</h3>
                 <div>
                   {FAQS.map((faq, idx) => {
                     const isOpen = openFaqIndex === idx;
@@ -1749,18 +1596,16 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            08. INSTITUTIONAL CONTACT & ENQUIRY
+            07. INSTITUTIONAL CONTACT & ENQUIRY
         ==================================================================== */}
         <section id="contact" className="mk-section mk-band-white">
           <div className="mk-container">
             <div className="mk-contact-grid">
               <div className="mk-contact-info mk-reveal">
-                <div className="mk-eyebrow">08 · Consultation &amp; Proposals</div>
+                <div className="mk-eyebrow">07 · Consultation &amp; Proposals</div>
                 <h2 className="mk-h2">Let&apos;s Plan Your School&apos;s Next STEM Initiative.</h2>
                 <p className="mk-overview-copy">
-                  Whether your institution is planning a dedicated robotics laboratory, introducing
-                  structured STEM programs, or scheduling student workshops, share your details below to
-                  request a consultation and proposal.
+                  Share your requirements below to request a consultation or tailored proposal.
                 </p>
 
                 <div className="mk-contact-cards">
@@ -1923,9 +1768,8 @@ export default function CorporateHome() {
                   {submitState.message && (
                     <div
                       role={submitState.type === "error" ? "alert" : "status"}
-                      className={`mk-status-banner ${
-                        submitState.type === "success" ? "is-success" : "is-error"
-                      }`}
+                      className={`mk-status-banner ${submitState.type === "success" ? "is-success" : "is-error"
+                        }`}
                     >
                       {submitState.message}
                     </div>

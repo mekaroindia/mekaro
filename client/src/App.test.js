@@ -145,19 +145,27 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
       name: /Bringing Robotics and STEM Learning Into Every Classroom\./i,
     })
   ).toBeInTheDocument();
+  expect(document.querySelector(".mk-audience-strip")).toBeNull();
+  expect(document.querySelectorAll(".mk-hero-collage img")).toHaveLength(4);
 
   expect(
     screen.getByText(/Connecting Classroom Learning With Real Engineering Practice/i)
   ).toBeInTheDocument();
+  expect(document.querySelectorAll("#about .mk-overview-team img")).toHaveLength(0);
+  expect(document.querySelectorAll("#about .mk-pillars-collage img")).toHaveLength(4);
+  expect(document.querySelectorAll("#why-mekaro img")).toHaveLength(4);
   expect(
     screen.getByText(/Turnkey Robotics & STEM Laboratories Built for Active Classrooms/i)
   ).toBeInTheDocument();
   expect(screen.getByText(/How a School Works With Mekaro/i)).toBeInTheDocument();
-  expect(screen.getByText(/Institutional Frequently Asked Questions/i)).toBeInTheDocument();
+  expect(screen.getByText(/^Frequently Asked Questions$/i)).toBeInTheDocument();
 
   const logos = screen.getAllByAltText(/Mekaro India/i);
   expect(logos.length).toBeGreaterThanOrEqual(2);
   logos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
+  screen
+    .getAllByRole("link", { name: /Mekaro India Home/i })
+    .forEach((link) => expect(link).toHaveAttribute("href", "/"));
 
   expect(screen.getAllByRole("link", { name: /Explore Store/i })[0]).toHaveAttribute(
     "href",
@@ -216,6 +224,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
       expect.objectContaining({
         name: "Principal Rao",
         email: "rao@school.edu",
+        requirement_type: "Robotics Laboratory Setup",
         organization: expect.stringContaining("Greenfield Public School"),
       })
     );
@@ -233,31 +242,7 @@ test("renders editorial corporate homepage at /, handles interactions, and submi
     });
   });
 
-  view.unmount();
-});
-
-test("renders live showcase projects when available", async () => {
-  API.get.mockImplementation((url) => {
-    if (url.startsWith("/api/projects/showcase/")) {
-      return Promise.resolve({
-        data: [
-          {
-            id: 7,
-            title: "Autonomous Line Follower Platform",
-            description: "IR sensor array rover for closed-loop classroom control.",
-            category: "Robotics & Control",
-            image: "/assets/neon_robotics_banner_v2.png",
-          },
-        ],
-      });
-    }
-    return Promise.resolve({ data: [] });
-  });
-
-  const view = renderAt("/");
-  expect(
-    await screen.findByText(/Autonomous Line Follower Platform/i)
-  ).toBeInTheDocument();
+  expect(document.getElementById("projects")).toBeNull();
   view.unmount();
 });
 
@@ -271,6 +256,9 @@ test("renders migrated store at /store and supports product listing and cart", a
   const storeLogos = screen.getAllByAltText(/Mekaro India/i);
   expect(storeLogos.length).toBeGreaterThanOrEqual(2);
   storeLogos.forEach((img) => expect(img).toHaveAttribute("src", "/mekaro_logo.png"));
+  screen
+    .getAllByRole("link", { name: /Mekaro Store Home/i })
+    .forEach((link) => expect(link).toHaveAttribute("href", "/store"));
 
   expect(screen.getAllByText("Development Boards").length).toBeGreaterThanOrEqual(1);
   fireEvent.click(screen.getByRole("button", { name: /Add/i }));

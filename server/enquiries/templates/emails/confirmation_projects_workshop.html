@@ -1,0 +1,25 @@
+{% extends "emails/base_enquiry_email.html" %}
+
+{% block email_title %}{{ requirement_label }} Request Received — Mekaro India{% endblock %}
+{% block header_tag %}PROJECTS &amp; WORKSHOPS{% endblock %}
+
+{% block content %}
+  <p style="margin:0 0 12px;">Dear <strong style="color:#0a1628;">{{ name }}</strong>,</p>
+  <p style="margin:0 0 18px;">
+    Thank you for reaching out to Mekaro India regarding <strong style="color:#0a1628;">{{ requirement_label }}</strong>. Our engineering team has received your message and will follow up shortly.
+  </p>
+
+  <p style="margin:0 0 14px; font-size:13px; color:#526071;">
+    In the meantime, you can explore documented student builds and hardware components directly on our platform:
+  </p>
+  <table role="presentation" cellpadding="0" cellspacing="0">
+    <tr>
+      <td style="padding-right:10px;">
+        <a href="https://mekaro.in/store/projects" style="display:inline-block; background-color:#0a1628; color:#ffffff; text-decoration:none; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:4px;">Explore Projects</a>
+      </td>
+      <td>
+        <a href="https://mekaro.in/store" style="display:inline-block; border:1px solid #cbd5e1; color:#0a1628; text-decoration:none; font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:4px;">Visit Store</a>
+      </td>
+    </tr>
+  </table>
+{% endblock %}

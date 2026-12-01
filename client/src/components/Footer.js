@@ -45,13 +45,22 @@ export default function Footer({ hideOnMobile }) {
   };
 
   const corporateSectionHref = (id) => (location.pathname === "/" ? `#${id}` : `/#${id}`);
+  const logoRefreshTarget = location.pathname.startsWith("/store") ? "/store" : "/";
 
   return (
     <footer className={`mk-footer ${hideOnMobile ? "hide-on-mobile" : ""}`}>
       <div className="mk-footer-container">
         {/* COL 1: BRAND & VERIFIED CONTACT */}
         <div className="mk-footer-col mk-brand-col">
-          <Link to="/" className="mk-footer-logo" aria-label="Mekaro India Home">
+          <a
+            href={logoRefreshTarget}
+            className="mk-footer-logo"
+            aria-label={logoRefreshTarget === "/store" ? "Mekaro Store Home" : "Mekaro India Home"}
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.assign(logoRefreshTarget);
+            }}
+          >
             <img
               src="/mekaro_logo.png"
               alt="Mekaro India"
@@ -59,7 +68,7 @@ export default function Footer({ hideOnMobile }) {
               width="128"
               height="44"
             />
-          </Link>
+          </a>
           <p className="mk-footer-desc">
             Mekaro India delivers practical robotics education, structured STEM learning programs,
             institutional partnerships, turnkey robotics laboratories, and engineering hardware.
@@ -118,7 +127,6 @@ export default function Footer({ hideOnMobile }) {
             <a href={corporateSectionHref("solutions")} className="mk-footer-link">Solutions</a>
             <a href={corporateSectionHref("education")} className="mk-footer-link">Education</a>
             <a href={corporateSectionHref("laboratories")} className="mk-footer-link">Laboratories</a>
-            <a href={corporateSectionHref("projects")} className="mk-footer-link">Projects</a>
             <a href={corporateSectionHref("contact")} className="mk-footer-link">Contact</a>
           </div>
         </div>
