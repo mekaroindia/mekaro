@@ -667,12 +667,15 @@
   max-width: 52ch;
 }
 
+.mk-overview-story .mk-overview-copy {
+  margin-bottom: 0;
+}
+
 .mk-pillars-collage {
+  grid-column: span 6;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px;
-  padding-top: 20px;
-  border-top: 1px solid var(--mk-border);
 }
 
 .mk-pillar-tile {
@@ -799,6 +802,29 @@
 .mk-leader-list {
   display: flex;
   flex-direction: column;
+}
+
+.mk-leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mk-leader-card {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 22px 24px;
+  background-color: var(--mk-white);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mk-leader-card:hover {
+  border-color: var(--mk-cyan);
+  box-shadow: 0 12px 26px rgba(10, 22, 40, 0.06);
 }
 
 .mk-leader-row {
@@ -1290,7 +1316,7 @@
 }
 
 /* ==========================================================================
-   04. ROBOTICS LABORATORY SOLUTIONS (DARK ARCHITECTURAL NAVY BAND)
+   04. ROBOTICS LABORATORY SOLUTIONS (LIGHT EDITORIAL BAND)
    ========================================================================== */
 
 .mk-lab-intro {
@@ -1312,7 +1338,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--mk-border);
 }
 
 .mk-lab-checklist li {
@@ -1320,13 +1346,13 @@
   align-items: flex-start;
   gap: 10px;
   font-size: 0.88rem;
-  color: #e2e8f0;
+  color: var(--mk-body);
   padding: 11px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--mk-border);
 }
 
 .mk-lab-checklist svg {
-  color: var(--mk-cyan-bright);
+  color: var(--mk-cyan-dark);
   margin-top: 4px;
   flex-shrink: 0;
 }
@@ -1341,7 +1367,8 @@
 .mk-lab-media {
   border-radius: var(--mk-radius-md);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--mk-border);
+  box-shadow: 0 14px 36px rgba(10, 22, 40, 0.06);
 }
 
 .mk-lab-media img {
@@ -1362,13 +1389,13 @@
 
 .mk-lab-cta-bar span {
   font-size: 0.84rem;
-  color: #94a3b8;
+  color: var(--mk-muted);
 }
 
 .mk-lifecycle-head {
   margin-bottom: 24px;
   padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--mk-border);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1383,7 +1410,7 @@
 .mk-lifecycle-head span {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.76rem;
-  color: var(--mk-cyan-bright);
+  color: var(--mk-cyan-dark);
 }
 
 .mk-lifecycle-timeline {
@@ -1411,9 +1438,9 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--mk-cyan-bright);
-  background-color: rgba(34, 211, 238, 0.1);
-  color: var(--mk-cyan-bright);
+  border: 1.5px solid var(--mk-cyan-dark);
+  background-color: rgba(8, 145, 178, 0.08);
+  color: var(--mk-cyan-dark);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.74rem;
   font-weight: 600;
@@ -1425,24 +1452,24 @@
 }
 
 .mk-timeline-step:hover .mk-timeline-node {
-  background-color: var(--mk-cyan-bright);
-  color: var(--mk-navy);
+  background-color: var(--mk-cyan-dark);
+  color: #ffffff;
 }
 
 .mk-timeline-line {
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, rgba(34, 211, 238, 0.55), rgba(255, 255, 255, 0.1));
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.45), var(--mk-border));
 }
 
 .mk-timeline-step:last-child .mk-timeline-line {
-  background: linear-gradient(90deg, rgba(34, 211, 238, 0.35), transparent);
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.3), transparent);
 }
 
 .mk-stage-code {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
-  color: var(--mk-cyan-bright);
+  color: var(--mk-cyan-dark);
   letter-spacing: 0.04em;
   margin-bottom: 5px;
 }
@@ -1455,7 +1482,7 @@
 .mk-timeline-step p {
   font-size: 0.84rem;
   line-height: 1.55;
-  color: #cbd5e1;
+  color: var(--mk-body);
   margin: 0;
 }
 
@@ -1980,17 +2007,24 @@
     margin-bottom: 16px;
   }
 
+  .mk-overview-story .mk-overview-copy {
+    margin-bottom: 0;
+  }
+
   .mk-pillars-collage {
-    gap: 8px;
-    padding-top: 16px;
+    gap: 10px;
   }
 
   .mk-pillar-tile {
-    height: clamp(104px, 15vh, 140px);
+    height: clamp(148px, 23vh, 200px);
   }
 
   .mk-leader-row {
     padding: 14px 8px;
+  }
+
+  .mk-leader-card {
+    padding: 20px 24px;
   }
 
   /* 02 Solutions ledger + spotlight fit */
@@ -2337,6 +2371,7 @@
   .mk-hero-content,
   .mk-hero-media,
   .mk-overview-story,
+  .mk-pillars-collage,
   .mk-overview-team,
   .mk-edu-details,
   .mk-edu-schematic,
@@ -2432,6 +2467,7 @@
   .mk-edu-topics,
   .mk-lab-checklist,
   .mk-lifecycle-timeline,
+  .mk-leadership-grid,
   .mk-form-row {
     grid-template-columns: 1fr;
   }
