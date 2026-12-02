@@ -1082,7 +1082,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-hero-grid">
               <div className="mk-hero-content mk-hero-anim">
-                <div className="mk-eyebrow">00 · MEKARO INDIA — INSTITUTIONAL ROBOTICS &amp; STEM</div>
+                <div className="mk-eyebrow">MEKARO INDIA — INSTITUTIONAL ROBOTICS &amp; STEM</div>
                 <h1 className="mk-hero-h1">
                   Bringing Robotics and STEM Learning Into Every Classroom.
                 </h1>
@@ -1131,13 +1131,13 @@ export default function CorporateHome() {
         </section>
 
         {/* ===================================================================
-            01. COMPANY OVERVIEW & LEADERSHIP DIRECTORY
+            01. COMPANY OVERVIEW
         ==================================================================== */}
         <section id="about" className="mk-section mk-band-white">
           <div className="mk-container">
             <div className="mk-overview-grid">
               <div className="mk-overview-story mk-reveal">
-                <div className="mk-eyebrow">01 · Company Overview</div>
+                <div className="mk-eyebrow">Company Overview</div>
                 <h2 className="mk-h2">Connecting Classroom Learning With Real Engineering Practice</h2>
                 <p className="mk-overview-copy">
                   Mekaro India helps schools bring hands-on robotics education, structured STEM
@@ -1148,58 +1148,21 @@ export default function CorporateHome() {
                   </Link>
                   .
                 </p>
-
-                <div className="mk-pillars-collage">
-                  {ABOUT_PILLARS.map((pillar) => (
-                    <figure key={pillar.code} className={`mk-pillar-tile ${pillar.spanClass}`}>
-                      <img src={pillar.image} alt={pillar.alt} />
-                      <figcaption className="mk-pillar-caption">
-                        <em>{pillar.code}</em>
-                        <div>
-                          <strong>{pillar.title}</strong>
-                          <span>{pillar.subtitle}</span>
-                        </div>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
               </div>
 
-              <div className="mk-overview-team mk-reveal">
-                <div className="mk-team-header">
-                  <h3>Founding Leadership</h3>
-                  <Link to="/store/team" className="mk-inline-link">
-                    Instructors &amp; Technical Staff <FaArrowRight />
-                  </Link>
-                </div>
-
-                <div className="mk-leader-list">
-                  {coreTeam.map((leader, idx) => (
-                    <article key={leader.id} className="mk-leader-row">
-                      <span className="mk-leader-idx">0{idx + 1}</span>
-                      <div className="mk-leader-info">
-                        <div className="mk-leader-heading">
-                          <h4 className="mk-leader-name">{leader.name}</h4>
-                          <span className="mk-leader-role">{leader.role}</span>
-                        </div>
-                        <p className="mk-leader-focus">
-                          {FOUNDER_FOCUS[leader.id] || leader.role}
-                        </p>
+              <div className="mk-pillars-collage mk-reveal">
+                {ABOUT_PILLARS.map((pillar) => (
+                  <figure key={pillar.code} className={`mk-pillar-tile ${pillar.spanClass}`}>
+                    <img src={pillar.image} alt={pillar.alt} />
+                    <figcaption className="mk-pillar-caption">
+                      <em>{pillar.code}</em>
+                      <div>
+                        <strong>{pillar.title}</strong>
+                        <span>{pillar.subtitle}</span>
                       </div>
-                      {leader.linkedin && (
-                        <a
-                          href={leader.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mk-leader-linkedin"
-                          aria-label={`${leader.name} on LinkedIn`}
-                        >
-                          <FaLinkedin />
-                        </a>
-                      )}
-                    </article>
-                  ))}
-                </div>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
           </div>
@@ -1212,7 +1175,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-section-head mk-reveal">
               <div>
-                <div className="mk-eyebrow">02 · Institutional Solutions</div>
+                <div className="mk-eyebrow">Institutional Solutions</div>
                 <h2 className="mk-h2">Core Capabilities for Schools &amp; Academic Institutions</h2>
               </div>
               <p className="mk-lead">
@@ -1341,7 +1304,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-section-head mk-reveal">
               <div>
-                <div className="mk-eyebrow">03 · Education Programs</div>
+                <div className="mk-eyebrow">Education Programs</div>
                 <h2 className="mk-h2">What Students Actually Build and Master</h2>
               </div>
               <p className="mk-lead">
@@ -1409,11 +1372,11 @@ export default function CorporateHome() {
         {/* ===================================================================
             04. ROBOTICS LABORATORY SOLUTIONS (CONNECTED ARCHITECTURAL TIMELINE)
         ==================================================================== */}
-        <section id="laboratories" className="mk-section mk-band-dark">
+        <section id="laboratories" className="mk-section mk-band-white">
           <div className="mk-container">
             <div className="mk-lab-intro mk-reveal">
               <div className="mk-lab-copy">
-                <div className="mk-eyebrow">04 · Robotics Laboratory Solutions</div>
+                <div className="mk-eyebrow">Robotics Laboratory Solutions</div>
                 <h2 className="mk-h2">Turnkey Robotics &amp; STEM Laboratories Built for Active Classrooms</h2>
                 <p className="mk-lead">
                   A school laboratory succeeds when layout, power access, workbenches, computing tools,
@@ -1456,7 +1419,6 @@ export default function CorporateHome() {
 
             <div className="mk-lifecycle-head mk-reveal">
               <h3>Complete 5-Stage Laboratory Setup Lifecycle</h3>
-              <span>DISCOVERY → PLANNING → IMPLEMENTATION → COMMISSIONING → ENABLEMENT</span>
             </div>
 
             <ol className="mk-lifecycle-timeline mk-reveal">
@@ -1466,7 +1428,6 @@ export default function CorporateHome() {
                     <span className="mk-timeline-node">0{idx + 1}</span>
                     <span className="mk-timeline-line" />
                   </div>
-                  <span className="mk-stage-code">{stage.step}</span>
                   <h4>{stage.title}</h4>
                   <p>{stage.detail}</p>
                 </li>
@@ -1482,7 +1443,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-partnership-split">
               <div className="mk-partner-pillars mk-reveal">
-                <div className="mk-eyebrow">05 · Partnerships &amp; Process</div>
+                <div className="mk-eyebrow">Partnerships &amp; Process</div>
                 <h2 className="mk-h2">School Partnerships Built Around Clarity and Reliability</h2>
                 <p className="mk-overview-copy">
                   We work directly with school management, principals, and academic coordinators through
@@ -1543,7 +1504,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-section-head mk-reveal">
               <div>
-                <div className="mk-eyebrow">06 · Why Choose Mekaro</div>
+                <div className="mk-eyebrow">Why Choose Mekaro</div>
                 <h2 className="mk-h2">Built Around Technical Capability &amp; Institutional Trust</h2>
               </div>
               <p className="mk-lead">
@@ -1602,7 +1563,7 @@ export default function CorporateHome() {
           <div className="mk-container">
             <div className="mk-contact-grid">
               <div className="mk-contact-info mk-reveal">
-                <div className="mk-eyebrow">07 · Consultation &amp; Proposals</div>
+                <div className="mk-eyebrow">Consultation &amp; Proposals</div>
                 <h2 className="mk-h2">Let&apos;s Plan Your School&apos;s Next STEM Initiative.</h2>
                 <p className="mk-overview-copy">
                   Share your requirements below to request a consultation or tailored proposal.
@@ -1776,6 +1737,51 @@ export default function CorporateHome() {
                   )}
                 </form>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            FOUNDING LEADERSHIP
+        ==================================================================== */}
+        <section id="leadership" className="mk-section mk-band-warm">
+          <div className="mk-container">
+            <div className="mk-section-head mk-reveal">
+              <div>
+                <div className="mk-eyebrow">Founding Leadership</div>
+                <h2 className="mk-h2">The Founding Team Behind Mekaro India</h2>
+              </div>
+              <Link to="/store/team" className="mk-btn mk-btn-outline">
+                Instructors &amp; Technical Staff <FaArrowRight />
+              </Link>
+            </div>
+
+            <div className="mk-leadership-grid mk-reveal">
+              {coreTeam.map((leader, idx) => (
+                <article key={leader.id} className="mk-leader-card">
+                  <span className="mk-leader-idx">0{idx + 1}</span>
+                  <div className="mk-leader-info">
+                    <div className="mk-leader-heading">
+                      <h3 className="mk-leader-name">{leader.name}</h3>
+                      <span className="mk-leader-role">{leader.role}</span>
+                    </div>
+                    <p className="mk-leader-focus">
+                      {FOUNDER_FOCUS[leader.id] || leader.role}
+                    </p>
+                  </div>
+                  {leader.linkedin && (
+                    <a
+                      href={leader.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mk-leader-linkedin"
+                      aria-label={`${leader.name} on LinkedIn`}
+                    >
+                      <FaLinkedin />
+                    </a>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
         </section>
